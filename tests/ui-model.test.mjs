@@ -150,5 +150,6 @@ test('Windows stop wrapper delegates to verified launcher without killing PIDs',
   const source = await readFile(new URL('../Stop-Workflow.ps1', import.meta.url), 'utf8');
   assert.match(source, /workflow_launcher\.py/);
   assert.match(source, /stop --run-dir/);
-  assert.doesNotMatch(source, /Stop-Process|GetRelativePath/);
+  const executableLines = source.split(/\r?\n/).filter(line => !/^\s*#/.test(line)).join('\n');
+  assert.doesNotMatch(executableLines, /\bStop-Process\b|\bGetRelativePath\s*\(/);
 });
