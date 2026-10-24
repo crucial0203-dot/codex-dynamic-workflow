@@ -143,6 +143,7 @@ test('light theme styles cover the document canvas and disconnected screen', asy
   const css = await readFile(new URL('../apps/desktop/renderer/src/v5.css', import.meta.url), 'utf8');
   assert.match(css, /html\[data-theme="light"\] body\{background:#f2f4f8\}/);
   assert.match(css, /\.connection-screen\[data-theme="light"\]\{color-scheme:light;/);
+  assert.doesNotMatch(css, /\}\\n\.app-shell\[data-theme="light"\]/);
 });
 
 test('Windows stop wrapper delegates to verified launcher without killing PIDs', async () => {
