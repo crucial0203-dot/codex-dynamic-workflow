@@ -11,6 +11,7 @@ import unittest
 import uuid
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
+from types import SimpleNamespace
 from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -30,6 +31,25 @@ def command_for(view, action="claim", task_id="inspect-ui", data=None, command_i
         "issued_at": "2026-10-23T00:00:00Z",
         "data": data or {},
     }
+
+
+class HandlerAuthenticationTests(unittest.TestCase):
+    def make_handler(self, cookie="", authorization=""):
+        handler = object.__new__(service.Handler)
+        handler.headers = {"Cookie": cookie, "Authorization": authorization}
+        handler.server = SimpleNamespace(controller=SimpleNamespace(token="test-secret"))
+        return handler
+
+    def test_exact_session_cookie(self):
+        self.assertTrue(self.make_handler("v5_session=test-secret")._auth())
+        self.assertTrue(self.make_handler("theme=dark; v5_session=test-secret; other=1")._auth())
+        self.assertFalse(self.make_handler("other_v5_session=test-secret")._auth())
+        self.assertFalse(self.make_handler("v5_session=test-secret-extra")._auth())
+        self.assertFalse(self.make_handler("v5_session=wrong; other_v5_session=test-secret")._auth())
+
+    def test_bearer_authentication_unchanged(self):
+        self.assertTrue(self.make_handler(authorization="Bearer test-secret")._auth())
+        self.assertFalse(self.make_handler(authorization="Bearer test-secret-extra")._auth())
 
 
 class ControllerTests(unittest.TestCase):
