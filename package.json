@@ -1,0 +1,23 @@
+{
+  "name": "codex-dynamic-workflow-v5",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "apps/desktop/main/main.cjs",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1 --config vite.config.js",
+    "build": "vite build --config vite.config.js",
+    "desktop": "npm --prefix apps/desktop run start",
+    "test:controller": "python -m unittest discover -s tests -v",
+    "test:ui-model": "node --test tests/ui-model.test.mjs tests/graph-layout.test.mjs tests/zcode-timeline.test.mjs"
+  },
+  "dependencies": {
+    "@xyflow/react": "12.12.0",
+    "elkjs": "0.10.0",
+    "react": "19.1.0",
+    "react-dom": "19.1.0"
+  },
+  "devDependencies": {
+    "vite": "7.1.7"
+  }
+}

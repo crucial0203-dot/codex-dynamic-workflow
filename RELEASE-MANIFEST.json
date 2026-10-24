@@ -1,0 +1,219 @@
+{
+  "release": "V5.4.3-github-snapshot",
+  "source_tag": "v5.4.3-stable",
+  "source_commit": "a853556bb90ec83498b54219b2ce0a38a424c929",
+  "content_file_count": 42,
+  "files": [
+    {
+      "path": ".agents/skills/learning-study-workflow-v5/SKILL.md",
+      "bytes": 4269,
+      "sha256": "19f4fc5437d83b37a92d650086d20e0afbea13ea15e9b8dc35dbd2132863e89b"
+    },
+    {
+      "path": ".gitignore",
+      "bytes": 2533,
+      "sha256": "c35ed33fbc1c160eabde93ea96552f55a80e7d88cf4c8571f40908e7a220be89"
+    },
+    {
+      "path": "apps/desktop/main/main.cjs",
+      "bytes": 6621,
+      "sha256": "73f745b94ae2a54dd47092644eb1bcc2924e62512425767f82ad5f4e234bceec"
+    },
+    {
+      "path": "apps/desktop/package-lock.json",
+      "bytes": 31076,
+      "sha256": "a618f29956d6b8cad9a7069a507bee7330b0006d3a53af9218805d2bfeaf4267"
+    },
+    {
+      "path": "apps/desktop/package.json",
+      "bytes": 274,
+      "sha256": "07399943041051832912f23ab93cc8d4236337469794fa92087c0126c3b834ef"
+    },
+    {
+      "path": "apps/desktop/preload/preload.cjs",
+      "bytes": 807,
+      "sha256": "4a92809e4d555aeb077e7586156234c911839eb07591a55c6c027c4fc6c111b2"
+    },
+    {
+      "path": "apps/desktop/renderer/index.html",
+      "bytes": 452,
+      "sha256": "18f3df207cbadf8f65d9675055d5e65bbd24c72a7c229681b03acce81a85d83e"
+    },
+    {
+      "path": "apps/desktop/renderer/src/graph-model.js",
+      "bytes": 1412,
+      "sha256": "0a05392bb10eb196e8d29b731a9e50dfe4bda50da43cb93da3be8aa242e87e34"
+    },
+    {
+      "path": "apps/desktop/renderer/src/layout-service.js",
+      "bytes": 902,
+      "sha256": "db0d301cdcb9f41fac03a84e2397c7162970d8c31b29e2f33b9ce45cd8e6f57b"
+    },
+    {
+      "path": "apps/desktop/renderer/src/main.jsx",
+      "bytes": 22748,
+      "sha256": "481259c1265a89ad6d16ef76a2e5490a3c3f46d3b184d9864052954b85409299"
+    },
+    {
+      "path": "apps/desktop/renderer/src/overrides.css",
+      "bytes": 385,
+      "sha256": "d8f46a6a336f9d99bf464aaf7a717426446c131dd5e70b8805d9f1c3a777270d"
+    },
+    {
+      "path": "apps/desktop/renderer/src/status-model.js",
+      "bytes": 7467,
+      "sha256": "006cbbdf28dbe004a0b0faf5849e31c140b790128d790dfa2a0b132c26d3bc68"
+    },
+    {
+      "path": "apps/desktop/renderer/src/styles.css",
+      "bytes": 19144,
+      "sha256": "544d619a497d732ea12acde7fd3353f93cd3cd10260e231bc25cbdeeea540870"
+    },
+    {
+      "path": "apps/desktop/renderer/src/v5.css",
+      "bytes": 37314,
+      "sha256": "9db1cc6ddaa70d7ef06470669e38ee5cc8af89c7641b80174da1d26c3c89f7bc"
+    },
+    {
+      "path": "apps/desktop/renderer/src/v5.jsx",
+      "bytes": 16993,
+      "sha256": "374b6bca10094fd6bbfe30106f85908a7191ba0fc61a2a147e4c737bd8d604af"
+    },
+    {
+      "path": "apps/desktop/renderer/src/viewport-policy.js",
+      "bytes": 267,
+      "sha256": "8479c1d2110b39b5a0319f58f8ee8bcd1122cd873e9af25553d9797f1f7d6cec"
+    },
+    {
+      "path": "apps/desktop/renderer/src/Workbench.jsx",
+      "bytes": 33104,
+      "sha256": "e8d6bdbea66d4b760838a15dc6a856665b4a40a3189bcdca2d73d8fc1475a539"
+    },
+    {
+      "path": "apps/desktop/renderer/src/zcode-timeline-geometry.js",
+      "bytes": 655,
+      "sha256": "40be38d37dbec14e0a1453a3d00ff7adb8d887ec4191fbed3b21568f48de4550"
+    },
+    {
+      "path": "apps/desktop/renderer/src/zcode-timeline-model.js",
+      "bytes": 3067,
+      "sha256": "4af1c86057af2ae1ea678a15a27ed3532f838d29577877446d06d80239e1d044"
+    },
+    {
+      "path": "apps/desktop/renderer/src/ZCodeTimelineNode.jsx",
+      "bytes": 2012,
+      "sha256": "09aca97642b5beae2af2a3fdc1ff4a7b6fa3d343ec14832f067c2f3674582a6e"
+    },
+    {
+      "path": "apps/desktop/renderer/src/ZCodeWorkflowTimeline.jsx",
+      "bytes": 5142,
+      "sha256": "9059d99999f6df25a91cef4cdd7b0eae2a2f9849f917b6416138a9ff1acbc217"
+    },
+    {
+      "path": "controller/agent-e2e-plan.json",
+      "bytes": 1268,
+      "sha256": "8715ca80c8afb9926e15ea8290b32935dfe8b89d66e0e45ac5841a646936536f"
+    },
+    {
+      "path": "controller/demo-plan.json",
+      "bytes": 1053,
+      "sha256": "81b7e871de90364704a9a4e75eb9f0b300af41b28f543e04568df6a608241e3f"
+    },
+    {
+      "path": "controller/service.py",
+      "bytes": 42835,
+      "sha256": "3dea5c41c8b0a23da4e37bea43781c25ba7adf82880f36eff8c2545f260005f1"
+    },
+    {
+      "path": "controller/snapshots/snapshot_channel.py",
+      "bytes": 3920,
+      "sha256": "d1f4a721a89455feac17b7d4ffd6617e408bad72f3b68dc9bb2cc06c03ce662c"
+    },
+    {
+      "path": "controller/state/workflow_state.py",
+      "bytes": 43324,
+      "sha256": "f7d59ab742eaaec9e3234998b249a54b799f70b1832752a84946ba0e0037e3ac"
+    },
+    {
+      "path": "docs/publication-security.md",
+      "bytes": 1634,
+      "sha256": "c2a85c3e8f4df02620510d0acf07cddce7ad8ade0721938970fe96d9cc265ee6"
+    },
+    {
+      "path": "docs/validation.md",
+      "bytes": 704,
+      "sha256": "4b773fcc4eacd5b0e686ba94bb0eafd79137c2f2455885dfc9b0477fdbcde8b3"
+    },
+    {
+      "path": "licenses/zcode/LICENSE",
+      "bytes": 11344,
+      "sha256": "606c36baf38b973227273df12a74930e4b4137280eea835c5cd623aa4553c13b"
+    },
+    {
+      "path": "licenses/zcode/NOTICE.md",
+      "bytes": 28872,
+      "sha256": "6bd5e85b48a192ce100a9e5e0636e3a90d3f6e1ac1c4fe74369e13bd79bb4c45"
+    },
+    {
+      "path": "package-lock.json",
+      "bytes": 45919,
+      "sha256": "4e509cc503adc3cbd9f3cd6bf9745972d022e05465838ec1fc85df9fa8c617fc"
+    },
+    {
+      "path": "package.json",
+      "bytes": 688,
+      "sha256": "2e980ceb95be437781a59acbeed154c8cfcafe97e56f86850cbea205580a5507"
+    },
+    {
+      "path": "PORTING-MANIFEST.md",
+      "bytes": 1785,
+      "sha256": "fae9541b7e533a691547018f87462ea303545e1746e5dad66d33463451baef84"
+    },
+    {
+      "path": "README.md",
+      "bytes": 2578,
+      "sha256": "db58d82b8441c6eedbe34556d7322aac113ebbc80a1e5485958daf0f3f0afa71"
+    },
+    {
+      "path": "scripts/controller_client.py",
+      "bytes": 9290,
+      "sha256": "9f8807d771ecb656414f2b09b4b45cdb208a682e669d82796b7a544a87c1d850"
+    },
+    {
+      "path": "scripts/run_acceptance.py",
+      "bytes": 2160,
+      "sha256": "b454e1c3bc9365cbda1f3d0d3b068a157170a61fb6c86f7b1ee2f7bd764fbd62"
+    },
+    {
+      "path": "scripts/workflow_launcher.py",
+      "bytes": 10150,
+      "sha256": "5761033df56559231cbe83ee0f86634397651dc45214687bcf947fe69fea667f"
+    },
+    {
+      "path": "tests/graph-layout.test.mjs",
+      "bytes": 1721,
+      "sha256": "2d17f70b58fc5a5a6a7b94fd529481a8a3618425bbba70ba3f9a0b27c502c77f"
+    },
+    {
+      "path": "tests/test_controller.py",
+      "bytes": 25099,
+      "sha256": "c0b2768f9357ef2b15986da22eed0f02f4d901b74d4645cead9f0bfdb32f036f"
+    },
+    {
+      "path": "tests/ui-model.test.mjs",
+      "bytes": 8694,
+      "sha256": "13342948488d5fab32222649993bf4755dd6aabc1bdd735487022a1db1538e06"
+    },
+    {
+      "path": "tests/zcode-timeline.test.mjs",
+      "bytes": 3584,
+      "sha256": "d55a7dfec4d3622aadc21ea0f7de3296ccd90f91dc377f2408baebbdc1a5c586"
+    },
+    {
+      "path": "vite.config.js",
+      "bytes": 585,
+      "sha256": "a260fa571b0d8421859c7d4d530cf8a3a2e95a83df77b4fd79808f984cc8439a"
+    }
+  ],
+  "note": "This manifest omits itself and SHA256SUMS.txt; SHA256SUMS.txt covers this manifest and all other content files."
+}

@@ -1,0 +1,30 @@
+{
+  "objective": "V5.0.1 隔离真实 Agent 端到端验收",
+  "limits": {
+    "max_parallel_tasks": 1,
+    "max_attempts_per_task": 1
+  },
+  "tasks": [
+    {
+      "task_id": "analyze-request",
+      "title": "主 Agent 分析验收目标",
+      "stage": "主 Agent 规划",
+      "depends_on": [],
+      "acceptance_criteria": [{"criterion_id": "requirements-recorded", "description": "主 Agent 在隔离 run 中记录了明确的验收目标与边界", "required": true}]
+    },
+    {
+      "task_id": "native-agent-review",
+      "title": "原生子 Agent 独立审查 Controller 集成边界",
+      "stage": "原生 Agent 执行",
+      "depends_on": ["analyze-request"],
+      "acceptance_criteria": [{"criterion_id": "native-result-verified", "description": "真实原生子 Agent 返回审查结果，并保存到本隔离 run 的证据文件", "required": true}]
+    },
+    {
+      "task_id": "main-agent-acceptance",
+      "title": "主 Agent 汇总并验收状态回传",
+      "stage": "主 Agent 验收交付",
+      "depends_on": ["native-agent-review"],
+      "acceptance_criteria": [{"criterion_id": "e2e-verified", "description": "主 Agent 独立检查 Agent 结果、Controller 回执、state 与快照一致性", "required": true}]
+    }
+  ]
+}
