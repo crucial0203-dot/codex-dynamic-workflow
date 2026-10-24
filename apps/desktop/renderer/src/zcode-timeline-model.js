@@ -58,6 +58,12 @@ export function buildZCodeTimelineModel(workflow, visibleNodes = workflow?.nodes
   return {
     columns,
     edges,
+    // Index values once per snapshot; rendering a large timeline should not
+    // rescan all nodes and edges for every visible card.
+    incomingCount: new Map(nodes.map((node) => [node.id, incoming.get(node.id).length])),
+    outgoingCount: new Map(nodes.map((node) => [node.id, outgoing.get(node.id).length])),
+    nodeOrder: new Map(nodes.map((node, index) => [node.id, index + 1])),
+    nodeById: byId,
     hasCycle,
     position,
     width: columns.length,

@@ -72,3 +72,11 @@ button:disabled{opacity:.55;cursor:wait!important}
 .zcode-timeline-warning{position:absolute;left:4px;bottom:0;padding:4px 7px;border:1px solid var(--amber);border-radius:7px;background:var(--amber-soft);color:var(--amber);font-size:8px}
 .timeline-foot{align-items:center}
 @media(max-width:720px){.timeline-scroll{align-items:flex-start}.zcode-timeline-node{padding:8px}.zcode-column-head{font-size:7px}.zcode-parallel-count{padding:2px 4px}}
+
+/* Large DAGs can produce many parallel timeline rows. Keep both axes
+   scrollable inside the canvas instead of clipping rows below the viewport. */
+.timeline-scroll{overflow-x:auto;overflow-y:auto;align-items:flex-start;max-height:min(65vh,680px);overscroll-behavior:contain}
+.timeline-scroll:focus-visible{outline:2px solid var(--accent);outline-offset:-3px;border-radius:8px}
+.zcode-timeline-map{flex:0 0 auto}
+@media(max-width:720px){.timeline-scroll{max-height:min(58vh,560px)}}
+@media(prefers-reduced-motion:reduce){.stage-node,.zcode-timeline-node,.progress-track i{transition:none!important;animation:none!important}}
