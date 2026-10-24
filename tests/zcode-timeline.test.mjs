@@ -64,3 +64,33 @@ test('malformed cyclic topology is surfaced rather than ordered as executable wo
   assert.equal(model.hasCycle, true);
   assert.equal(model.columns.length, 2);
 });
+
+test('50-node workflow retains exact order and dependency counts under filtering', () => {
+  const nodes = Array.from({ length: 50 }, (_, index) => node(`n-${index + 1}`));
+  const edges = nodes.slice(1).map((item, index) => [nodes[index].id, item.id]);
+  edges.push(['n-1', 'n-20'], ['n-20', 'n-50']);
+  const workflow = { nodes, edges };
+  const visible = nodes.filter((_, index) => index % 2 === 0);
+  const model = buildZCodeTimelineModel(workflow, visible);
+  assert.equal(model.hasCycle, false);
+  assert.equal(model.width, 50);
+  assert.equal(model.nodes.length, 25);
+  assert.equal(model.edges.length, 51);
+  assert.equal(model.nodeOrder.get('n-50'), 50);
+  assert.equal(model.nodeById.get('n-50'), nodes[49]);
+  assert.equal(model.incomingCount.get('n-20'), 2);
+  assert.equal(model.outgoingCount.get('n-20'), 2);
+  assert.equal(model.position.has('n-50'), false);
+  assert.equal(model.incomingCount.get('n-50'), 2);
+});
+
+test('parallel 50-node stage preserves all visible rows and indexed dependency counts', () => {
+  const nodes = [node('start'), ...Array.from({ length: 48 }, (_, index) => node(`worker-${index}`)), node('join')];
+  const edges = nodes.slice(1, -1).flatMap((n) => [['start', n.id], [n.id, 'join']]);
+  const model = buildZCodeTimelineModel({ nodes, edges }, nodes);
+  assert.equal(model.columns.length, 3);
+  assert.equal(model.maxRows, 48);
+  assert.equal(model.columns[1].parallel, true);
+  assert.equal(model.incomingCount.get('join'), 48);
+  assert.equal(model.outgoingCount.get('start'), 48);
+});
