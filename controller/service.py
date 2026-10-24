@@ -304,7 +304,7 @@ class Controller:
                         db.execute("UPDATE commands SET status='unknown', updated_at=? WHERE command_id=?", (utc_now(), row["command_id"]))
                     elif "error" in receipt:
                         db.execute("UPDATE commands SET status='rejected', result_json=?, updated_at=? WHERE command_id=?", (json.dumps(receipt, ensure_ascii=False), utc_now(), row["command_id"]))
-                    elif receipt.get("command_id") == row["command_id"] and receipt.get("revision") == expected + (2 if command.get("action") == "patch-plan" else 1) and receipt.get("revision", state["revision"] + 1) <= state["revision"]:
+                    elif receipt.get("command_id") == row["command_id"] and receipt.get("revision") == expected + 1 and receipt.get("revision", state["revision"] + 1) <= state["revision"]:
                         db.execute("UPDATE commands SET status='committed', result_json=?, updated_at=? WHERE command_id=?", (json.dumps(receipt, ensure_ascii=False), utc_now(), row["command_id"]))
                     else:
                         db.execute("UPDATE commands SET status='unknown', updated_at=? WHERE command_id=?", (utc_now(), row["command_id"]))
@@ -429,7 +429,7 @@ class Controller:
                     record = self._command_record(state, command["command_id"])
                     digest = hashlib.sha256(canonical_json(command)).hexdigest()
                     receipt = record.get("receipt") if isinstance(record, dict) and record.get("body_hash") == digest else None
-                    expected = command["expected_revision"] + (2 if command["action"] == "patch-plan" else 1)
+                    expected = command["expected_revision"] + 1
                     committed = isinstance(receipt, dict) and receipt.get("command_id") == command["command_id"] and receipt.get("run_id") == state["run_id"] and receipt.get("revision") == expected and state["revision"] >= expected and "error" not in receipt
                     with self._db() as db:
                         if committed:
