@@ -30,7 +30,7 @@ export function ZCodeWorkflowTimeline({ workflow, summaryText, visibleNodes, sel
         <div><div className="eyebrow">执行概览</div><h2>{workflow.title || '未命名工作流'}</h2><p>{summaryText}</p></div>
         <div className="progress-box"><div><strong>{progress}%</strong><span>任务完成度</span></div><div className="progress-track"><i style={{ width: `${progress}%` }} /></div><small>{complete} / {workflow.nodes.length} 个节点已完成</small></div>
       </div>
-      <div className="timeline-scroll" aria-label="横向时间线，可滚动查看所有阶段">
+      <div className="timeline-scroll" tabIndex={0} role="region" aria-label="工作流时间线，可横向与纵向滚动查看所有阶段和并行任务">
         {!model.nodes.length ? <div className="empty-state"><strong>没有符合筛选条件的节点</strong><p>清除状态筛选即可查看完整时间线。</p></div> : (
           <div className="zcode-timeline-map" style={{ width, height }} data-columns={model.columns.length} data-cycle={model.hasCycle ? 'true' : 'false'}>
             <svg className="zcode-timeline-edges" width={width} height={height} aria-hidden="true">
@@ -38,7 +38,7 @@ export function ZCodeWorkflowTimeline({ workflow, summaryText, visibleNodes, sel
               {visibleEdges.map((edge) => {
                 const source = model.position.get(edge.source);
                 const target = model.position.get(edge.target);
-                const sourceNode = model.nodes.find((node) => node.id === edge.source);
+                const sourceNode = model.nodeById.get(edge.source);
                 const status = statusOf(sourceNode);
                 return <path key={`${edge.source}->${edge.target}`} d={edgePath(source, target)} className={`zcode-timeline-edge tone-${status.tone}`} markerEnd="url(#zcode-timeline-arrow)" data-edge={`${edge.source}->${edge.target}`} />;
               })}
@@ -47,9 +47,9 @@ export function ZCodeWorkflowTimeline({ workflow, summaryText, visibleNodes, sel
               <div className={`zcode-timeline-column${column.parallel ? ' is-parallel' : ''}`} key={column.index} style={{ left: stationX(column.index), width: STATION_WIDTH }}>
                 <div className="zcode-column-head"><span className="zcode-column-index">{String(column.index + 1).padStart(2, '0')}</span><span>执行阶段</span>{column.parallel && <span className="zcode-parallel-count">并行 ×{column.nodes.length}</span>}</div>
                 {column.nodes.map((node, row) => {
-                  const order = workflow.nodes.findIndex((item) => item.id === node.id) + 1;
-                  const incoming = model.edges.filter((edge) => edge.target === node.id).length;
-                  const outgoing = model.edges.filter((edge) => edge.source === node.id).length;
+                  const order = model.nodeOrder.get(node.id);
+                  const incoming = model.incomingCount.get(node.id);
+                  const outgoing = model.outgoingCount.get(node.id);
                   return <div className="zcode-node-position" key={node.id} style={{ top: CARD_TOP + row * ROW_PITCH }}>
                     <ZCodeTimelineNode node={node} order={order} status={statusOf(node)} selected={selectedId === node.id} incomingCount={incoming} outgoingCount={outgoing} onSelect={onSelect} />
                   </div>;
