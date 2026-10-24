@@ -45,7 +45,7 @@ export function ZCodeWorkflowTimeline({ workflow, summaryText, visibleNodes, sel
             </svg>
             {model.columns.map((column) => (
               <div className={`zcode-timeline-column${column.parallel ? ' is-parallel' : ''}`} key={column.index} style={{ left: stationX(column.index), width: STATION_WIDTH }}>
-                <div className="zcode-column-head"><span className="zcode-column-index">{String(column.index + 1).padStart(2, '0')}</span><span>执行阶段</span>{column.parallel && <span className="zcode-parallel-count">并行 ×{column.nodes.length}</span>}</div>
+                <div className="zcode-column-head"><span className="zcode-column-index">{String(column.index + 1).padStart(2, '0')}</span><span>执行阶段</span>{column.allNodeCount > 1 && <span className="zcode-parallel-count">{column.nodes.length === column.allNodeCount ? `并行 ×${column.allNodeCount}` : `并行 ${column.nodes.length}/${column.allNodeCount}`}</span>}</div>
                 {column.nodes.map((node, row) => {
                   const order = model.nodeOrder.get(node.id);
                   const incoming = model.incomingCount.get(node.id);
@@ -60,7 +60,7 @@ export function ZCodeWorkflowTimeline({ workflow, summaryText, visibleNodes, sel
           </div>
         )}
       </div>
-      <div className="timeline-foot"><span>并行分组与连线由当前快照中的 DAG 依赖投影</span><span>{workflow.revision != null ? `状态版本 ${workflow.revision}` : '状态版本未知'} · 计划版本 {workflow.planVersion ?? '未知'}</span></div>
+      <div className="timeline-foot"><span>并行分组与连线来自当前快照 · 大型流程可双向滚动{visibleNodes.length !== workflow.nodes.length ? ` · 当前显示 ${visibleNodes.length}/${workflow.nodes.length} 节点` : ''}</span><span>{workflow.revision != null ? `状态版本 ${workflow.revision}` : '状态版本未知'} · 计划版本 {workflow.planVersion ?? '未知'}</span></div>
     </section>
   );
 }
