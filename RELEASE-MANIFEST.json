@@ -11,8 +11,8 @@
     },
     {
       "path": ".gitignore",
-      "bytes": 2533,
-      "sha256": "c35ed33fbc1c160eabde93ea96552f55a80e7d88cf4c8571f40908e7a220be89"
+      "bytes": 2701,
+      "sha256": "a7d9d6991144c2d7883395ef878761cbfb102210bd25fe79203c0cae9560a0ee"
     },
     {
       "path": "apps/desktop/main/main.cjs",
@@ -171,8 +171,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 2578,
-      "sha256": "db58d82b8441c6eedbe34556d7322aac113ebbc80a1e5485958daf0f3f0afa71"
+      "bytes": 2636,
+      "sha256": "93e0b1ec20d793afa5816b57228acf32f39f6f87e03b0fd78222f465bb845a54"
     },
     {
       "path": "scripts/controller_client.py",
