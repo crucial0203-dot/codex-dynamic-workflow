@@ -109,11 +109,12 @@ test('automatic fit is one-time; later topology and filter layouts preserve the 
   assert.equal(shouldFitInitialViewport(true), false);
 });
 
-test('GraphCanvas never resets the user viewport after the initial layout', async () => {
+test('GraphCanvas preserves viewport changes except for explicit focus-scope actions', async () => {
   const source = await readFile(new URL('../apps/desktop/renderer/src/Workbench.jsx', import.meta.url), 'utf8');
-  assert.match(source, /if \(shouldFitInitialViewport\(initialFitDone\)\)/);
+  assert.match(source, /if \(shouldFitInitialViewport\(initialFitDone\) \|\| fitScopeAfterLayout\.current\)/);
   assert.match(source, /onInitialFit\(\);/);
-  assert.doesNotMatch(source, /setTimeout\(\(\) => fitView\(/);
+  assert.match(source, /fitView\(\{ padding: 0\.16, duration: 220 \}\)/);
+  assert.match(source, /fitScopeAfterLayout\.current = false;/);
 });
 
 test('fan-in readiness explains accepted, waiting and uncertain prerequisites without dispatch', () => {
