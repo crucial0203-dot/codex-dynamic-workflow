@@ -74,7 +74,7 @@ class ControllerTests(unittest.TestCase):
         ], "artifact_paths": []}
         self.controller.submit(command_for(mid, action="reconcile", task_id="inspect-controller", data={"result": second}))
         unlocked = self.controller.view()
-        self.assertEqual(next(n for n in unlocked["nodes"] if n["id"] == "integration-check")["status"], "waiting")
+        self.assertEqual(next(n for n in unlocked["nodes"] if n["id"] == "integration-check")["status"], "ready")
 
     def test_reconcile_rejects_conflicting_retry_and_unsafe_evidence(self):
         self.controller.submit(command_for(self.controller.view()))
