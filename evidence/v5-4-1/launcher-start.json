@@ -1,0 +1,11 @@
+{
+  "status": "service_ready",
+  "browser_launch": "requested",
+  "mode": "edge-app-window",
+  "run_id": "96f768d3-cc58-43f0-ae73-14e616f94f0a",
+  "url": "http://127.0.0.1:55360/?run_id=96f768d3-cc58-43f0-ae73-14e616f94f0a",
+  "controller_pid": 67888,
+  "browser_launcher_pid": 55696,
+  "health_check": {"ok": true, "run_id": "96f768d3-cc58-43f0-ae73-14e616f94f0a", "revision": 1, "pid": 67888, "mutex": "owned", "snapshot_status": "published"},
+  "run_dir": "D:\\study\\workflow-ui-delivery\\v5-open-source-ui-port-20261024\\runs\\daily-20261024-151648-378189"
+}

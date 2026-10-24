@@ -1,0 +1,21 @@
+{
+  "objective": "隔离 UI 验收：12 节点研究与交付 DAG，仅用于只读布局与交互检查",
+  "limits": {
+    "max_parallel_tasks": 2,
+    "max_attempts_per_task": 1
+  },
+  "tasks": [
+    {"task_id":"brief","title":"整理任务要求","stage":"规划","depends_on":[],"acceptance_criteria":[{"criterion_id":"brief","description":"节点与目标清晰","required":true}]},
+    {"task_id":"sources-a","title":"整理资料来源 A","stage":"并行研究","depends_on":["brief"],"acceptance_criteria":[{"criterion_id":"source-a","description":"来源记录完整","required":true}]},
+    {"task_id":"sources-b","title":"整理资料来源 B","stage":"并行研究","depends_on":["brief"],"acceptance_criteria":[{"criterion_id":"source-b","description":"来源记录完整","required":true}]},
+    {"task_id":"cross-check","title":"交叉核验资料","stage":"研究核验","depends_on":["sources-a","sources-b"],"acceptance_criteria":[{"criterion_id":"cross-check","description":"完成交叉核对","required":true}]},
+    {"task_id":"outline","title":"拟定内容提纲","stage":"内容制作","depends_on":["cross-check"],"acceptance_criteria":[{"criterion_id":"outline","description":"提纲结构完整","required":true}]},
+    {"task_id":"draft-a","title":"撰写章节一","stage":"并行写作","depends_on":["outline"],"acceptance_criteria":[{"criterion_id":"draft-a","description":"章节一完成","required":true}]},
+    {"task_id":"draft-b","title":"撰写章节二","stage":"并行写作","depends_on":["outline"],"acceptance_criteria":[{"criterion_id":"draft-b","description":"章节二完成","required":true}]},
+    {"task_id":"merge","title":"合并章节内容","stage":"汇合","depends_on":["draft-a","draft-b"],"acceptance_criteria":[{"criterion_id":"merge","description":"章节衔接完整","required":true}]},
+    {"task_id":"citations","title":"检查引文与出处","stage":"质量验收","depends_on":["merge","cross-check"],"acceptance_criteria":[{"criterion_id":"citations","description":"出处可追溯","required":true}]},
+    {"task_id":"format","title":"统一格式与版式","stage":"质量验收","depends_on":["merge"],"acceptance_criteria":[{"criterion_id":"format","description":"格式一致","required":true}]},
+    {"task_id":"review","title":"最终质量复核","stage":"最终验收","depends_on":["citations","format"],"acceptance_criteria":[{"criterion_id":"review","description":"无已知质量问题","required":true}]},
+    {"task_id":"deliver","title":"整理最终交付物","stage":"交付","depends_on":["review"],"acceptance_criteria":[{"criterion_id":"deliver","description":"交付清单完整","required":true}]}
+  ]
+}

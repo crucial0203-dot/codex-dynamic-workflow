@@ -1,0 +1,60 @@
+[
+  {
+    "scope": "V5.4.1",
+    "file": "scripts/workflow_launcher.py",
+    "before_sha256": "E49846CBD75684E4A20D8E5A4650315689B55B141C80BF5AE978A264A477F9CE",
+    "recovery": "none found among same-named files under D:\\study",
+    "status": "hash only"
+  },
+  {
+    "scope": "V5.4.1",
+    "file": "Start-Workflow.ps1",
+    "before_sha256": "F3B17A67912641292955E63CBDF9FE2AFD3A939A15638E9D9C5CEAFA4179C857",
+    "recovery": "D:\\study\\workflow-ui-delivery\\v5-2-isolated-implementation-20261023\\Start-Workflow.ps1",
+    "recovery_sha256": "F3B17A67912641292955E63CBDF9FE2AFD3A939A15638E9D9C5CEAFA4179C857",
+    "status": "exact matching source"
+  },
+  {
+    "scope": "V5.4.1",
+    "file": "README.md",
+    "before_sha256": "05C48A05CCBE0F816A0374F0F0A8A303CCBCF26D0F83812517C21C0DB750C13B",
+    "recovery": "none found among same-named files under D:\\study",
+    "status": "hash only"
+  },
+  {
+    "scope": "V5.4",
+    "file": "apps/desktop/renderer/src/Workbench.jsx",
+    "before_sha256": "2EA1CF1F8DEDDB1A04B7EB630BBD926CDABC1D1390F35B82EF0B5E323E20A971",
+    "recovery": "no exact local source match; reverse source-diff.patch check failed",
+    "status": "hash only"
+  },
+  {
+    "scope": "V5.4",
+    "file": "apps/desktop/renderer/src/v5.css",
+    "before_sha256": "D0F5E2CC9606A6177B90EB775A5FA5C133585FE4E2C03A27C55EF310ADA7BB8C",
+    "recovery": "no exact local source match; reverse source-diff.patch check failed",
+    "status": "hash only"
+  },
+  {
+    "scope": "V5.4",
+    "file": "package.json",
+    "before_sha256": "DBD097BAF79DB6D23EAF0F7D5796F90F9900276B5FA429BE92A3D5A4711A5F93",
+    "recovery": "D:\\study\\workflow-ui-delivery\\v5-2-isolated-implementation-20261023\\package.json",
+    "recovery_sha256": "DBD097BAF79DB6D23EAF0F7D5796F90F9900276B5FA429BE92A3D5A4711A5F93",
+    "status": "exact matching source"
+  },
+  {
+    "scope": "V5.4",
+    "file": "PORTING-MANIFEST.md",
+    "before_sha256": "9CA48030C939F706FEE5ADCD9655587FE3DBC444B880B0B50BE99EB7362885D9",
+    "recovery": "none found; hash only",
+    "status": "hash only"
+  },
+  {
+    "scope": "V5.4",
+    "file": "README.md",
+    "before_sha256": "58E49BE3AD13EAE73BED1440E2D9CAF0E3684BAD8A289A8C5DBFF5A1C5205DF9",
+    "recovery": "none found; hash only",
+    "status": "hash only"
+  }
+]

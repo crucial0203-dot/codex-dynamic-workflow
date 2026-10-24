@@ -1,0 +1,57 @@
+[
+  {
+    "path": "scripts\\workflow_launcher.py",
+    "exists": true,
+    "sha256": "E49846CBD75684E4A20D8E5A4650315689B55B141C80BF5AE978A264A477F9CE"
+  },
+  {
+    "path": "Start-Workflow.cmd",
+    "exists": true,
+    "sha256": "D7732FD7EC5044B43EE2272876AA6328D5D3BA6FAB4E22DEDAF87FECD4E33EC1"
+  },
+  {
+    "path": "Start-Workflow.ps1",
+    "exists": true,
+    "sha256": "F3B17A67912641292955E63CBDF9FE2AFD3A939A15638E9D9C5CEAFA4179C857"
+  },
+  {
+    "path": "Stop-Workflow.cmd",
+    "exists": true,
+    "sha256": "D553A9839C4888E261F180110980263801317E1F7D41B3774A0A2533A34410CE"
+  },
+  {
+    "path": "Stop-Workflow.ps1",
+    "exists": true,
+    "sha256": "554DD308012B6C256E4DA8C6E6E619FA73FE2EE6D6D68427DA5FE65591F9157B"
+  },
+  {
+    "path": "controller\\service.py",
+    "exists": true,
+    "sha256": "3DEA5C41C8B0A23DA4E37BEA43781C25BA7ADF82880F36EFF8C2545F260005F1"
+  },
+  {
+    "path": "controller\\state\\workflow_state.py",
+    "exists": true,
+    "sha256": "F7D59AB742EAAEC9E3234998B249A54B799F70B1832752A84946BA0E0037E3AC"
+  },
+  {
+    "path": "apps\\desktop\\renderer\\src\\Workbench.jsx",
+    "exists": true,
+    "sha256": "3EE75DE48E263DB550D6419112DC81EDB391AD9896E761B94A5E26DD3E7698B4"
+  },
+  {
+    "path": "apps\\desktop\\renderer\\src\\v5.css",
+    "exists": true,
+    "sha256": "9DB1CC6DDAA70D7EF06470669E38EE5CC8AF89C7641B80174DA1D26C3C89F7BC"
+  },
+  {
+    "path": "package.json",
+    "exists": true,
+    "sha256": "2E980CEB95BE437781A59ACBEED154C8CFCAFE97E56F86850CBEA205580A5507"
+  },
+  {
+    "path": "README.md",
+    "exists": true,
+    "sha256": "05C48A05CCBE0F816A0374F0F0A8A303CCBCF26D0F83812517C21C0DB750C13B"
+  }
+]

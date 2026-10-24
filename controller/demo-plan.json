@@ -1,0 +1,30 @@
+{
+  "objective": "V5.0 隔离验收：并行任务与依赖汇合",
+  "limits": {
+    "max_parallel_tasks": 2,
+    "max_attempts_per_task": 2
+  },
+  "tasks": [
+    {
+      "task_id": "inspect-ui",
+      "title": "核对时间线与 DAG 展示模型",
+      "stage": "并行验证",
+      "depends_on": [],
+      "acceptance_criteria": [{"criterion_id": "model-valid", "description": "ViewModel fields exist", "required": true}]
+    },
+    {
+      "task_id": "inspect-controller",
+      "title": "核对 Controller 状态提交链路",
+      "stage": "并行验证",
+      "depends_on": [],
+      "acceptance_criteria": [{"criterion_id": "controller-valid", "description": "Controller test evidence exists", "required": true}]
+    },
+    {
+      "task_id": "integration-check",
+      "title": "汇总隔离验收结果",
+      "stage": "汇合与交付",
+      "depends_on": ["inspect-ui", "inspect-controller"],
+      "acceptance_criteria": [{"criterion_id": "summary-valid", "description": "Both branches were accepted", "required": true}]
+    }
+  ]
+}

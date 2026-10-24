@@ -1,0 +1,21 @@
+{
+  "captured_at": "2026-10-24T15:56:01+08:00",
+  "browser": "Microsoft Edge in current Codex desktop session",
+  "url": "http://127.0.0.1:55360/?run_id=96f768d3-cc58-43f0-ae73-14e616f94f0a",
+  "title": "动态工作流 · V5.4.3 · ZCode 时间线适配版",
+  "run_id": "96f768d3-cc58-43f0-ae73-14e616f94f0a",
+  "revision": 2,
+  "plan_version": 1,
+  "node_count": 12,
+  "edge_count": 15,
+  "source": "真实隔离状态；快照与已知提交一致",
+  "checks": {
+    "timeline": "passed: post-build reload showed 12 tasks, parallel groups, merge dependency counters",
+    "dag": "passed: post-build reload showed 12 nodes, 15 dependency edges including branches and fan-in",
+    "node_detail": "passed: click on 整理任务要求 opened read-only detail with current status, 0 predecessors, 2 successors, acceptance condition and one recorded event",
+    "same_run": "passed: URL run_id, UI run indicator, revision and plan_version remained unchanged",
+    "label": "passed: document title and rail show V5.4.3; connection card visible as current app",
+    "screenshot": "actual screenshot captured via browser control and displayed inline; no local PNG path available"
+  },
+  "final_view": "Advanced DAG with node detail open"
+}

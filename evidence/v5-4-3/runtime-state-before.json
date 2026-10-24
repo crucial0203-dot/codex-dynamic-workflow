@@ -1,0 +1,22 @@
+[
+  {
+    "run_dir": "D:\\study\\workflow-ui-delivery\\v5-open-source-ui-port-20261024\\runs\\daily-20261024-133544-709722",
+    "run_id": "1a5a88ce-3430-4743-badd-79dc8aa4c200",
+    "revision": 2,
+    "plan_version": 1,
+    "updated_at": "2026-10-24T05:42:52Z",
+    "controller_pid": 66224,
+    "controller_process_present": false,
+    "url": "http://127.0.0.1:50851/"
+  },
+  {
+    "run_dir": "D:\\study\\workflow-ui-delivery\\v5-open-source-ui-port-20261024\\runs\\daily-20261024-151648-378189",
+    "run_id": "96f768d3-cc58-43f0-ae73-14e616f94f0a",
+    "revision": 2,
+    "plan_version": 1,
+    "updated_at": "2026-10-24T07:17:59Z",
+    "controller_pid": 74108,
+    "controller_process_present": false,
+    "url": "http://127.0.0.1:55360/"
+  }
+]

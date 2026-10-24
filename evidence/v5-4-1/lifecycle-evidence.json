@@ -1,0 +1,12 @@
+{
+  "run_id": "96f768d3-cc58-43f0-ae73-14e616f94f0a",
+  "revision_before": 1,
+  "revision_after": 2,
+  "command_id": "e8e32948-a0a2-4a51-a6bb-6526b55d8753",
+  "action": "verify-deps",
+  "controller_receipt": {"accepted_view": true, "revision": 2, "plan_version": 1},
+  "controller_stop_pid": 67888,
+  "controller_restart_pid": 74108,
+  "window_close_health": {"ok": true, "pid": 74108, "revision": 2, "mutex": "owned"},
+  "agent_dispatches": 0
+}

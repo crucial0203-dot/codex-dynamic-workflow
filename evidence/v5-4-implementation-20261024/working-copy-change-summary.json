@@ -1,0 +1,67 @@
+{
+  "baseline_files": 50,
+  "after_files": 50,
+  "modified_count": 5,
+  "modified": [
+    {
+      "kind": "modified",
+      "after": "3EE75DE48E263DB550D6419112DC81EDB391AD9896E761B94A5E26DD3E7698B4",
+      "before": "2EA1CF1F8DEDDB1A04B7EB630BBD926CDABC1D1390F35B82EF0B5E323E20A971",
+      "path": "apps\\desktop\\renderer\\src\\Workbench.jsx"
+    },
+    {
+      "kind": "modified",
+      "after": "50BD789EB19EE2C765F4710704F2B81FDED8F3ED6A74A86199C68A161C1C5DE0",
+      "before": "9CA48030C939F706FEE5ADCD9655587FE3DBC444B880B0B50BE99EB7362885D9",
+      "path": "PORTING-MANIFEST.md"
+    },
+    {
+      "kind": "modified",
+      "after": "9DB1CC6DDAA70D7EF06470669E38EE5CC8AF89C7641B80174DA1D26C3C89F7BC",
+      "before": "D0F5E2CC9606A6177B90EB775A5FA5C133585FE4E2C03A27C55EF310ADA7BB8C",
+      "path": "apps\\desktop\\renderer\\src\\v5.css"
+    },
+    {
+      "kind": "modified",
+      "after": "05C48A05CCBE0F816A0374F0F0A8A303CCBCF26D0F83812517C21C0DB750C13B",
+      "before": "58E49BE3AD13EAE73BED1440E2D9CAF0E3684BAD8A289A8C5DBFF5A1C5205DF9",
+      "path": "README.md"
+    },
+    {
+      "kind": "modified",
+      "after": "2E980CEB95BE437781A59ACBEED154C8CFCAFE97E56F86850CBEA205580A5507",
+      "before": "DBD097BAF79DB6D23EAF0F7D5796F90F9900276B5FA429BE92A3D5A4711A5F93",
+      "path": "package.json"
+    }
+  ],
+  "added": [
+    {
+      "sha256": "40BE38D37DBEC14E0A1453A3D00FF7ADB8D887EC4191FBED3B21568F48DE4550",
+      "path": "apps\\desktop\\renderer\\src\\zcode-timeline-geometry.js"
+    },
+    {
+      "sha256": "4AF1C86057AF2AE1EA678A15A27ED3532F838D29577877446D06D80239E1D044",
+      "path": "apps\\desktop\\renderer\\src\\zcode-timeline-model.js"
+    },
+    {
+      "sha256": "09ACA97642B5BEAE2AF2A3FDC1FF4A7B6FA3D343EC14832F067C2F3674582A6E",
+      "path": "apps\\desktop\\renderer\\src\\ZCodeTimelineNode.jsx"
+    },
+    {
+      "sha256": "9059D99999F6DF25A91CEF4CDD7B0EAE2A2F9849F917B6416138A9FF1ACBC217",
+      "path": "apps\\desktop\\renderer\\src\\ZCodeWorkflowTimeline.jsx"
+    },
+    {
+      "sha256": "D55A7DFEC4D3622AADC21EA0F7DE3296CCD90F91DC377F2408BAEBBDC1A5C586",
+      "path": "tests\\zcode-timeline.test.mjs"
+    },
+    {
+      "sha256": "FA36DC312BC4946B1C22DBA3C726AD8D3052B353F81424E7B997DBB3D9B40A49",
+      "path": "licenses\\zcode\\LICENSE"
+    },
+    {
+      "sha256": "8A7244DD134F93C2A29BE2D176AA947CBADA0E51092A80DE9F9B7E9A464EE068",
+      "path": "licenses\\zcode\\NOTICE.md"
+    }
+  ]
+}

@@ -1,0 +1,111 @@
+
+diff --git "a/D:\\study\\workflow-ui-delivery\\v5-2-isolated-implementation-20261023\\apps\\desktop\\renderer\\src\\Workbench.jsx" "b/D:\\study\\workflow-ui-delivery\\v5-open-source-ui-port-20261024\\apps\\desktop\\renderer\\src\\Workbench.jsx"
+index 17064f3..52add49 100644
+--- "a/D:\\study\\workflow-ui-delivery\\v5-2-isolated-implementation-20261023\\apps\\desktop\\renderer\\src\\Workbench.jsx"
++++ "b/D:\\study\\workflow-ui-delivery\\v5-open-source-ui-port-20261024\\apps\\desktop\\renderer\\src\\Workbench.jsx"
+@@ -1,6 +1,6 @@
+ import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+ import { createRoot } from 'react-dom/client';
+-import { Background, BackgroundVariant, Handle, Position, ReactFlow, ReactFlowProvider, useReactFlow } from '@xyflow/react';
++import { Background, BackgroundVariant, Controls, Handle, MiniMap, Panel, Position, ReactFlow, ReactFlowProvider, useReactFlow } from '@xyflow/react';
+ import '@xyflow/react/dist/style.css';
+ import './v5.css';
+ import { assertBoundRun, dependencyReadiness, filterNodes, localizedDateTime, localizedEventLabel, localizedSnapshotStatus, localizedSummary, snapshotFreshness, statusOf, summarizeNodes } from './status-model.js';
+@@ -94,15 +94,6 @@ function NodeCard({ data, selected }) {
+   </div>;
+ }
+ 
+-function GraphViewportControls() {
+-  const { zoomIn, zoomOut, fitView } = useReactFlow();
+-  return <div className="graph-controls" aria-label="画布控制">
+-    <button type="button" aria-label="放大画布" title="放大画布" onClick={() => zoomIn({ duration: 160 })}>＋</button>
+-    <button type="button" aria-label="缩小画布" title="缩小画布" onClick={() => zoomOut({ duration: 160 })}>−</button>
+-    <button type="button" aria-label="适应全图" title="适应全图" onClick={() => fitView({ padding: 0.18, duration: 220 })}><Icon name="fit" size={15}/></button>
+-  </div>;
+-}
+-
+ function GraphCanvas({ workflow, visibleNodes, selectedId, onSelect, initialFitDone, onInitialFit }) {
+   const [layout, setLayout] = useState(null);
+   const [layoutError, setLayoutError] = useState('');
+@@ -131,7 +122,7 @@ function GraphCanvas({ workflow, visibleNodes, selectedId, onSelect, initialFitD
+   const currentLayout = layout?.key === topology.key ? layout : null;
+   const byId = new Map(workflow.nodes.map(node => [node.id, node]));
+   const nodes = (currentLayout?.children || []).map(item => ({
+-    id: item.id, type: 'workflow', position: { x: item.x || 0, y: item.y || 0 },
++    id: item.id, type: 'workflow', position: { x: item.x || 0, y: item.y || 0 }, width: item.width, height: item.height,
+     data: byId.get(item.id), draggable: false, connectable: false, selectable: true
+   }));
+   const edges = topology.edges.map(([source, target], index) => {
+@@ -140,12 +131,29 @@ function GraphCanvas({ workflow, visibleNodes, selectedId, onSelect, initialFitD
+       style: { stroke: related ? 'var(--edge)' : 'var(--edge-muted)', strokeWidth: related ? 1.8 : 1.1 },
+       markerEnd: { type: 'arrowclosed', color: related ? 'var(--edge)' : 'var(--edge-muted)' } };
+   });
++  const themeRoot = document.querySelector('.app-shell');
++  const themeVars = themeRoot ? window.getComputedStyle(themeRoot) : null;
++  const minimapNodeColor = node => {
++    const tone = statusOf(node.data).tone;
++    const token = ({ success: 'green', active: 'blue', danger: 'red', warning: 'amber' })[tone] || 'faint';
++    return themeVars?.getPropertyValue(`--${token}`).trim() || '#626d80';
++  };
++  const minimapMask = themeRoot?.dataset.theme === 'light' ? 'rgba(242,244,248,.72)' : 'rgba(16,19,26,.72)';
++  const selectedNode = selectedId ? byId.get(selectedId) : null;
++  const selectedStatus = selectedNode ? statusOf(selectedNode) : null;
+ 
+   return <div className="graph-wrap">
+     {visibleNodes.length ? <ReactFlow nodes={nodes} edges={edges} nodeTypes={{ workflow: NodeCard }} onNodeClick={(_, node) => onSelect(node.id)}
+       nodesDraggable={false} nodesConnectable={false} elementsSelectable minZoom={0.18} maxZoom={1.45} proOptions={{ hideAttribution: false }}>
+       <Background variant={BackgroundVariant.Dots} gap={24} size={1} color="var(--grid)"/>
+-      <GraphViewportControls/>
++      <Controls position="bottom-left" showInteractive={false} fitViewOptions={{ padding: 0.18, duration: 220 }} aria-label="画布控制"/>
++      <MiniMap width={148} height={92} position="bottom-right" pannable zoomable nodeColor={minimapNodeColor} nodeStrokeColor="var(--line-strong)"
++        bgColor="var(--surface-2)" nodeBorderRadius={5} maskColor={minimapMask} maskStrokeColor="var(--line-strong)" ariaLabel="工作流缩略图"/>
++      <Panel position="top-left" className="graph-selection-panel" aria-live="polite">
++        <span className="graph-selection-kicker">{selectedNode ? '当前节点' : '拓扑概览'}</span>
++        <strong>{selectedNode?.title || `${visibleNodes.length} 个节点 · ${topology.edges.length} 条依赖`}</strong>
++        {selectedStatus && <span className={`graph-selection-status tone-${selectedStatus.tone}`}>{selectedStatus.label}</span>}
++      </Panel>
+     </ReactFlow> : <EmptyState title="没有符合筛选条件的节点" detail="更改状态筛选即可查看其他节点。"/>}
+     {layoutError && <div className="graph-error" role="alert">{layoutError}</div>}
+   </div>;
+diff --git "a/D:\\study\\workflow-ui-delivery\\v5-2-isolated-implementation-20261023\\apps\\desktop\\renderer\\src\\v5.css" "b/D:\\study\\workflow-ui-delivery\\v5-open-source-ui-port-20261024\\apps\\desktop\\renderer\\src\\v5.css"
+index 691c643..415eae7 100644
+--- "a/D:\\study\\workflow-ui-delivery\\v5-2-isolated-implementation-20261023\\apps\\desktop\\renderer\\src\\v5.css"
++++ "b/D:\\study\\workflow-ui-delivery\\v5-open-source-ui-port-20261024\\apps\\desktop\\renderer\\src\\v5.css"
+@@ -33,3 +33,15 @@ button:disabled{opacity:.55;cursor:wait!important}
+ .dependency-chip.dep-failed>span{color:var(--red)}
+ .graph-error{position:absolute;left:16px;right:16px;bottom:14px;padding:10px 12px;border:1px solid var(--red);border-radius:8px;background:var(--surface);color:var(--red);font-size:11px;z-index:5}
+ .graph-node{height:126px;overflow:hidden}.graph-node-title{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;height:31px;overflow:hidden}
++.graph-wrap .react-flow__controls{left:12px;bottom:12px;overflow:hidden;border:1px solid var(--line);border-radius:9px;background:var(--surface);box-shadow:0 6px 18px #0002}
++.graph-wrap .react-flow__controls-button{width:31px;height:31px;border-bottom:1px solid var(--line);background:var(--surface);fill:var(--text-2)}
++.graph-wrap .react-flow__controls-button:hover{background:var(--surface-3);fill:var(--text)}
++.graph-wrap .react-flow__controls-button:last-child{border-bottom:0}
++.graph-wrap .react-flow__minimap{right:12px;bottom:12px;overflow:hidden;border:1px solid var(--line);border-radius:9px;background:var(--surface);box-shadow:0 6px 18px #0002}
++.graph-wrap .react-flow__minimap-mask{fill:color-mix(in srgb,var(--bg) 72%,transparent)}
++.graph-wrap .react-flow__panel.graph-selection-panel{top:12px;left:12px;display:flex;align-items:center;gap:8px;max-width:min(450px,calc(100% - 280px));padding:8px 10px;border:1px solid var(--line);border-radius:9px;background:color-mix(in srgb,var(--surface) 94%,transparent);box-shadow:0 5px 16px #0002;pointer-events:none}
++.graph-selection-kicker{flex:none;color:var(--muted);font-size:8px}
++.graph-selection-panel strong{overflow:hidden;color:var(--text-2);font-size:9px;font-weight:650;text-overflow:ellipsis;white-space:nowrap}
++.graph-selection-status{flex:none;padding:3px 6px;border-radius:99px;background:var(--surface-3);color:var(--muted);font-size:8px}
++.graph-selection-status.tone-success{color:var(--green)}.graph-selection-status.tone-active{color:var(--blue)}.graph-selection-status.tone-warning{color:var(--amber)}.graph-selection-status.tone-danger{color:var(--red)}
++@media(max-width:720px){.graph-wrap .react-flow__minimap{width:112px!important;height:72px!important}.graph-wrap .react-flow__panel.graph-selection-panel{max-width:calc(100% - 168px);gap:5px;padding:7px}.graph-selection-kicker{display:none}}
+diff --git "a/D:\\study\\workflow-ui-delivery\\v5-2-isolated-implementation-20261023\\scripts\\workflow_launcher.py" "b/D:\\study\\workflow-ui-delivery\\v5-open-source-ui-port-20261024\\scripts\\workflow_launcher.py"
+index ab43b55..eecde2d 100644
+--- "a/D:\\study\\workflow-ui-delivery\\v5-2-isolated-implementation-20261023\\scripts\\workflow_launcher.py"
++++ "b/D:\\study\\workflow-ui-delivery\\v5-open-source-ui-port-20261024\\scripts\\workflow_launcher.py"
+@@ -137,13 +137,14 @@ def launch(args: argparse.Namespace) -> int:
+         ready = read_ready(stdout, process)
+         record = {"pid": ready["pid"], "run_id": ready["run_id"], "url": ready["url"], "mode": "edge-app", "controller_log": str(stdout), "token_file": str(token_path), "started_at": datetime.now(timezone.utc).isoformat()}
+         atomic_json(record_path, record)
++    ui_url = record["url"].rstrip("/") + "/?" + urllib.parse.urlencode({"run_id": record["run_id"]})
+     if args.browser:
+-        subprocess.Popen([edge_exe(), record["url"]], close_fds=True)
++        subprocess.Popen([edge_exe(), ui_url], close_fds=True)
+         mode = "browser-tab"
+     else:
+-        subprocess.Popen([edge_exe(), f"--app={record['url']}"], close_fds=True)
++        subprocess.Popen([edge_exe(), f"--app={ui_url}"], close_fds=True)
+         mode = "edge-app-window"
+-    print(json.dumps({"status": "opened", "mode": mode, "run_id": record["run_id"], "url": record["url"], "controller_pid": record["pid"], "run_dir": str(run_dir)}, ensure_ascii=False, indent=2))
++    print(json.dumps({"status": "opened", "mode": mode, "run_id": record["run_id"], "url": ui_url, "controller_pid": record["pid"], "run_dir": str(run_dir)}, ensure_ascii=False, indent=2))
+     return 0
+ 
+ 

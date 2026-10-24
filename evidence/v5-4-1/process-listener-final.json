@@ -1,0 +1,6 @@
+{
+  "run_id": "96f768d3-cc58-43f0-ae73-14e616f94f0a",
+  "listener": {"address": "127.0.0.1", "port": 55360, "state": "Listen", "pid": 74108, "process": "python"},
+  "controller_health": {"ok": true, "revision": 2, "mutex": "owned", "snapshot_status": "idempotent"},
+  "old_bad_record_port_50851_listening": false
+}

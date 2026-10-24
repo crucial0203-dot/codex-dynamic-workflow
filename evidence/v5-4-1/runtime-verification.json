@@ -1,0 +1,31 @@
+{
+  "run_id": "96f768d3-cc58-43f0-ae73-14e616f94f0a",
+  "run_dir": "D:\\study\\workflow-ui-delivery\\v5-open-source-ui-port-20261024\\runs\\daily-20261024-151648-378189",
+  "url": "http://127.0.0.1:55360/?run_id=96f768d3-cc58-43f0-ae73-14e616f94f0a",
+  "controller_pid": 74108,
+  "health_http_status": 200,
+  "root_http_status": 200,
+  "view_http_status": 200,
+  "health": {
+    "ok": true,
+    "run_id": "96f768d3-cc58-43f0-ae73-14e616f94f0a",
+    "revision": 2,
+    "pid": 74108,
+    "mutex": "owned",
+    "snapshot_status": "idempotent"
+  },
+  "view_revision": 2,
+  "state_revision": 2,
+  "checkpoint_revision": 2,
+  "task_count": 12,
+  "execution_log_count": 13,
+  "agent_ids_recorded": [],
+  "task_statuses": {
+    "就绪": 1,
+    "等待依赖": 11
+  },
+  "snapshot_files": [
+    "snapshot-000000000001.json",
+    "snapshot-000000000002.json"
+  ]
+}

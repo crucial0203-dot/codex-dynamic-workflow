@@ -1,0 +1,11 @@
+{
+  "status": "stopped",
+  "run_id": "1a5a88ce-3430-4743-badd-79dc8aa4c200",
+  "controller_pid": 40896,
+  "edge_windows_terminated": false,
+  "receipt": {
+    "ok": true,
+    "status": "shutdown_accepted",
+    "run_id": "1a5a88ce-3430-4743-badd-79dc8aa4c200"
+  }
+}

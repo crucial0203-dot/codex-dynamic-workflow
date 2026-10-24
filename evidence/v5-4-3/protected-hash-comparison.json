@@ -1,0 +1,1964 @@
+[
+  {
+    "path": "C:\\Users\\chenquanda\\.codex\\skills\\learning-study-workflow\\SKILL.md",
+    "baseline": "9309B659C081794D79EB2462CB0010C20526B20EEBB2620B3E5F75FD463A98C6",
+    "current": "9309B659C081794D79EB2462CB0010C20526B20EEBB2620B3E5F75FD463A98C6",
+    "status": "match"
+  },
+  {
+    "path": "C:\\Users\\chenquanda\\.codex\\skills\\learning-study-workflow\\SKILL.md.bak-20261019",
+    "baseline": "3933B2BE3394AB194A786C692ABF6236B4DDEFFCA0E03A1D3BD60A12DE495376",
+    "current": "3933B2BE3394AB194A786C692ABF6236B4DDEFFCA0E03A1D3BD60A12DE495376",
+    "status": "match"
+  },
+  {
+    "path": "C:\\Users\\chenquanda\\.codex\\skills\\learning-study-workflow\\SKILL.md.bak-state-protocol-20261019",
+    "baseline": "D0FA1955EAA3A0B60869ACD5ECE230DF54D96A55420709F381C3AEEB15A6D04B",
+    "current": "D0FA1955EAA3A0B60869ACD5ECE230DF54D96A55420709F381C3AEEB15A6D04B",
+    "status": "match"
+  },
+  {
+    "path": "C:\\Users\\chenquanda\\.codex\\skills\\learning-study-workflow\\agents\\openai.yaml",
+    "baseline": "3478113D6F9F6603D62C151FB904D7D4F5DE5349C306A7785866B4623928F973",
+    "current": "3478113D6F9F6603D62C151FB904D7D4F5DE5349C306A7785866B4623928F973",
+    "status": "match"
+  },
+  {
+    "path": "C:\\Users\\chenquanda\\.codex\\skills\\learning-study-workflow\\assets\\learning-workflow-pencil.png",
+    "baseline": "F078D222D42BB2137596A7060A8EA5AE3088961687C941D063CE6494A1CCDE1F",
+    "current": "F078D222D42BB2137596A7060A8EA5AE3088961687C941D063CE6494A1CCDE1F",
+    "status": "match"
+  },
+  {
+    "path": "C:\\Users\\chenquanda\\.codex\\skills\\learning-study-workflow\\assets\\learning-workflow-pencil.svg",
+    "baseline": "F5305195D56357C16D8862BEB2A357DA1C428E7BD1DE6AEEE0D39182A13D5476",
+    "current": "F5305195D56357C16D8862BEB2A357DA1C428E7BD1DE6AEEE0D39182A13D5476",
+    "status": "match"
+  },
+  {
+    "path": "C:\\Users\\chenquanda\\.codex\\skills\\learning-study-workflow\\assets\\status-panel.html",
+    "baseline": "853860F6537D2AF9B3DF0DDD0404AAD93708E386A1423D9EE3BC4EAE00DE4521",
+    "current": "853860F6537D2AF9B3DF0DDD0404AAD93708E386A1423D9EE3BC4EAE00DE4521",
+    "status": "match"
+  },
+  {
+    "path": "C:\\Users\\chenquanda\\.codex\\skills\\learning-study-workflow\\references\\plan-template.json",
+    "baseline": "D43C75F5BE99418F22149677ACF7D9AA7CF97AFF883FB4B598CF87EBCC873D4A",
+    "current": "D43C75F5BE99418F22149677ACF7D9AA7CF97AFF883FB4B598CF87EBCC873D4A",
+    "status": "match"
+  },
+  {
+    "path": "C:\\Users\\chenquanda\\.codex\\skills\\learning-study-workflow\\references\\workflow-state-protocol.md",
+    "baseline": "D3D59CBFDC94CBCBCA10ED7FCB9E787BCE20780E19F35599BCB6406B3376EA81",
+    "current": "D3D59CBFDC94CBCBCA10ED7FCB9E787BCE20780E19F35599BCB6406B3376EA81",
+    "status": "match"
+  },
+  {
+    "path": "C:\\Users\\chenquanda\\.codex\\skills\\learning-study-workflow\\scripts\\workflow_state.py",
+    "baseline": "EA1092A5059ADE9D9A17301719A1170D30698C9F267E00AF724A5F39CB7494AF",
+    "current": "EA1092A5059ADE9D9A17301719A1170D30698C9F267E00AF724A5F39CB7494AF",
+    "status": "match"
+  },
+  {
+    "path": "C:\\Users\\chenquanda\\.codex\\skills\\learning-study-workflow\\scripts\\workflow_ui.py",
+    "baseline": "577A8CEDD34BDE1A19FD8790E009CBE7F3EC1B212C39B72117CF1F30A4D2F364",
+    "current": "577A8CEDD34BDE1A19FD8790E009CBE7F3EC1B212C39B72117CF1F30A4D2F364",
+    "status": "match"
+  },
+  {
+    "path": "C:\\Users\\chenquanda\\.codex\\skills\\learning-study-workflow\\tests\\test_status_panel.mjs",
+    "baseline": "31A2845BE057072D05D9919EA6F68D4CA068BB3AAF5FC67DEE2774802040BF63",
+    "current": "31A2845BE057072D05D9919EA6F68D4CA068BB3AAF5FC67DEE2774802040BF63",
+    "status": "match"
+  },
+  {
+    "path": "C:\\Users\\chenquanda\\.codex\\skills\\learning-study-workflow\\tests\\test_workflow_state.py",
+    "baseline": "76BCC53B467D96D1AC5C83AEC4EAF7FE4B21BE0CC6551AA94C03009CEC6E6361",
+    "current": "76BCC53B467D96D1AC5C83AEC4EAF7FE4B21BE0CC6551AA94C03009CEC6E6361",
+    "status": "match"
+  },
+  {
+    "path": "D:\\study\\workflow-ui-acceptance\\v4-2-prototype-20261023\\V4.2-acceptance.md",
+    "baseline": "C138BC8984884B2C2FB93731BCC0A66ECC6F33298270856E5691B9EE3F1BC9EE",
+    "current": "C138BC8984884B2C2FB93731BCC0A66ECC6F33298270856E5691B9EE3F1BC9EE",
+    "status": "match"
+  },
+  {
+    "path": "D:\\study\\workflow-ui-acceptance\\v4-2-prototype-20261023\\V4.2-architecture.md",
+    "baseline": "BFDF116CE3C4E22B2C634302DDBEE3BE0049DA5B12513B309AE6ACC8488590FA",
+    "current": "BFDF116CE3C4E22B2C634302DDBEE3BE0049DA5B12513B309AE6ACC8488590FA",
+    "status": "match"
+  },
+  {
+    "path": "D:\\study\\workflow-ui-acceptance\\v4-2-prototype-20261023\\V4.2-source-research.md",
+    "baseline": "E8184B19732657239C13512F8AFDA355B0070996B1ABEF459547F5CE0222D4A2",
+    "current": "E8184B19732657239C13512F8AFDA355B0070996B1ABEF459547F5CE0222D4A2",
+    "status": "match"
+  },
+  {
+    "path": "D:\\study\\workflow-ui-acceptance\\v4-2-prototype-20261023\\screenshots\\01-learning-timeline-dark.png",
+    "baseline": "A1AD14B5F1B9864094CD10A79FB862EAB63BAE0F89B4F8A8874CCAD380FACB90",
+    "current": "A1AD14B5F1B9864094CD10A79FB862EAB63BAE0F89B4F8A8874CCAD380FACB90",
+    "status": "match"
+  },
+  {
+    "path": "D:\\study\\workflow-ui-acceptance\\v4-2-prototype-20261023\\screenshots\\02-demo-status-advanced.png",
+    "baseline": "9558E778B33E8A3821129BEAD2ADD5EE952211DCD4D7CC14E695181FE3290057",
+    "current": "9558E778B33E8A3821129BEAD2ADD5EE952211DCD4D7CC14E695181FE3290057",
+    "status": "match"
+  },
+  {
+    "path": "D:\\study\\workflow-ui-acceptance\\v4-2-prototype-20261023\\screenshots\\03-linear-timeline.png",
+    "baseline": "F9F08F862E017BEFB0AACBED03B12EFCA6E8395A0E55895C242E2BAFFBAB9965",
+    "current": "F9F08F862E017BEFB0AACBED03B12EFCA6E8395A0E55895C242E2BAFFBAB9965",
+    "status": "match"
+  },
+  {
+    "path": "D:\\study\\workflow-ui-acceptance\\v4-2-prototype-20261023\\screenshots\\04-learning-dag.png",
+    "baseline": "904D1F1272A22892A597F65DE12C2BE0FB3999591EBC45F47DC1DA6EA14E37E5",
+    "current": "904D1F1272A22892A597F65DE12C2BE0FB3999591EBC45F47DC1DA6EA14E37E5",
+    "status": "match"
+  },
+  {
+    "path": "D:\\study\\workflow-ui-acceptance\\v4-2-prototype-20261023\\screenshots\\05-complex-12-node-dag.png",
+    "baseline": "7CB15876EC9A54A3545D87F5B4AD84710147A775D8DF492A8EAAB97A409FEE41",
+    "current": "7CB15876EC9A54A3545D87F5B4AD84710147A775D8DF492A8EAAB97A409FEE41",
+    "status": "match"
+  },
+  {
+    "path": "D:\\study\\workflow-ui-acceptance\\v4-2-prototype-20261023\\screenshots\\06-light-theme.png",
+    "baseline": "330AD35C678100DF381CC4A0A2B6DAB37CC994FC7BCE54215D80BA72BE4F9FDC",
+    "current": "330AD35C678100DF381CC4A0A2B6DAB37CC994FC7BCE54215D80BA72BE4F9FDC",
+    "status": "match"
+  },
+  {
+    "path": "D:\\study\\workflow-ui-acceptance\\v4-2-prototype-20261023\\screenshots\\07-narrow-940px.png",
+    "baseline": "A22A658394967675037F3AE9F42CF6783623A4B3693473161BF6CF87DFE63CF3",
+    "current": "A22A658394967675037F3AE9F42CF6783623A4B3693473161BF6CF87DFE63CF3",
+    "status": "match"
+  },
+  {
+    "path": "D:\\study\\workflow-ui-acceptance\\v4-2-prototype-20261023\\V4.2-ui-prototype\\index.html",
+    "baseline": "3984062FAF58C4D7FFB7FBD9112020EF81E14440EA9C3EA65E46E30F40C30BF5",
+    "current": "3984062FAF58C4D7FFB7FBD9112020EF81E14440EA9C3EA65E46E30F40C30BF5",
+    "status": "match"
+  },
+  {
+    "path": "D:\\study\\workflow-ui-acceptance\\v4-2-prototype-20261023\\V4.2-ui-prototype\\package-lock.json",
+    "baseline": "9B3C95FFB6688EE8051BD3CEE73DCFD33E3FD13A2FA213F8CDC704A71C503BA6",
+    "current": "9B3C95FFB6688EE8051BD3CEE73DCFD33E3FD13A2FA213F8CDC704A71C503BA6",
+    "status": "match"
+  },
+  {
+    "path": "D:\\study\\workflow-ui-acceptance\\v4-2-prototype-20261023\\V4.2-ui-prototype\\package.json",
+    "baseline": "2F048C857AA7143826C80B9DCF7C3B208EB84E8746C05B5F115CA2FD2F2CEFB3",
+    "current": "2F048C857AA7143826C80B9DCF7C3B208EB84E8746C05B5F115CA2FD2F2CEFB3",
+    "status": "match"
+  },
+  {
+    "path": "D:\\study\\workflow-ui-acceptance\\v4-2-prototype-20261023\\V4.2-ui-prototype\\README.md",
+    "baseline": "30C251DC9E6B0882383577B6D63309330EF1CE65CDF302F376AD1AD3757B5D10",
+    "current": "30C251DC9E6B0882383577B6D63309330EF1CE65CDF302F376AD1AD3757B5D10",
+    "status": "match"
+  },
+  {
+    "path": "D:\\study\\workflow-ui-acceptance\\v4-2-prototype-20261023\\V4.2-ui-prototype\\src\\main.jsx",
+    "baseline": "481259C1265A89AD6D16EF76A2E5490A3C3F46D3B184D9864052954B85409299",
+    "current": "481259C1265A89AD6D16EF76A2E5490A3C3F46D3B184D9864052954B85409299",
+    "status": "match"
+  },
+  {
+    "path": "D:\\study\\workflow-ui-acceptance\\v4-2-prototype-20261023\\V4.2-ui-prototype\\src\\overrides.css",
+    "baseline": "D8F46A6A336F9D99BF464AAF7A717426446C131DD5E70B8805D9F1C3A777270D",
+    "current": "D8F46A6A336F9D99BF464AAF7A717426446C131DD5E70B8805D9F1C3A777270D",
+    "status": "match"
+  },
+  {
+    "path": "D:\\study\\workflow-ui-acceptance\\v4-2-prototype-20261023\\V4.2-ui-prototype\\src\\styles.css",
+    "baseline": "544D619A497D732EA12ACDE7FD3353F93CD3CD10260E231BC25CBDEEEA540870",
+    "current": "544D619A497D732EA12ACDE7FD3353F93CD3CD10260E231BC25CBDEEEA540870",
+    "status": "match"
+  },
+  {
+    "path": "D:\\study\\workflow-ui-delivery\\v5-0-1\\package-lock.json",
+    "baseline": "4E509CC503ADC3CBD9F3CD6BF9745972D022E05465838EC1FC85DF9FA8C617FC",
+    "current": "4E509CC503ADC3CBD9F3CD6BF9745972D022E05465838EC1FC85DF9FA8C617FC",
+    "status": "match"
+  },
+  {
+    "path": "D:\\study\\workflow-ui-delivery\\v5-0-1\\package.json",
+    "baseline": "C6701043126B7858CA574334FFD1E28024DA4168969E8EB7935C41BBF1AF46D5",
+    "current": "C6701043126B7858CA574334FFD1E28024DA4168969E8EB7935C41BBF1AF46D5",
+    "status": "match"
+  },
+  {
+    "path": "D:\\study\\workflow-ui-delivery\\v5-0-1\\protected-hashes-before.json",
+    "baseline": "6DCE2FB086EDCF5631B84ADF6B3855CD4B8BBB1B550CB882AD9706F1057AB02A",
+    "current": "6DCE2FB086EDCF5631B84ADF6B3855CD4B8BBB1B550CB882AD9706F1057AB02A",
+    "status": "match"
+  },
+  {
+    "path": "D:\\study\\workflow-ui-delivery\\v5-0-1\\README.md",
+    "baseline": "19F41870843DE27F7A9FD2B0F71FCD1EF629FE6C06BB36EAAFC53025DA001B74",
+    "current": "19F41870843DE27F7A9FD2B0F71FCD1EF629FE6C06BB36EAAFC53025DA001B74",
+    "status": "match"
+  },
+  {
+    "path": "D:\\study\\workflow-ui-delivery\\v5-0-1\\Start-Workflow.ps1",
+    "baseline": "8C6867047AA6B05C7C6DCF88502523478427CB9B7A8A021F022C64A0C6C92BCA",
+    "current": "8C6867047AA6B05C7C6DCF88502523478427CB9B7A8A021F022C64A0C6C92BCA",
+    "status": "match"
+  },
+  {
+    "path": "D:\\study\\workflow-ui-delivery\\v5-0-1\\Stop-Workflow.ps1",
+    "baseline": "8CAA4F393B8A4A5B864978559ADB7B8AA58F37C7915A11E1207CDDC64007AE9B",
+    "current": "8CAA4F393B8A4A5B864978559ADB7B8AA58F37C7915A11E1207CDDC64007AE9B",
+    "status": "match"
+  },
+  {
+    "path": "D:\\study\\workflow-ui-delivery\\v5-0-1\\vite.config.js",
+    "baseline": "15FC6AB4654BCA0645E4AC06DB001CFB1DD6860CDD5D226F73AA01E83E49466E",
+    "current": "15FC6AB4654BCA0645E4AC06DB001CFB1DD6860CDD5D226F73AA01E83E49466E",
+    "status": "match"
+  },
+  {
+    "path": "D:\\study\\workflow-ui-delivery\\v5-0-1\\.agents\\skills\\v5-dynamic-workflow\\SKILL.md",
+    "baseline": "4D37FD190D306B44A6217732B2C29DF057F52F72BB3A8FD5B7756AA73BA4D285",
+    "current": "4D37FD190D306B44A6217732B2C29DF057F52F72BB3A8FD5B7756AA73BA4D285",
+    "status": "match"
+  },
+  {
+    "path": "D:\\study\\workflow-ui-delivery\\v5-0-1\\apps\\desktop\\package-lock.json",
+    "baseline": "A618F29956D6B8CAD9A7069A507BEE7330B0006D3A53AF9218805D2BFEAF4267",
+    "current": "A618F29956D6B8CAD9A7069A507BEE7330B0006D3A53AF9218805D2BFEAF4267",
+    "status": "match"
+  },
+  {
+    "path": "D:\\study\\workflow-ui-delivery\\v5-0-1\\apps\\desktop\\package.json",
+    "baseline": "07399943041051832912F23AB93CC8D4236337469794FA92087C0126C3B834EF",
+    "current": "07399943041051832912F23AB93CC8D4236337469794FA92087C0126C3B834EF",
+    "status": "match"
+  },
+  {
+    "path": "D:\\study\\workflow-ui-delivery\\v5-0-1\\apps\\desktop\\main\\main.cjs",
+    "baseline": "630B3B98A4F67955CCFC6DCF683617701CC5F31A2353EA0DFC08A25BC747330D",
+    "current": "630B3B98A4F67955CCFC6DCF683617701CC5F31A2353EA0DFC08A25BC747330D",
+    "status": "match"
+  },
+  {
+    "path": "D:\\study\\workflow-ui-delivery\\v5-0-1\\apps\\desktop\\preload\\preload.cjs",
+    "baseline": "8466C679815923B7F27BF078DDAD6170AF8FE98FE567E8719672DED4D8669931",
+    "current": "8466C679815923B7F27BF078DDAD6170AF8FE98FE567E8719672DED4D8669931",
+    "status": "match"
+  },
+  {
+    "path": "D:\\study\\workflow-ui-delivery\\v5-0-1\\apps\\desktop\\renderer\\index.html",
+    "baseline": "9ADBB876AFD30B97D2E8622E00AEE06B7FA34554E5DD88270D07BF4345C9947F",
+    "current": "9ADBB876AFD30B97D2E8622E00AEE06B7FA34554E5DD88270D07BF4345C9947F",
+    "status": "match"
+  },
+  {
+    "path": "D:\\study\\workflow-ui-delivery\\v5-0-1\\apps\\desktop\\renderer\\src\\main.jsx",
+    "baseline": "481259C1265A89AD6D16EF76A2E5490A3C3F46D3B184D9864052954B85409299",
+    "current": "481259C1265A89AD6D16EF76A2E5490A3C3F46D3B184D9864052954B85409299",
+    "status": "match"
+  },
+  {
+    "path": "D:\\study\\workflow-ui-delivery\\v5-0-1\\apps\\desktop\\renderer\\src\\overrides.css",
+    "baseline": "D8F46A6A336F9D99BF464AAF7A717426446C131DD5E70B8805D9F1C3A777270D",
+    "current": "D8F46A6A336F9D99BF464AAF7A717426446C131DD5E70B8805D9F1C3A777270D",
+    "status": "match"
+  },
+  {
+    "path": "D:\\study\\workflow-ui-delivery\\v5-0-1\\apps\\desktop\\renderer\\src\\styles.css",
+    "baseline": "544D619A497D732EA12ACDE7FD3353F93CD3CD10260E231BC25CBDEEEA540870",
+    "current": "544D619A497D732EA12ACDE7FD3353F93CD3CD10260E231BC25CBDEEEA540870",
+    "status": "match"
+  },
+  {
+    "path": "D:\\study\\workflow-ui-delivery\\v5-0-1\\apps\\desktop\\renderer\\src\\v5.css",
+    "baseline": "B681DC7561880CBBA2CD3AEF5C6EB69D48BB3E8F538BFAAEC55F7CA0BA6E3A84",
+    "current": "B681DC7561880CBBA2CD3AEF5C6EB69D48BB3E8F538BFAAEC55F7CA0BA6E3A84",
+    "status": "match"
+  },
+  {
+    "path": "D:\\study\\workflow-ui-delivery\\v5-0-1\\apps\\desktop\\renderer\\src\\v5.jsx",
+    "baseline": "2601B003B457E3EBDEF52A307DC5DDA9CC6FCE3C8FE47271D714B4D8E9CE7841",
+    "current": "2601B003B457E3EBDEF52A307DC5DDA9CC6FCE3C8FE47271D714B4D8E9CE7841",
+    "status": "match"
+  },
+  {
+    "path": "D:\\study\\workflow-ui-delivery\\v5-0-1\\controller\\agent-e2e-plan.json",
+    "baseline": "8715CA80C8AFB9926E15EA8290B32935DFE8B89D66E0E45AC5841A646936536F",
+    "current": "8715CA80C8AFB9926E15EA8290B32935DFE8B89D66E0E45AC5841A646936536F",
+    "status": "match"
+  },
+  {
+    "path": "D:\\study\\workflow-ui-delivery\\v5-0-1\\controller\\demo-plan.json",
+    "baseline": "81B7E871DE90364704A9A4E75EB9F0B300AF41B28F543E04568DF6A608241E3F",
+    "current": "81B7E871DE90364704A9A4E75EB9F0B300AF41B28F543E04568DF6A608241E3F",
+    "status": "match"
+  },
+  {
+    "path": "D:\\study\\workflow-ui-delivery\\v5-0-1\\controller\\service.py",
+    "baseline": "A3A4D6A231D76AEC3E3AEDFE042904C4933A88EC015FEA79609FF312DF31472B",
+    "current": "A3A4D6A231D76AEC3E3AEDFE042904C4933A88EC015FEA79609FF312DF31472B",
+    "status": "match"
+  },
+  {
+    "path": "D:\\study\\workflow-ui-delivery\\v5-0-1\\controller\\snapshots\\snapshot_channel.py",
+    "baseline": "D1F4A721A89455FEAC17B7D4FFD6617E408BAD72F3B68DC9BB2CC06C03CE662C",
+    "current": "D1F4A721A89455FEAC17B7D4FFD6617E408BAD72F3B68DC9BB2CC06C03CE662C",
+    "status": "match"
+  },
+  {
+    "path": "D:\\study\\workflow-ui-delivery\\v5-0-1\\controller\\state\\workflow_state.py",
+    "baseline": "C2C702229522DFF8268D8DEEBC45598E5709CF3076FA340C5279CBA3146D50EC",
+    "current": "C2C702229522DFF8268D8DEEBC45598E5709CF3076FA340C5279CBA3146D50EC",
+    "status": "match"
+  },
+  {
+    "path": "D:\\study\\workflow-ui-delivery\\v5-0-1\\docs\\acceptance.md",
+    "baseline": "FD5354F4EB6D0783DFF100293A5AF914CCAA54FF962731BDFB9641038FEA9E2F",
+    "current": "FD5354F4EB6D0783DFF100293A5AF914CCAA54FF962731BDFB9641038FEA9E2F",
+    "status": "match"
+  },
+  {
+    "path": "D:\\study\\workflow-ui-delivery\\v5-0-1\\docs\\architecture.md",
+    "baseline": "15E1607C1FC4A318C7CD29D742F9C5D0A0AAC609BD7F454B5A94519B27C9600C",
+    "current": "15E1607C1FC4A318C7CD29D742F9C5D0A0AAC609BD7F454B5A94519B27C9600C",
+    "status": "match"
+  },
+  {
+    "path": "D:\\study\\workflow-ui-delivery\\v5-0-1\\docs\\source-reuse-and-licenses.md",
+    "baseline": "DF7D5F283BE376EA8CD186CC5FA9CE684C9B308738B14836EFF9A4950701EE61",
+    "current": "DF7D5F283BE376EA8CD186CC5FA9CE684C9B308738B14836EFF9A4950701EE61",
+    "status": "match"
+  },
+  {
+    "path": "D:\\study\\workflow-ui-delivery\\v5-0-1\\docs\\V5.0.1-acceptance.md",
+    "baseline": "7233632E31D08D713BD429C82B35D4A73CB20BB14E5563755D9B31C7C17440AC",
+    "current": "7233632E31D08D713BD429C82B35D4A73CB20BB14E5563755D9B31C7C17440AC",
+    "status": "match"
+  },
+  {
+    "path": "D:\\study\\workflow-ui-delivery\\v5-0-1\\evidence\\browser-ui-acceptance.md",
+    "baseline": "E2757BB2DA62083F4FD1B16749D25DFA97A58399E7BC16441C201CF3589DAAD2",
+    "current": "E2757BB2DA62083F4FD1B16749D25DFA97A58399E7BC16441C201CF3589DAAD2",
+    "status": "match"
+  },
+  {
+    "path": "D:\\study\\workflow-ui-delivery\\v5-0-1\\evidence\\dependencies.log",
+    "baseline": "088461878860262CAF6970E69C78D2A202CE6DF92F503F9D0B68A28542AFFE08",
+    "current": "088461878860262CAF6970E69C78D2A202CE6DF92F503F9D0B68A28542AFFE08",
+    "status": "match"
+  },
+  {
+    "path": "D:\\study\\workflow-ui-delivery\\v5-0-1\\evidence\\desktop-main.log",
+    "baseline": "8DE065954625FD782139D91705F5B88C78D834FA07C3098BF9E49B751C857D9C",
+    "current": "8DE065954625FD782139D91705F5B88C78D834FA07C3098BF9E49B751C857D9C",
+    "status": "match"
+  },
+  {
+    "path": "D:\\study\\workflow-ui-delivery\\v5-0-1\\evidence\\electron-disable-gpu-and-events.json",
+    "baseline": "95B668F7E13CC9E3C35304EB732EE85F7A2D32F36F8761B16A5E2C9C538FAAFA",
+    "current": "95B668F7E13CC9E3C35304EB732EE85F7A2D32F36F8761B16A5E2C9C538FAAFA",
+    "status": "match"
+  },
+  {
+    "path": "D:\\study\\workflow-ui-delivery\\v5-0-1\\evidence\\electron-disable-gpu.stderr.log",
+    "baseline": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+    "current": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+    "status": "match"
+  },
+  {
+    "path": "D:\\study\\workflow-ui-delivery\\v5-0-1\\evidence\\electron-disable-gpu.stdout.log",
+    "baseline": "7EB70257593DA06F682A3DDDA54A9D260D4FC514F645237F5CA74B08F8DA61A6",
+    "current": "7EB70257593DA06F682A3DDDA54A9D260D4FC514F645237F5CA74B08F8DA61A6",
+    "status": "match"
+  },
+  {
+    "path": "D:\\study\\workflow-ui-delivery\\v5-0-1\\evidence\\electron-existing-logging-result.json",
+    "baseline": "379F0990E2390643A8BE346CF0FB02785E2354553CA1417992DC61484EC187A7",
+    "current": "379F0990E2390643A8BE346CF0FB02785E2354553CA1417992DC61484EC187A7",
+    "status": "match"
+  },
+  {
+    "path": "D:\\study\\workflow-ui-delivery\\v5-0-1\\evidence\\electron-existing-logging.stderr.log",
+    "baseline": "B8FA47F7B8B447962CA6578928179ACB0698720E72928A9BCE21577C27E5C7EC",
+    "current": "B8FA47F7B8B447962CA6578928179ACB0698720E72928A9BCE21577C27E5C7EC",
+    "status": "match"
+  },
+  {
+    "path": "D:\\study\\workflow-ui-delivery\\v5-0-1\\evidence\\electron-existing-logging.stdout.log",
+    "baseline": "7EB70257593DA06F682A3DDDA54A9D260D4FC514F645237F5CA74B08F8DA61A6",
+    "current": "7EB70257593DA06F682A3DDDA54A9D260D4FC514F645237F5CA74B08F8DA61A6",
+    "status": "match"
+  },
+  {
+    "path": "D:\\study\\workflow-ui-delivery\\v5-0-1\\evidence\\electron-launch-result.md",
+    "baseline": "B55379829AF6F34572DC0D02826B0D02EDCCB5704D86AA504C07EDEFED82E0CA",
+    "current": "B55379829AF6F34572DC0D02826B0D02EDCCB5704D86AA504C07EDEFED82E0CA",
+    "status": "match"
+  },
+  {
+    "path": "D:\\study\\workflow-ui-delivery\\v5-0-1\\evidence\\electron-launch.stderr.log",
+    "baseline": "0BFA8BBFD2803D934F03D3246429805682A2626D95E6CBD1D90B4270E3E452B3",
+    "current": "0BFA8BBFD2803D934F03D3246429805682A2626D95E6CBD1D90B4270E3E452B3",
+    "status": "match"
+  },
+  {
+    "path": "D:\\study\\workflow-ui-delivery\\v5-0-1\\evidence\\electron-launch.stdout.log",
+    "baseline": "7EB70257593DA06F682A3DDDA54A9D260D4FC514F645237F5CA74B08F8DA61A6",
+    "current": "7EB70257593DA06F682A3DDDA54A9D260D4FC514F645237F5CA74B08F8DA61A6",
+    "status": "match"
+  },
+  {
+    "path": "D:\\study\\workflow-ui-delivery\\v5-0-1\\evidence\\electron-minimal-result.json",
+    "baseline": "D96A74109BF2BACF1219B5C9A2FB0FC0EEC3BA7F1F96E4DE6C304EA0ECC01C08",
+    "current": "D96A74109BF2BACF1219B5C9A2FB0FC0EEC3BA7F1F96E4DE6C304EA0ECC01C08",
+    "status": "match"
+  },
+  {
+    "path": "D:\\study\\workflow-ui-delivery\\v5-0-1\\evidence\\electron-stderr.log",
+    "baseline": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+    "current": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+    "status": "match"
+  },
+  {
+    "path": "D:\\study\\workflow-ui-delivery\\v5-0-1\\evidence\\electron-stdout.log",
+    "baseline": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+    "current": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+    "status": "match"
+  },
+  {
+    "path": "D:\\study\\workflow-ui-delivery\\v5-0-1\\evidence\\launcher-smoke.txt",
+    "baseline": "93516824BE90AD2E86A745767C2E04A2790555721317E1BB56358A395195CB50",
+    "current": "93516824BE90AD2E86A745767C2E04A2790555721317E1BB56358A395195CB50",
+    "status": "match"
+  },
+  {
+    "path": "D:\\study\\workflow-ui-delivery\\v5-0-1\\evidence\\protected-hash-final.log",
+    "baseline": "3539F718B6643B6B2EE22A04FBA0B2C0E13A3D95BBADE7E94056AB83C03A5F35",
+    "current": "3539F718B6643B6B2EE22A04FBA0B2C0E13A3D95BBADE7E94056AB83C03A5F35",
+    "status": "match"
+  },
+  {
+    "path": "D:\\study\\workflow-ui-delivery\\v5-0-1\\evidence\\protected-hashes-after.json",
+    "baseline": "84DBD4D0BB76FBE8BB315720975F969BB8017EC0CCDD72C2AB85AFC80762C2A3",
+    "current": "84DBD4D0BB76FBE8BB315720975F969BB8017EC0CCDD72C2AB85AFC80762C2A3",
+    "status": "match"
+  },
+  {
+    "path": "D:\\study\\workflow-ui-delivery\\v5-0-1\\evidence\\unittest-final.log",
+    "baseline": "BA25CE333B7C4452C4483D1BBF31F8F2B43D39D2959F70124F4F0996AD58EABF",
+    "current": "BA25CE333B7C4452C4483D1BBF31F8F2B43D39D2959F70124F4F0996AD58EABF",
+    "status": "match"
+  },
+  {
+    "path": "D:\\study\\workflow-ui-delivery\\v5-0-1\\evidence\\unittest.log",
+    "baseline": "C9CAF6F35F71F754241ADED8B21B62A29B91600FCBA33C7BC1311CA30C033068",
+    "current": "C9CAF6F35F71F754241ADED8B21B62A29B91600FCBA33C7BC1311CA30C033068",
+    "status": "match"
+  },
+  {
+    "path": "D:\\study\\workflow-ui-delivery\\v5-0-1\\evidence\\v5.0-frozen-manifest.json",
+    "baseline": "F78A09FAF09EF282658C3699408EDD49B5384A32475EE07A15F5BA653EF3B6D4",
+    "current": "F78A09FAF09EF282658C3699408EDD49B5384A32475EE07A15F5BA653EF3B6D4",
+    "status": "match"
+  },
+  {
+    "path": "D:\\study\\workflow-ui-delivery\\v5-0-1\\evidence\\v5.0.1-protected-hash-check.json",
+    "baseline": "6819792FED85DF0523B7DA65BBB63777A31B438B39706CB8D90505A68E6CE90B",
+    "current": "6819792FED85DF0523B7DA65BBB63777A31B438B39706CB8D90505A68E6CE90B",
+    "status": "match"
+  },
+  {
+    "path": "D:\\study\\workflow-ui-delivery\\v5-0-1\\evidence\\v5.0.1-real-agent-e2e-final.json",
+    "baseline": "8CBC52161E7899F13FECCB4BB9D2862E1DD3B4656D772119CA4B0010E6227BBB",
+    "current": "8CBC52161E7899F13FECCB4BB9D2862E1DD3B4656D772119CA4B0010E6227BBB",
+    "status": "match"
+  },
+  {
+    "path": "D:\\study\\workflow-ui-delivery\\v5-0-1\\evidence\\v5.0.1-real-agent-e2e-final.md",
+    "baseline": "2029437EAAA250564A4E4265A862C7CADDC172B718168F886601D64B8D082E5C",
+    "current": "2029437EAAA250564A4E4265A862C7CADDC172B718168F886601D64B8D082E5C",
+    "status": "match"
+  },
+  {
+    "path": "D:\\study\\workflow-ui-delivery\\v5-0-1\\evidence\\v5.0.1-static-checks.log",
+    "baseline": "F477179D7A4DA8760592FA64F1DADAF113BCE1F709157A3BAD70EBED92BDA1FF",
+    "current": "F477179D7A4DA8760592FA64F1DADAF113BCE1F709157A3BAD70EBED92BDA1FF",
+    "status": "match"
+  },
+  {
+    "path": "D:\\study\\workflow-ui-delivery\\v5-0-1\\evidence\\v5.0.1-unittest.log",
+    "baseline": "57858CEF1BC1F904D4D06429D078F76827AB19E367AFC3C290CCF56309D2D3B5",
+    "current": "57858CEF1BC1F904D4D06429D078F76827AB19E367AFC3C290CCF56309D2D3B5",
+    "status": "match"
+  },
+  {
+    "path": "D:\\study\\workflow-ui-delivery\\v5-0-1\\evidence\\v5.0.1-vite-build.log",
+    "baseline": "003C53F628AEA7CF47A061EB514AC17B13E22279C0761CE28FF919F809ADBE2B",
+    "current": "003C53F628AEA7CF47A061EB514AC17B13E22279C0761CE28FF919F809ADBE2B",
+    "status": "match"
+  },
+  {
+    "path": "D:\\study\\workflow-ui-delivery\\v5-0-1\\evidence\\vite-build-final.log",
+    "baseline": "1DE81541E224C0B9F93FA2F5664969DB655D09D41070D244A1D072446EA15CDB",
+    "current": "1DE81541E224C0B9F93FA2F5664969DB655D09D41070D244A1D072446EA15CDB",
+    "status": "match"
+  },
+  {
+    "path": "D:\\study\\workflow-ui-delivery\\v5-0-1\\evidence\\vite-build.log",
+    "baseline": "F1E5F8AD9BC7190A16F4EBC4E526350E5CB1FE2F532A62223D94195D982F2617",
+    "current": "F1E5F8AD9BC7190A16F4EBC4E526350E5CB1FE2F532A62223D94195D982F2617",
+    "status": "match"
+  },
+  {
+    "path": "D:\\study\\workflow-ui-delivery\\v5-0-1\\evidence\\electron-minimal\\main.cjs",
+    "baseline": "F2A30579F525D14D9D55CF26A7087B2DCE0A6208C706D39BA61D5544C38E3300",
+    "current": "F2A30579F525D14D9D55CF26A7087B2DCE0A6208C706D39BA61D5544C38E3300",
+    "status": "match"
+  },
+  {
+    "path": "D:\\study\\workflow-ui-delivery\\v5-0-1\\evidence\\electron-minimal\\package.json",
+    "baseline": "112957D74FFAEC5EFA493B546E213413C004B11C51D83E32E681284ED6C1984F",
+    "current": "112957D74FFAEC5EFA493B546E213413C004B11C51D83E32E681284ED6C1984F",
+    "status": "match"
+  },
+  {
+    "path": "D:\\study\\workflow-ui-delivery\\v5-0-1\\evidence\\electron-minimal\\stderr.log",
+    "baseline": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+    "current": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+    "status": "match"
+  },
+  {
+    "path": "D:\\study\\workflow-ui-delivery\\v5-0-1\\evidence\\electron-minimal\\stdout.log",
+    "baseline": "7EB70257593DA06F682A3DDDA54A9D260D4FC514F645237F5CA74B08F8DA61A6",
+    "current": "7EB70257593DA06F682A3DDDA54A9D260D4FC514F645237F5CA74B08F8DA61A6",
+    "status": "match"
+  },
+  {
+    "path": "D:\\study\\workflow-ui-delivery\\v5-0-1\\runs\\agent-e2e-20261023-175203-727\\controller-inbox.sqlite3",
+    "baseline": "FCCDDD0683A77E380F6E0DDE878F6FED10853D5D2E594BC1A155423CE8C2D90B",
+    "current": "FCCDDD0683A77E380F6E0DDE878F6FED10853D5D2E594BC1A155423CE8C2D90B",
+    "status": "match"
+  },
+  {
+    "path": "D:\\study\\workflow-ui-delivery\\v5-0-1\\runs\\agent-e2e-20261023-175203-727\\controller-process.json",
+    "baseline": "F5527DAA2E8C91C8A59B784E48D1A0629802B34BAB2E33838FA3E3180290A6D8",
+    "current": "F5527DAA2E8C91C8A59B784E48D1A0629802B34BAB2E33838FA3E3180290A6D8",
+    "status": "match"
+  },
+  {
+    "path": "D:\\study\\workflow-ui-delivery\\v5-0-1\\runs\\agent-e2e-20261023-175203-727\\controller.stderr.log",
+    "baseline": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+    "current": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+    "status": "match"
+  },
+  {
+    "path": "D:\\study\\workflow-ui-delivery\\v5-0-1\\runs\\agent-e2e-20261023-175203-727\\controller.stdout.log",
+    "baseline": "89F3E2758E0B7F3FE760FACA9563A33D6AA844D4D9178502092DD784563359EB",
+    "current": "89F3E2758E0B7F3FE760FACA9563A33D6AA844D4D9178502092DD784563359EB",
+    "status": "match"
+  },
+  {
+    "path": "D:\\study\\workflow-ui-delivery\\v5-0-1\\runs\\agent-e2e-20261023-175203-727\\state.json",
+    "baseline": "8E0968240E0FB61FED667857C64D0F988564987BEFFC005CC367EB925B560016",
+    "current": "8E0968240E0FB61FED667857C64D0F988564987BEFFC005CC367EB925B560016",
+    "status": "match"
+  },
+  {
+    "path": "D:\\study\\workflow-ui-delivery\\v5-0-1\\runs\\agent-e2e-20261023-175203-727\\v5-run.json",
+    "baseline": "2AD804A3B91B6ADBECCCE95E41385281E07D04AC6ACDD2ADCC98488E580B883A",
+    "current": "2AD804A3B91B6ADBECCCE95E41385281E07D04AC6ACDD2ADCC98488E580B883A",
+    "status": "match"
+  },
+  {
+    "path": "D:\\study\\workflow-ui-delivery\\v5-0-1\\runs\\agent-e2e-20261023-175203-727\\state.json.snapshots\\snapshot-000000000001.json",
+    "baseline": "8E0968240E0FB61FED667857C64D0F988564987BEFFC005CC367EB925B560016",
+    "current": "8E0968240E0FB61FED667857C64D0F988564987BEFFC005CC367EB925B560016",
+    "status": "match"
+  },
+  {
+    "path": "D:\\study\\workflow-ui-delivery\\v5-0-1\\runs\\agent-e2e-20261023-175350-089\\controller-client-receipts.jsonl",
+    "baseline": "817715D300FD3ACC160BD358FB6D73532DBBFEEF47532068CCB6BE8407FEE24E",
+    "current": "817715D300FD3ACC160BD358FB6D73532DBBFEEF47532068CCB6BE8407FEE24E",
+    "status": "match"
+  },
+  {
+    "path": "D:\\study\\workflow-ui-delivery\\v5-0-1\\runs\\agent-e2e-20261023-175350-089\\controller-inbox.sqlite3",
+    "baseline": "DD901EA0E468F7D5B13C831B1CB11A70F7223B49E6C74ABE0B31F54F1F7074A1",
+    "current": "DD901EA0E468F7D5B13C831B1CB11A70F7223B49E6C74ABE0B31F54F1F7074A1",
+    "status": "match"
+  },
+  {
+    "path": "D:\\study\\workflow-ui-delivery\\v5-0-1\\runs\\agent-e2e-20261023-175350-089\\controller-process.json",
+    "baseline": "4BB5E1C7C9B72392858C29A415D868441565A279AC6639AC7B737596A066E452",
+    "current": "4BB5E1C7C9B72392858C29A415D868441565A279AC6639AC7B737596A066E452",
+    "status": "match"
+  },
+  {
+    "path": "D:\\study\\workflow-ui-delivery\\v5-0-1\\runs\\agent-e2e-20261023-175350-089\\controller.stderr.log",
+    "baseline": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+    "current": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+    "status": "match"
+  },
+  {
+    "path": "D:\\study\\workflow-ui-delivery\\v5-0-1\\runs\\agent-e2e-20261023-175350-089\\controller.stdout.log",
+    "baseline": "C7AF4C95300579AE327B4485F5B1D12E89364852EF08D38368133969DECA2EA6",
+    "current": "C7AF4C95300579AE327B4485F5B1D12E89364852EF08D38368133969DECA2EA6",
+    "status": "match"
+  },
+  {
+    "path": "D:\\study\\workflow-ui-delivery\\v5-0-1\\runs\\agent-e2e-20261023-175350-089\\state.json",
+    "baseline": "812FEACC1461494D2D08E5FA54039D14D30C1418F186D95E2CE486C004D6D54E",
+    "current": "812FEACC1461494D2D08E5FA54039D14D30C1418F186D95E2CE486C004D6D54E",
+    "status": "match"
+  },
+  {
+    "path": "D:\\study\\workflow-ui-delivery\\v5-0-1\\runs\\agent-e2e-20261023-175350-089\\v5-run.json",
+    "baseline": "59867E52B2D45FC9D1EB4D488A4CFB138D0291DC24D063AE9C4A942DED9E7222",
+    "current": "59867E52B2D45FC9D1EB4D488A4CFB138D0291DC24D063AE9C4A942DED9E7222",
+    "status": "match"
+  },
+  {
+    "path": "D:\\study\\workflow-ui-delivery\\v5-0-1\\runs\\agent-e2e-20261023-175350-089\\commands\\876f34cf-4105-4104-b8de-54e7fa854cd5.json",
+    "baseline": "40AC1DA5E9AD9D2AD8E191CBD8050A350363E412CD485E1DD1009C272FA84A45",
+    "current": "40AC1DA5E9AD9D2AD8E191CBD8050A350363E412CD485E1DD1009C272FA84A45",
+    "status": "match"
+  },
+  {
+    "path": "D:\\study\\workflow-ui-delivery\\v5-0-1\\runs\\agent-e2e-20261023-175350-089\\commands\\bb0ec042-19e4-437c-8cbf-d1d0b3bb71e3.json",
+    "baseline": "FF62A706980CC090AE08558316C70A882CDDE490235B17B8A8B821A106207A14",
+    "current": "FF62A706980CC090AE08558316C70A882CDDE490235B17B8A8B821A106207A14",
+    "status": "match"
+  },
+  {
+    "path": "D:\\study\\workflow-ui-delivery\\v5-0-1\\runs\\agent-e2e-20261023-175350-089\\commands\\d0cf05e9-8202-41f2-aa21-ab6ba08c5dff.json",
+    "baseline": "0DC9A0B44DCEF8D9505900F63038BAF2A8530E0E9D2B9F4FB5C0D9B54D8DCFF4",
+    "current": "0DC9A0B44DCEF8D9505900F63038BAF2A8530E0E9D2B9F4FB5C0D9B54D8DCFF4",
+    "status": "match"
+  },
+  {
+    "path": "D:\\study\\workflow-ui-delivery\\v5-0-1\\runs\\agent-e2e-20261023-175350-089\\commands\\ead45780-71a3-4ee0-97ca-ff85b2c031fa.json",
+    "baseline": "F7C8718D9455853EBD885F49A168DF42F7A61210C46417F75CC499512AADD1C7",
+    "current": "F7C8718D9455853EBD885F49A168DF42F7A61210C46417F75CC499512AADD1C7",
+    "status": "match"
+  },
+  {
+    "path": "D:\\study\\workflow-ui-delivery\\v5-0-1\\runs\\agent-e2e-20261023-175350-089\\commands\\ec8fdbd7-2529-4b13-9641-113d2f713a77.json",
+    "baseline": "E016FCBC70ABD56A37EDF7FDCCCF9D6A544E535FD78D3F5FC471E3E2AFB66309",
+    "current": "E016FCBC70ABD56A37EDF7FDCCCF9D6A544E535FD78D3F5FC471E3E2AFB66309",
+    "status": "match"
+  },
+  {
+    "path": "D:\\study\\workflow-ui-delivery\\v5-0-1\\runs\\agent-e2e-20261023-175350-089\\results\\13e012fd-3a8f-4c4c-9bd1-b4dcba40c30e.json",
+    "baseline": "8A3E03BB79294F8944D02501E235E3B07F7FC7826D448F6EF5588218D04835A0",
+    "current": "8A3E03BB79294F8944D02501E235E3B07F7FC7826D448F6EF5588218D04835A0",
+    "status": "match"
+  },
+  {
+    "path": "D:\\study\\workflow-ui-delivery\\v5-0-1\\runs\\agent-e2e-20261023-175350-089\\results\\acceptance-check.json",
+    "baseline": "1E51F19883BC49EB3AE66D75A517031AE1A2AB17DB2546967EA0FA08ABF0A9E1",
+    "current": "1E51F19883BC49EB3AE66D75A517031AE1A2AB17DB2546967EA0FA08ABF0A9E1",
+    "status": "match"
+  },
+  {
+    "path": "D:\\study\\workflow-ui-delivery\\v5-0-1\\runs\\agent-e2e-20261023-175350-089\\results\\acceptance-check.md",
+    "baseline": "8C7EE510E3AB345193CF1199B5E1FCE1F8E40A5390058666E2C44B2699C1B46D",
+    "current": "8C7EE510E3AB345193CF1199B5E1FCE1F8E40A5390058666E2C44B2699C1B46D",
+    "status": "match"
+  },
+  {
+    "path": "D:\\study\\workflow-ui-delivery\\v5-0-1\\runs\\agent-e2e-20261023-175350-089\\results\\agent-link.json",
+    "baseline": "3AE6F3CB94A3BF1A7CBCA9921C66FE20DE1E482F270A720F4811B38AAF1DD088",
+    "current": "3AE6F3CB94A3BF1A7CBCA9921C66FE20DE1E482F270A720F4811B38AAF1DD088",
+    "status": "match"
+  },
+  {
+    "path": "D:\\study\\workflow-ui-delivery\\v5-0-1\\runs\\agent-e2e-20261023-175350-089\\results\\c7913c89-d713-4449-ab33-2a072e27690b.json",
+    "baseline": "52442363DF918F622DEB7775837294A605F6871C546C7537B47FD37041051CA4",
+    "current": "52442363DF918F622DEB7775837294A605F6871C546C7537B47FD37041051CA4",
+    "status": "match"
+  },
+  {
+    "path": "D:\\study\\workflow-ui-delivery\\v5-0-1\\runs\\agent-e2e-20261023-175350-089\\results\\complete-analyze.json",
+    "baseline": "50FB4022BE413DD32B2C92A41BCFA1CAB9EFF312BC987B5DD77BEF32EBD81A33",
+    "current": "50FB4022BE413DD32B2C92A41BCFA1CAB9EFF312BC987B5DD77BEF32EBD81A33",
+    "status": "match"
+  },
+  {
+    "path": "D:\\study\\workflow-ui-delivery\\v5-0-1\\runs\\agent-e2e-20261023-175350-089\\results\\complete-main-acceptance.json",
+    "baseline": "0B8B809BEB59B1BBA751464A983F47B62164249D8F88DFC08E987A28FCB18566",
+    "current": "0B8B809BEB59B1BBA751464A983F47B62164249D8F88DFC08E987A28FCB18566",
+    "status": "match"
+  },
+  {
+    "path": "D:\\study\\workflow-ui-delivery\\v5-0-1\\runs\\agent-e2e-20261023-175350-089\\results\\complete-native-agent.json",
+    "baseline": "5B9C96AF237A943EF403E9BF00626B0F675344D26AB268EC32D85BDAAEBD5E6A",
+    "current": "5B9C96AF237A943EF403E9BF00626B0F675344D26AB268EC32D85BDAAEBD5E6A",
+    "status": "match"
+  },
+  {
+    "path": "D:\\study\\workflow-ui-delivery\\v5-0-1\\runs\\agent-e2e-20261023-175350-089\\results\\ead45780-71a3-4ee0-97ca-ff85b2c031fa.json",
+    "baseline": "BE0285683CF5EC39B3775117BFACB2F17EBD41E8621FE94A371BCA8EF5E8DD1B",
+    "current": "BE0285683CF5EC39B3775117BFACB2F17EBD41E8621FE94A371BCA8EF5E8DD1B",
+    "status": "match"
+  },
+  {
+    "path": "D:\\study\\workflow-ui-delivery\\v5-0-1\\runs\\agent-e2e-20261023-175350-089\\results\\ec8fdbd7-2529-4b13-9641-113d2f713a77.json",
+    "baseline": "3989A6DE48ACEA661621C1D2F208F250AFE32A339F1DB9C18D910815656DA8D5",
+    "current": "3989A6DE48ACEA661621C1D2F208F250AFE32A339F1DB9C18D910815656DA8D5",
+    "status": "match"
+  },
+  {
+    "path": "D:\\study\\workflow-ui-delivery\\v5-0-1\\runs\\agent-e2e-20261023-175350-089\\results\\native-agent-review.md",
+    "baseline": "0183B3B4587C87C812236F02B8EBF72A999D4B90C7C510BECC28CD0199B49A19",
+    "current": "0183B3B4587C87C812236F02B8EBF72A999D4B90C7C510BECC28CD0199B49A19",
+    "status": "match"
+  },
+  {
+    "path": "D:\\study\\workflow-ui-delivery\\v5-0-1\\runs\\agent-e2e-20261023-175350-089\\results\\requirements.md",
+    "baseline": "ACADF4D45E6EAE76CF1692774CC85A7BDDFC7CFB2136DF6615B972C4FB088943",
+    "current": "ACADF4D45E6EAE76CF1692774CC85A7BDDFC7CFB2136DF6615B972C4FB088943",
+    "status": "match"
+  },
+  {
+    "path": "D:\\study\\workflow-ui-delivery\\v5-0-1\\runs\\agent-e2e-20261023-175350-089\\state.json.snapshots\\snapshot-000000000001.json",
+    "baseline": "89A3C5E7408C5F73C79D3142FD77CE4DC7B435DD42DD6E291D2D3B9D14B4DBA0",
+    "current": "89A3C5E7408C5F73C79D3142FD77CE4DC7B435DD42DD6E291D2D3B9D14B4DBA0",
+    "status": "match"
+  },
+  {
+    "path": "D:\\study\\workflow-ui-delivery\\v5-0-1\\runs\\agent-e2e-20261023-175350-089\\state.json.snapshots\\snapshot-000000000002.json",
+    "baseline": "F060C4C2EE93AFDB4B2EF76B524F8E6C5B667B4A1961D6C5216BE22046FA1E2C",
+    "current": "F060C4C2EE93AFDB4B2EF76B524F8E6C5B667B4A1961D6C5216BE22046FA1E2C",
+    "status": "match"
+  },
+  {
+    "path": "D:\\study\\workflow-ui-delivery\\v5-0-1\\runs\\agent-e2e-20261023-175350-089\\state.json.snapshots\\snapshot-000000000003.json",
+    "baseline": "55B0FCABAC18AE1D73630F29843C0CB6BF6FB7C92CED416785B35466E816DA59",
+    "current": "55B0FCABAC18AE1D73630F29843C0CB6BF6FB7C92CED416785B35466E816DA59",
+    "status": "match"
+  },
+  {
+    "path": "D:\\study\\workflow-ui-delivery\\v5-0-1\\runs\\agent-e2e-20261023-175350-089\\state.json.snapshots\\snapshot-000000000004.json",
+    "baseline": "FDC3E24DEF89BE7CC4372D1B835C7D2477FD4FA9C5F78D94F36E4DB1C863B675",
+    "current": "FDC3E24DEF89BE7CC4372D1B835C7D2477FD4FA9C5F78D94F36E4DB1C863B675",
+    "status": "match"
+  },
+  {
+    "path": "D:\\study\\workflow-ui-delivery\\v5-0-1\\runs\\agent-e2e-20261023-175350-089\\state.json.snapshots\\snapshot-000000000005.json",
+    "baseline": "33D15DA7F66346CCF416E0493C3825FE9C4BF4AD080C600A4B2ABF0AB0A2C601",
+    "current": "33D15DA7F66346CCF416E0493C3825FE9C4BF4AD080C600A4B2ABF0AB0A2C601",
+    "status": "match"
+  },
+  {
+    "path": "D:\\study\\workflow-ui-delivery\\v5-0-1\\runs\\agent-e2e-20261023-175350-089\\state.json.snapshots\\snapshot-000000000006.json",
+    "baseline": "4E213B230707E2558667D0DA809FDA6193028512208ED59654F7C7F7E3DD4037",
+    "current": "4E213B230707E2558667D0DA809FDA6193028512208ED59654F7C7F7E3DD4037",
+    "status": "match"
+  },
+  {
+    "path": "D:\\study\\workflow-ui-delivery\\v5-0-1\\runs\\agent-e2e-20261023-175350-089\\state.json.snapshots\\snapshot-000000000007.json",
+    "baseline": "CA965D6D3C7C4E8D26192C7C0BA75293FC1878C27789D541FA67783D59220C47",
+    "current": "CA965D6D3C7C4E8D26192C7C0BA75293FC1878C27789D541FA67783D59220C47",
+    "status": "match"
+  },
+  {
+    "path": "D:\\study\\workflow-ui-delivery\\v5-0-1\\runs\\agent-e2e-20261023-175350-089\\state.json.snapshots\\snapshot-000000000008.json",
+    "baseline": "6C7E805430D2D931C510AC84D2DAF1F56E31936E315CF5A2036A7565DCAE2B35",
+    "current": "6C7E805430D2D931C510AC84D2DAF1F56E31936E315CF5A2036A7565DCAE2B35",
+    "status": "match"
+  },
+  {
+    "path": "D:\\study\\workflow-ui-delivery\\v5-0-1\\runs\\agent-e2e-20261023-175350-089\\state.json.snapshots\\snapshot-000000000009.json",
+    "baseline": "812FEACC1461494D2D08E5FA54039D14D30C1418F186D95E2CE486C004D6D54E",
+    "current": "812FEACC1461494D2D08E5FA54039D14D30C1418F186D95E2CE486C004D6D54E",
+    "status": "match"
+  },
+  {
+    "path": "D:\\study\\workflow-ui-delivery\\v5-0-1\\scripts\\controller_client.py",
+    "baseline": "4EDD04339736401E624D858A9083221A686B6C487156F195142CDB158A67C1DA",
+    "current": "4EDD04339736401E624D858A9083221A686B6C487156F195142CDB158A67C1DA",
+    "status": "match"
+  },
+  {
+    "path": "D:\\study\\workflow-ui-delivery\\v5-0-1\\scripts\\Start-Agent-E2E.ps1",
+    "baseline": "D47B1E8680DADECF09B4FF897E0855DB9C3D3A22910E307616C3DD82135DA6B0",
+    "current": "D47B1E8680DADECF09B4FF897E0855DB9C3D3A22910E307616C3DD82135DA6B0",
+    "status": "match"
+  },
+  {
+    "path": "D:\\study\\workflow-ui-delivery\\v5-0-1\\scripts\\verify_agent_e2e.py",
+    "baseline": "979E7913E27F4DBB9ED87A6A7F5DD9A92FB18BA6319AB5DE9780C24AF747C801",
+    "current": "979E7913E27F4DBB9ED87A6A7F5DD9A92FB18BA6319AB5DE9780C24AF747C801",
+    "status": "match"
+  },
+  {
+    "path": "D:\\study\\workflow-ui-delivery\\v5-0-1\\scripts\\verify_protected_hashes.py",
+    "baseline": "15E3FB1860FE7F6DB9F87AB4793B236E5DAF451257FF605B886F09E4C9ACE0E8",
+    "current": "15E3FB1860FE7F6DB9F87AB4793B236E5DAF451257FF605B886F09E4C9ACE0E8",
+    "status": "match"
+  },
+  {
+    "path": "D:\\study\\workflow-ui-delivery\\v5-0-1\\scripts\\verify-protected-hashes.ps1",
+    "baseline": "CB881660D7A5F5672535C99041F3C9BFF2D8E51C501F0D0B89B861EC501CEACD",
+    "current": "CB881660D7A5F5672535C99041F3C9BFF2D8E51C501F0D0B89B861EC501CEACD",
+    "status": "match"
+  },
+  {
+    "path": "D:\\study\\workflow-ui-delivery\\v5-0-1\\tests\\test_controller.py",
+    "baseline": "78F726679AA00658F578B7000D06165573661DADB76B84D766E6A348BCA2E647",
+    "current": "78F726679AA00658F578B7000D06165573661DADB76B84D766E6A348BCA2E647",
+    "status": "match"
+  },
+  {
+    "path": "D:\\study\\workflow-ui-delivery\\v5-1-ui-redesign-20261023\\package-lock.json",
+    "baseline": "4E509CC503ADC3CBD9F3CD6BF9745972D022E05465838EC1FC85DF9FA8C617FC",
+    "current": "4E509CC503ADC3CBD9F3CD6BF9745972D022E05465838EC1FC85DF9FA8C617FC",
+    "status": "match"
+  },
+  {
+    "path": "D:\\study\\workflow-ui-delivery\\v5-1-ui-redesign-20261023\\package.json",
+    "baseline": "8F15C9AEE866357F0C60CE8F02918BC9B457BF1A82CB2F3F67385D529BDBD364",
+    "current": "8F15C9AEE866357F0C60CE8F02918BC9B457BF1A82CB2F3F67385D529BDBD364",
+    "status": "match"
+  },
+  {
+    "path": "D:\\study\\workflow-ui-delivery\\v5-1-ui-redesign-20261023\\README.md",
+    "baseline": "CB766784797F86FEF2A56677A75A6140BB92FDC1A171BDD25800812EC3106D77",
+    "current": "CB766784797F86FEF2A56677A75A6140BB92FDC1A171BDD25800812EC3106D77",
+    "status": "match"
+  },
+  {
+    "path": "D:\\study\\workflow-ui-delivery\\v5-1-ui-redesign-20261023\\vite.config.js",
+    "baseline": "A260FA571B0D8421859C7D4D530CF8A3A2E95A83DF77B4FD79808F984CC8439A",
+    "current": "A260FA571B0D8421859C7D4D530CF8A3A2E95A83DF77B4FD79808F984CC8439A",
+    "status": "match"
+  },
+  {
+    "path": "D:\\study\\workflow-ui-delivery\\v5-1-ui-redesign-20261023\\apps\\desktop\\renderer\\index.html",
+    "baseline": "026A0283B165856BCFBA6D8716E012194B3DFCB036123B9550A48FED8F4B545F",
+    "current": "026A0283B165856BCFBA6D8716E012194B3DFCB036123B9550A48FED8F4B545F",
+    "status": "match"
+  },
+  {
+    "path": "D:\\study\\workflow-ui-delivery\\v5-1-ui-redesign-20261023\\apps\\desktop\\renderer\\src\\main.jsx",
+    "baseline": "481259C1265A89AD6D16EF76A2E5490A3C3F46D3B184D9864052954B85409299",
+    "current": "481259C1265A89AD6D16EF76A2E5490A3C3F46D3B184D9864052954B85409299",
+    "status": "match"
+  },
+  {
+    "path": "D:\\study\\workflow-ui-delivery\\v5-1-ui-redesign-20261023\\apps\\desktop\\renderer\\src\\overrides.css",
+    "baseline": "D8F46A6A336F9D99BF464AAF7A717426446C131DD5E70B8805D9F1C3A777270D",
+    "current": "D8F46A6A336F9D99BF464AAF7A717426446C131DD5E70B8805D9F1C3A777270D",
+    "status": "match"
+  },
+  {
+    "path": "D:\\study\\workflow-ui-delivery\\v5-1-ui-redesign-20261023\\apps\\desktop\\renderer\\src\\status-model.js",
+    "baseline": "32BAD4D8A41E53FEFA3D37793F9BA09135248D4AF86173DAAB0774592ED669BE",
+    "current": "32BAD4D8A41E53FEFA3D37793F9BA09135248D4AF86173DAAB0774592ED669BE",
+    "status": "match"
+  },
+  {
+    "path": "D:\\study\\workflow-ui-delivery\\v5-1-ui-redesign-20261023\\apps\\desktop\\renderer\\src\\styles.css",
+    "baseline": "544D619A497D732EA12ACDE7FD3353F93CD3CD10260E231BC25CBDEEEA540870",
+    "current": "544D619A497D732EA12ACDE7FD3353F93CD3CD10260E231BC25CBDEEEA540870",
+    "status": "match"
+  },
+  {
+    "path": "D:\\study\\workflow-ui-delivery\\v5-1-ui-redesign-20261023\\apps\\desktop\\renderer\\src\\v5.css",
+    "baseline": "DC0BA7B4FF2255B1E13FCAB850BEE84FDCF37D71D3BD6DDB9D74354FCC30F14A",
+    "current": "DC0BA7B4FF2255B1E13FCAB850BEE84FDCF37D71D3BD6DDB9D74354FCC30F14A",
+    "status": "match"
+  },
+  {
+    "path": "D:\\study\\workflow-ui-delivery\\v5-1-ui-redesign-20261023\\apps\\desktop\\renderer\\src\\v5.jsx",
+    "baseline": "374B6BCA10094FD6BBFE30106F85908A7191BA0FC61A2A147E4C737BD8D604AF",
+    "current": "374B6BCA10094FD6BBFE30106F85908A7191BA0FC61A2A147E4C737BD8D604AF",
+    "status": "match"
+  },
+  {
+    "path": "D:\\study\\workflow-ui-delivery\\v5-1-ui-redesign-20261023\\apps\\desktop\\renderer\\src\\Workbench.jsx",
+    "baseline": "E1CA5B9513E59BE1858B7283AE4D52D010A1C2EC0FA8690A88C58AE15C7765C6",
+    "current": "E1CA5B9513E59BE1858B7283AE4D52D010A1C2EC0FA8690A88C58AE15C7765C6",
+    "status": "match"
+  },
+  {
+    "path": "D:\\study\\workflow-ui-delivery\\v5-1-ui-redesign-20261023\\docs\\source-audit.md",
+    "baseline": "831D9E5E1879C9752E936D30EE3E19D4E577053D9D08EC6BDECC9FFD0D0DF310",
+    "current": "831D9E5E1879C9752E936D30EE3E19D4E577053D9D08EC6BDECC9FFD0D0DF310",
+    "status": "match"
+  },
+  {
+    "path": "D:\\study\\workflow-ui-delivery\\v5-1-ui-redesign-20261023\\docs\\source-reuse-and-licenses.md",
+    "baseline": "DF7D5F283BE376EA8CD186CC5FA9CE684C9B308738B14836EFF9A4950701EE61",
+    "current": "DF7D5F283BE376EA8CD186CC5FA9CE684C9B308738B14836EFF9A4950701EE61",
+    "status": "match"
+  },
+  {
+    "path": "D:\\study\\workflow-ui-delivery\\v5-1-ui-redesign-20261023\\docs\\V5.1-acceptance.md",
+    "baseline": "56784FB3EBD803422A63CFCB05C42E8C74A82DB3D024FF2334F402EB1B75AB1A",
+    "current": "56784FB3EBD803422A63CFCB05C42E8C74A82DB3D024FF2334F402EB1B75AB1A",
+    "status": "match"
+  },
+  {
+    "path": "D:\\study\\workflow-ui-delivery\\v5-1-ui-redesign-20261023\\evidence\\browser-interaction-acceptance.md",
+    "baseline": "ED620781BC44F825D544A4C2CD279D8F0A4797065673F43271F2305A6118410F",
+    "current": "ED620781BC44F825D544A4C2CD279D8F0A4797065673F43271F2305A6118410F",
+    "status": "match"
+  },
+  {
+    "path": "D:\\study\\workflow-ui-delivery\\v5-1-ui-redesign-20261023\\evidence\\production-build.log",
+    "baseline": "3368D96ADDDD9FD945AE86401696E9666AE5CB55CCA3EF088E316DAE5F1C37FD",
+    "current": "3368D96ADDDD9FD945AE86401696E9666AE5CB55CCA3EF088E316DAE5F1C37FD",
+    "status": "match"
+  },
+  {
+    "path": "D:\\study\\workflow-ui-delivery\\v5-1-ui-redesign-20261023\\evidence\\ui-model-tests.log",
+    "baseline": "2FA3850C87A857A1C22ABACCF921505BA34351C24A7479EF21F37982EE350255",
+    "current": "2FA3850C87A857A1C22ABACCF921505BA34351C24A7479EF21F37982EE350255",
+    "status": "match"
+  },
+  {
+    "path": "D:\\study\\workflow-ui-delivery\\v5-1-ui-redesign-20261023\\evidence\\v5-daily-source-hash-verification.json",
+    "baseline": "99C707447B2EA71806F83F565688A3C38A34F61AA8EDE01ACB3258BD3970F437",
+    "current": "99C707447B2EA71806F83F565688A3C38A34F61AA8EDE01ACB3258BD3970F437",
+    "status": "match"
+  },
+  {
+    "path": "D:\\study\\workflow-ui-delivery\\v5-1-ui-redesign-20261023\\evidence\\v5-daily-ui-baseline.json",
+    "baseline": "BF7F194A04027B1EDBABA8A72D5647E74E9FDF74ECB3FF9FFC4E6A9E4931F411",
+    "current": "BF7F194A04027B1EDBABA8A72D5647E74E9FDF74ECB3FF9FFC4E6A9E4931F411",
+    "status": "match"
+  },
+  {
+    "path": "D:\\study\\workflow-ui-delivery\\v5-1-ui-redesign-20261023\\scripts\\final_checks.py",
+    "baseline": "55853BF2067D416DA4FBD6B7A5F384E7247DD8597F425236634B5B09BF093CC7",
+    "current": "55853BF2067D416DA4FBD6B7A5F384E7247DD8597F425236634B5B09BF093CC7",
+    "status": "match"
+  },
+  {
+    "path": "D:\\study\\workflow-ui-delivery\\v5-1-ui-redesign-20261023\\tests\\ui-model.test.mjs",
+    "baseline": "E88E5D294BD64F11EDFA7C6FB93C9AAEC2BC1AC6BB045060F4B28E6C5F515B2D",
+    "current": "E88E5D294BD64F11EDFA7C6FB93C9AAEC2BC1AC6BB045060F4B28E6C5F515B2D",
+    "status": "match"
+  },
+  {
+    "path": "D:\\study\\workflow-ui-delivery\\v5-2-source-guided-20261023\\fields.yaml",
+    "baseline": "434364EDA355B8E341EFA7B8C3C9A7CC7A37F53885BFD28F5BBE8A4F3EC8EDC3",
+    "current": "434364EDA355B8E341EFA7B8C3C9A7CC7A37F53885BFD28F5BBE8A4F3EC8EDC3",
+    "status": "match"
+  },
+  {
+    "path": "D:\\study\\workflow-ui-delivery\\v5-2-source-guided-20261023\\implementation-plan.md",
+    "baseline": "55280D486C9775AF22DE08CAF59F542E4EA4E8C83DF137D7985E6F00423A2FF8",
+    "current": "55280D486C9775AF22DE08CAF59F542E4EA4E8C83DF137D7985E6F00423A2FF8",
+    "status": "match"
+  },
+  {
+    "path": "D:\\study\\workflow-ui-delivery\\v5-2-source-guided-20261023\\outline.yaml",
+    "baseline": "A8C6436AF9B417214FEF48AE9C2B39D3AA73350397000DAC58F020F939252B77",
+    "current": "A8C6436AF9B417214FEF48AE9C2B39D3AA73350397000DAC58F020F939252B77",
+    "status": "match"
+  },
+  {
+    "path": "D:\\study\\workflow-ui-delivery\\v5-2-source-guided-20261023\\report.md",
+    "baseline": "E535A488043722D5671E3F3436E08523469B148677ACB6DE3EA4A65B9CCA933D",
+    "current": "E535A488043722D5671E3F3436E08523469B148677ACB6DE3EA4A65B9CCA933D",
+    "status": "match"
+  },
+  {
+    "path": "D:\\study\\workflow-ui-delivery\\v5-2-source-guided-20261023\\evidence\\vault-log-append.md",
+    "baseline": "807A1FA1E7500B0F11AACF1F47194B52F5291CCA0FAC2AAF7F71FDA81A261BF2",
+    "current": "807A1FA1E7500B0F11AACF1F47194B52F5291CCA0FAC2AAF7F71FDA81A261BF2",
+    "status": "match"
+  },
+  {
+    "path": "D:\\study\\workflow-ui-delivery\\v5-2-source-guided-20261023\\evidence\\vault-project-append.md",
+    "baseline": "7E6135947DD97C743F315C366AE0F7DA1EE1F33F1984C91F8160AF4D490A4B99",
+    "current": "7E6135947DD97C743F315C366AE0F7DA1EE1F33F1984C91F8160AF4D490A4B99",
+    "status": "match"
+  },
+  {
+    "path": "D:\\study\\workflow-ui-delivery\\v5-2-source-guided-20261023\\evidence\\write-vault-append.py",
+    "baseline": "7140E3A707FA4C8A09F78777395AFECBD7F8786519C31DF1D5F468C3E988E8E3",
+    "current": "7140E3A707FA4C8A09F78777395AFECBD7F8786519C31DF1D5F468C3E988E8E3",
+    "status": "match"
+  },
+  {
+    "path": "D:\\study\\workflow-ui-delivery\\v5-2-source-guided-20261023\\results\\agent-flow.json",
+    "baseline": "0E48630F29CAB725EB057F1D4712A6652FF556710868614DBDB2B11A37C7EAD2",
+    "current": "0E48630F29CAB725EB057F1D4712A6652FF556710868614DBDB2B11A37C7EAD2",
+    "status": "match"
+  },
+  {
+    "path": "D:\\study\\workflow-ui-delivery\\v5-2-source-guided-20261023\\results\\flowise.json",
+    "baseline": "8641E822243D9EF5F09374D87FEBCE1F7963AA50A9E2E452546992261E73C04D",
+    "current": "8641E822243D9EF5F09374D87FEBCE1F7963AA50A9E2E452546992261E73C04D",
+    "status": "match"
+  },
+  {
+    "path": "D:\\study\\workflow-ui-delivery\\v5-2-source-guided-20261023\\results\\reaflow.json",
+    "baseline": "5D2B381FD0730FDFB1FE3E56ABA73440295D73D87974CC4CF90E1B9559DD9B63",
+    "current": "5D2B381FD0730FDFB1FE3E56ABA73440295D73D87974CC4CF90E1B9559DD9B63",
+    "status": "match"
+  },
+  {
+    "path": "D:\\study\\workflow-ui-delivery\\v5-2-source-guided-20261023\\results\\v5-current.json",
+    "baseline": "F9D1F8F1348CA120D1BE4D2E0E87392298D9D41C1388EEF37928EC0DB54ED71C",
+    "current": "F9D1F8F1348CA120D1BE4D2E0E87392298D9D41C1388EEF37928EC0DB54ED71C",
+    "status": "match"
+  },
+  {
+    "path": "D:\\study\\workflow-ui-delivery\\v5-2-source-guided-20261023\\results\\xyflow.json",
+    "baseline": "25A91182C767AF4385ED7EE94624C3797D95EB7797C24A503BE5383B0EF5B88C",
+    "current": "25A91182C767AF4385ED7EE94624C3797D95EB7797C24A503BE5383B0EF5B88C",
+    "status": "match"
+  },
+  {
+    "path": "D:\\study\\workflow-ui-delivery\\v5-2-source-guided-20261023\\results\\zcode.json",
+    "baseline": "0DC53A58751D9AECC0F1EE77B166BE648094C8A35E0BFFA2EC9419165E2E2A3E",
+    "current": "0DC53A58751D9AECC0F1EE77B166BE648094C8A35E0BFFA2EC9419165E2E2A3E",
+    "status": "match"
+  },
+  {
+    "path": "D:\\study\\workflow-ui-delivery\\v5-3-mcp-app-validation\\package-lock.json",
+    "baseline": "8C3B2BAA5EBB53783B5CE5274FF9729394668DD01C86860AF76C344806D3DCEB",
+    "current": "8C3B2BAA5EBB53783B5CE5274FF9729394668DD01C86860AF76C344806D3DCEB",
+    "status": "match"
+  },
+  {
+    "path": "D:\\study\\workflow-ui-delivery\\v5-3-mcp-app-validation\\package.json",
+    "baseline": "D50062E163363B4CB0B3BDAA9CC9057F459A4AEE3AABD8345F97472BEE3F1880",
+    "current": "D50062E163363B4CB0B3BDAA9CC9057F459A4AEE3AABD8345F97472BEE3F1880",
+    "status": "match"
+  },
+  {
+    "path": "D:\\study\\workflow-ui-delivery\\v5-3-mcp-app-validation\\server.mjs",
+    "baseline": "8BC75CEA451B38CB4FF655E08A3D8D1C91E24F1C34ADC3579FC1E07CE5797735",
+    "current": "8BC75CEA451B38CB4FF655E08A3D8D1C91E24F1C34ADC3579FC1E07CE5797735",
+    "status": "match"
+  },
+  {
+    "path": "D:\\study\\workflow-ui-delivery\\v5-3-mcp-app-validation\\vite.config.js",
+    "baseline": "3AA9190C08400954159224F188561D31DBA650A959088B19E9A52357C232C602",
+    "current": "3AA9190C08400954159224F188561D31DBA650A959088B19E9A52357C232C602",
+    "status": "match"
+  },
+  {
+    "path": "D:\\study\\workflow-ui-delivery\\v5-3-mcp-app-validation\\app\\index.html",
+    "baseline": "E01370A72387B97DCA23B3CE3CEEFC9FFF8DC210F69C501C1E05EE8E4FEA6948",
+    "current": "E01370A72387B97DCA23B3CE3CEEFC9FFF8DC210F69C501C1E05EE8E4FEA6948",
+    "status": "match"
+  },
+  {
+    "path": "D:\\study\\workflow-ui-delivery\\v5-3-mcp-app-validation\\app\\src\\graph-model.js",
+    "baseline": "0A05392BB10EB196E8D29B731A9E50DFE4BDA50DA43CB93DA3BE8AA242E87E34",
+    "current": "0A05392BB10EB196E8D29B731A9E50DFE4BDA50DA43CB93DA3BE8AA242E87E34",
+    "status": "match"
+  },
+  {
+    "path": "D:\\study\\workflow-ui-delivery\\v5-3-mcp-app-validation\\app\\src\\layout-service.js",
+    "baseline": "DB0D301CDCB9F41FAC03A84E2397C7162970D8C31B29E2F33B9CE45CD8E6F57B",
+    "current": "DB0D301CDCB9F41FAC03A84E2397C7162970D8C31B29E2F33B9CE45CD8E6F57B",
+    "status": "match"
+  },
+  {
+    "path": "D:\\study\\workflow-ui-delivery\\v5-3-mcp-app-validation\\app\\src\\main.jsx",
+    "baseline": "15FA1DC46121A745CF9F4119520B3F76DFE22C6E036C1D695132FF1FD799E7B4",
+    "current": "15FA1DC46121A745CF9F4119520B3F76DFE22C6E036C1D695132FF1FD799E7B4",
+    "status": "match"
+  },
+  {
+    "path": "D:\\study\\workflow-ui-delivery\\v5-3-mcp-app-validation\\app\\src\\status-model.js",
+    "baseline": "679914DE93F660D4FDDA330C02CFD0673C44B35E7AF37E398A6AA78946B164E5",
+    "current": "679914DE93F660D4FDDA330C02CFD0673C44B35E7AF37E398A6AA78946B164E5",
+    "status": "match"
+  },
+  {
+    "path": "D:\\study\\workflow-ui-delivery\\v5-3-mcp-app-validation\\app\\src\\style.css",
+    "baseline": "30F60ED27F4AF7A30D5EAC2164A795DCCD58A694CA332771FC4D48BA7F89FDF7",
+    "current": "30F60ED27F4AF7A30D5EAC2164A795DCCD58A694CA332771FC4D48BA7F89FDF7",
+    "status": "match"
+  },
+  {
+    "path": "D:\\study\\workflow-ui-delivery\\v5-3-mcp-app-validation\\fixtures\\snapshot.json",
+    "baseline": "E96AE411D3F8AA44F128E2074A036A626DD213152AABDCD028695E260E1152DA",
+    "current": "E96AE411D3F8AA44F128E2074A036A626DD213152AABDCD028695E260E1152DA",
+    "status": "match"
+  },
+  {
+    "path": "D:\\study\\workflow-ui-delivery\\v5-3-mcp-app-validation\\scripts\\copy-models.py",
+    "baseline": "1B5C53C22D604B6757CC1456B79B9553D791EA6CA9608A2B86B0D447671D6679",
+    "current": "1B5C53C22D604B6757CC1456B79B9553D791EA6CA9608A2B86B0D447671D6679",
+    "status": "match"
+  },
+  {
+    "path": "D:\\study\\workflow-ui-delivery\\v5-3-mcp-app-validation\\scripts\\promote_to_dated_project.py",
+    "baseline": "7B10DB27649A459DDB46E358121DAB0B8A5C4059B0AB7C46DF879784FE95D054",
+    "current": "7B10DB27649A459DDB46E358121DAB0B8A5C4059B0AB7C46DF879784FE95D054",
+    "status": "match"
+  },
+  {
+    "path": "D:\\study\\workflow-ui-delivery\\v5-3-mcp-app-validation\\tests\\protocol.test.mjs",
+    "baseline": "2BFAE21482639C2D4A081A37E008CED535FFF8EEA68F8456B5EA7545258F1CC2",
+    "current": "2BFAE21482639C2D4A081A37E008CED535FFF8EEA68F8456B5EA7545258F1CC2",
+    "status": "match"
+  },
+  {
+    "path": "D:\\study\\workflow-ui-delivery\\v5-daily-20261023\\package-lock.json",
+    "baseline": "4E509CC503ADC3CBD9F3CD6BF9745972D022E05465838EC1FC85DF9FA8C617FC",
+    "current": "4E509CC503ADC3CBD9F3CD6BF9745972D022E05465838EC1FC85DF9FA8C617FC",
+    "status": "match"
+  },
+  {
+    "path": "D:\\study\\workflow-ui-delivery\\v5-daily-20261023\\package.json",
+    "baseline": "C6701043126B7858CA574334FFD1E28024DA4168969E8EB7935C41BBF1AF46D5",
+    "current": "C6701043126B7858CA574334FFD1E28024DA4168969E8EB7935C41BBF1AF46D5",
+    "status": "match"
+  },
+  {
+    "path": "D:\\study\\workflow-ui-delivery\\v5-daily-20261023\\protected-hashes-before.json",
+    "baseline": "6DCE2FB086EDCF5631B84ADF6B3855CD4B8BBB1B550CB882AD9706F1057AB02A",
+    "current": "6DCE2FB086EDCF5631B84ADF6B3855CD4B8BBB1B550CB882AD9706F1057AB02A",
+    "status": "match"
+  },
+  {
+    "path": "D:\\study\\workflow-ui-delivery\\v5-daily-20261023\\README.md",
+    "baseline": "E01E23EA769ECACD666A313733F88A2F64D5ACF04B0A17DF368BE6599F57787D",
+    "current": "E01E23EA769ECACD666A313733F88A2F64D5ACF04B0A17DF368BE6599F57787D",
+    "status": "match"
+  },
+  {
+    "path": "D:\\study\\workflow-ui-delivery\\v5-daily-20261023\\Start-Workflow.cmd",
+    "baseline": "D7732FD7EC5044B43EE2272876AA6328D5D3BA6FAB4E22DEDAF87FECD4E33EC1",
+    "current": "D7732FD7EC5044B43EE2272876AA6328D5D3BA6FAB4E22DEDAF87FECD4E33EC1",
+    "status": "match"
+  },
+  {
+    "path": "D:\\study\\workflow-ui-delivery\\v5-daily-20261023\\Start-Workflow.ps1",
+    "baseline": "F3B17A67912641292955E63CBDF9FE2AFD3A939A15638E9D9C5CEAFA4179C857",
+    "current": "F3B17A67912641292955E63CBDF9FE2AFD3A939A15638E9D9C5CEAFA4179C857",
+    "status": "match"
+  },
+  {
+    "path": "D:\\study\\workflow-ui-delivery\\v5-daily-20261023\\Stop-Workflow.cmd",
+    "baseline": "D553A9839C4888E261F180110980263801317E1F7D41B3774A0A2533A34410CE",
+    "current": "D553A9839C4888E261F180110980263801317E1F7D41B3774A0A2533A34410CE",
+    "status": "match"
+  },
+  {
+    "path": "D:\\study\\workflow-ui-delivery\\v5-daily-20261023\\Stop-Workflow.ps1",
+    "baseline": "554DD308012B6C256E4DA8C6E6E619FA73FE2EE6D6D68427DA5FE65591F9157B",
+    "current": "554DD308012B6C256E4DA8C6E6E619FA73FE2EE6D6D68427DA5FE65591F9157B",
+    "status": "match"
+  },
+  {
+    "path": "D:\\study\\workflow-ui-delivery\\v5-daily-20261023\\vite.config.js",
+    "baseline": "15FC6AB4654BCA0645E4AC06DB001CFB1DD6860CDD5D226F73AA01E83E49466E",
+    "current": "15FC6AB4654BCA0645E4AC06DB001CFB1DD6860CDD5D226F73AA01E83E49466E",
+    "status": "match"
+  },
+  {
+    "path": "D:\\study\\workflow-ui-delivery\\v5-daily-20261023\\.agents\\skills\\learning-study-workflow-v5\\SKILL.md",
+    "baseline": "4C2511ACCC8D6DEE105E844A828B84AE1CA38F883F791E36E825EDA1AA433B76",
+    "current": "4C2511ACCC8D6DEE105E844A828B84AE1CA38F883F791E36E825EDA1AA433B76",
+    "status": "match"
+  },
+  {
+    "path": "D:\\study\\workflow-ui-delivery\\v5-daily-20261023\\.agents\\skills\\v5-dynamic-workflow\\SKILL.md",
+    "baseline": "4D37FD190D306B44A6217732B2C29DF057F52F72BB3A8FD5B7756AA73BA4D285",
+    "current": "4D37FD190D306B44A6217732B2C29DF057F52F72BB3A8FD5B7756AA73BA4D285",
+    "status": "match"
+  },
+  {
+    "path": "D:\\study\\workflow-ui-delivery\\v5-daily-20261023\\apps\\desktop\\package-lock.json",
+    "baseline": "A618F29956D6B8CAD9A7069A507BEE7330B0006D3A53AF9218805D2BFEAF4267",
+    "current": "A618F29956D6B8CAD9A7069A507BEE7330B0006D3A53AF9218805D2BFEAF4267",
+    "status": "match"
+  },
+  {
+    "path": "D:\\study\\workflow-ui-delivery\\v5-daily-20261023\\apps\\desktop\\package.json",
+    "baseline": "07399943041051832912F23AB93CC8D4236337469794FA92087C0126C3B834EF",
+    "current": "07399943041051832912F23AB93CC8D4236337469794FA92087C0126C3B834EF",
+    "status": "match"
+  },
+  {
+    "path": "D:\\study\\workflow-ui-delivery\\v5-daily-20261023\\apps\\desktop\\main\\main.cjs",
+    "baseline": "73F745B94AE2A54DD47092644EB1BCC2924E62512425767F82AD5F4E234BCEEC",
+    "current": "73F745B94AE2A54DD47092644EB1BCC2924E62512425767F82AD5F4E234BCEEC",
+    "status": "match"
+  },
+  {
+    "path": "D:\\study\\workflow-ui-delivery\\v5-daily-20261023\\apps\\desktop\\preload\\preload.cjs",
+    "baseline": "4A92809E4D555AEB077E7586156234C911839EB07591A55C6C027C4FC6C111B2",
+    "current": "4A92809E4D555AEB077E7586156234C911839EB07591A55C6C027C4FC6C111B2",
+    "status": "match"
+  },
+  {
+    "path": "D:\\study\\workflow-ui-delivery\\v5-daily-20261023\\apps\\desktop\\renderer\\index.html",
+    "baseline": "9ADBB876AFD30B97D2E8622E00AEE06B7FA34554E5DD88270D07BF4345C9947F",
+    "current": "9ADBB876AFD30B97D2E8622E00AEE06B7FA34554E5DD88270D07BF4345C9947F",
+    "status": "match"
+  },
+  {
+    "path": "D:\\study\\workflow-ui-delivery\\v5-daily-20261023\\apps\\desktop\\renderer\\src\\main.jsx",
+    "baseline": "481259C1265A89AD6D16EF76A2E5490A3C3F46D3B184D9864052954B85409299",
+    "current": "481259C1265A89AD6D16EF76A2E5490A3C3F46D3B184D9864052954B85409299",
+    "status": "match"
+  },
+  {
+    "path": "D:\\study\\workflow-ui-delivery\\v5-daily-20261023\\apps\\desktop\\renderer\\src\\overrides.css",
+    "baseline": "D8F46A6A336F9D99BF464AAF7A717426446C131DD5E70B8805D9F1C3A777270D",
+    "current": "D8F46A6A336F9D99BF464AAF7A717426446C131DD5E70B8805D9F1C3A777270D",
+    "status": "match"
+  },
+  {
+    "path": "D:\\study\\workflow-ui-delivery\\v5-daily-20261023\\apps\\desktop\\renderer\\src\\styles.css",
+    "baseline": "544D619A497D732EA12ACDE7FD3353F93CD3CD10260E231BC25CBDEEEA540870",
+    "current": "544D619A497D732EA12ACDE7FD3353F93CD3CD10260E231BC25CBDEEEA540870",
+    "status": "match"
+  },
+  {
+    "path": "D:\\study\\workflow-ui-delivery\\v5-daily-20261023\\apps\\desktop\\renderer\\src\\v5.css",
+    "baseline": "B681DC7561880CBBA2CD3AEF5C6EB69D48BB3E8F538BFAAEC55F7CA0BA6E3A84",
+    "current": "B681DC7561880CBBA2CD3AEF5C6EB69D48BB3E8F538BFAAEC55F7CA0BA6E3A84",
+    "status": "match"
+  },
+  {
+    "path": "D:\\study\\workflow-ui-delivery\\v5-daily-20261023\\apps\\desktop\\renderer\\src\\v5.jsx",
+    "baseline": "374B6BCA10094FD6BBFE30106F85908A7191BA0FC61A2A147E4C737BD8D604AF",
+    "current": "374B6BCA10094FD6BBFE30106F85908A7191BA0FC61A2A147E4C737BD8D604AF",
+    "status": "match"
+  },
+  {
+    "path": "D:\\study\\workflow-ui-delivery\\v5-daily-20261023\\controller\\agent-e2e-plan.json",
+    "baseline": "8715CA80C8AFB9926E15EA8290B32935DFE8B89D66E0E45AC5841A646936536F",
+    "current": "8715CA80C8AFB9926E15EA8290B32935DFE8B89D66E0E45AC5841A646936536F",
+    "status": "match"
+  },
+  {
+    "path": "D:\\study\\workflow-ui-delivery\\v5-daily-20261023\\controller\\daily-parallel-plan.json",
+    "baseline": "C07E7B55FD7D7958ED4334A74D7C84261A4C6F3AF1A3B8AB4022265C7B435233",
+    "current": "C07E7B55FD7D7958ED4334A74D7C84261A4C6F3AF1A3B8AB4022265C7B435233",
+    "status": "match"
+  },
+  {
+    "path": "D:\\study\\workflow-ui-delivery\\v5-daily-20261023\\controller\\demo-plan.json",
+    "baseline": "81B7E871DE90364704A9A4E75EB9F0B300AF41B28F543E04568DF6A608241E3F",
+    "current": "81B7E871DE90364704A9A4E75EB9F0B300AF41B28F543E04568DF6A608241E3F",
+    "status": "match"
+  },
+  {
+    "path": "D:\\study\\workflow-ui-delivery\\v5-daily-20261023\\controller\\service.py",
+    "baseline": "33866757914B6DD92E7108BE929929E250F33D2B5DFCA5CE843E8257A2AEEA8C",
+    "current": "33866757914B6DD92E7108BE929929E250F33D2B5DFCA5CE843E8257A2AEEA8C",
+    "status": "match"
+  },
+  {
+    "path": "D:\\study\\workflow-ui-delivery\\v5-daily-20261023\\controller\\snapshots\\snapshot_channel.py",
+    "baseline": "D1F4A721A89455FEAC17B7D4FFD6617E408BAD72F3B68DC9BB2CC06C03CE662C",
+    "current": "D1F4A721A89455FEAC17B7D4FFD6617E408BAD72F3B68DC9BB2CC06C03CE662C",
+    "status": "match"
+  },
+  {
+    "path": "D:\\study\\workflow-ui-delivery\\v5-daily-20261023\\controller\\state\\workflow_state.py",
+    "baseline": "B4234D16EE629143268B3E3BF470D7347EF3E70DFD48907F52839EC6625A76FE",
+    "current": "B4234D16EE629143268B3E3BF470D7347EF3E70DFD48907F52839EC6625A76FE",
+    "status": "match"
+  },
+  {
+    "path": "D:\\study\\workflow-ui-delivery\\v5-daily-20261023\\docs\\acceptance.md",
+    "baseline": "FD5354F4EB6D0783DFF100293A5AF914CCAA54FF962731BDFB9641038FEA9E2F",
+    "current": "FD5354F4EB6D0783DFF100293A5AF914CCAA54FF962731BDFB9641038FEA9E2F",
+    "status": "match"
+  },
+  {
+    "path": "D:\\study\\workflow-ui-delivery\\v5-daily-20261023\\docs\\architecture.md",
+    "baseline": "15E1607C1FC4A318C7CD29D742F9C5D0A0AAC609BD7F454B5A94519B27C9600C",
+    "current": "15E1607C1FC4A318C7CD29D742F9C5D0A0AAC609BD7F454B5A94519B27C9600C",
+    "status": "match"
+  },
+  {
+    "path": "D:\\study\\workflow-ui-delivery\\v5-daily-20261023\\docs\\source-reuse-and-licenses.md",
+    "baseline": "DF7D5F283BE376EA8CD186CC5FA9CE684C9B308738B14836EFF9A4950701EE61",
+    "current": "DF7D5F283BE376EA8CD186CC5FA9CE684C9B308738B14836EFF9A4950701EE61",
+    "status": "match"
+  },
+  {
+    "path": "D:\\study\\workflow-ui-delivery\\v5-daily-20261023\\docs\\V5-daily-acceptance.md",
+    "baseline": "6141230E72BB7CC679BBF2D4DFE6F8BCDE2437F9A167C133EEA0A8EC1A6F5A15",
+    "current": "6141230E72BB7CC679BBF2D4DFE6F8BCDE2437F9A167C133EEA0A8EC1A6F5A15",
+    "status": "match"
+  },
+  {
+    "path": "D:\\study\\workflow-ui-delivery\\v5-daily-20261023\\docs\\V5.0.1-acceptance.md",
+    "baseline": "7233632E31D08D713BD429C82B35D4A73CB20BB14E5563755D9B31C7C17440AC",
+    "current": "7233632E31D08D713BD429C82B35D4A73CB20BB14E5563755D9B31C7C17440AC",
+    "status": "match"
+  },
+  {
+    "path": "D:\\study\\workflow-ui-delivery\\v5-daily-20261023\\evidence\\baseline-historical-run.json",
+    "baseline": "68B6D6F261E87D7ACEA81B2AE2F43677B312C4ADF655F1C6F8535137EB9F913F",
+    "current": "68B6D6F261E87D7ACEA81B2AE2F43677B312C4ADF655F1C6F8535137EB9F913F",
+    "status": "match"
+  },
+  {
+    "path": "D:\\study\\workflow-ui-delivery\\v5-daily-20261023\\evidence\\baseline-v5.0.1.json",
+    "baseline": "E308CBBF7B433889E35B6BE59946C402C4E431C8CB981B3725F0506714D000EF",
+    "current": "E308CBBF7B433889E35B6BE59946C402C4E431C8CB981B3725F0506714D000EF",
+    "status": "match"
+  },
+  {
+    "path": "D:\\study\\workflow-ui-delivery\\v5-daily-20261023\\evidence\\browser-ui-acceptance.md",
+    "baseline": "E2757BB2DA62083F4FD1B16749D25DFA97A58399E7BC16441C201CF3589DAAD2",
+    "current": "E2757BB2DA62083F4FD1B16749D25DFA97A58399E7BC16441C201CF3589DAAD2",
+    "status": "match"
+  },
+  {
+    "path": "D:\\study\\workflow-ui-delivery\\v5-daily-20261023\\evidence\\controller-tests.log",
+    "baseline": "F754EB83318B07B5E9634A9A3DF9D89A02B7943375E0CAA72E189A885548FB16",
+    "current": "F754EB83318B07B5E9634A9A3DF9D89A02B7943375E0CAA72E189A885548FB16",
+    "status": "match"
+  },
+  {
+    "path": "D:\\study\\workflow-ui-delivery\\v5-daily-20261023\\evidence\\dependencies.log",
+    "baseline": "088461878860262CAF6970E69C78D2A202CE6DF92F503F9D0B68A28542AFFE08",
+    "current": "088461878860262CAF6970E69C78D2A202CE6DF92F503F9D0B68A28542AFFE08",
+    "status": "match"
+  },
+  {
+    "path": "D:\\study\\workflow-ui-delivery\\v5-daily-20261023\\evidence\\desktop-main.log",
+    "baseline": "8DE065954625FD782139D91705F5B88C78D834FA07C3098BF9E49B751C857D9C",
+    "current": "8DE065954625FD782139D91705F5B88C78D834FA07C3098BF9E49B751C857D9C",
+    "status": "match"
+  },
+  {
+    "path": "D:\\study\\workflow-ui-delivery\\v5-daily-20261023\\evidence\\edge-launcher-output.json",
+    "baseline": "78A9C7604557402278C48022A2346E36575FE0BFB6C072E6FB29A978084D6E87",
+    "current": "78A9C7604557402278C48022A2346E36575FE0BFB6C072E6FB29A978084D6E87",
+    "status": "match"
+  },
+  {
+    "path": "D:\\study\\workflow-ui-delivery\\v5-daily-20261023\\evidence\\edge-lifecycle-observation.json",
+    "baseline": "270C6D71598A5D872642FDE61B2ECF104F057255543B9677409FC8327A3DE270",
+    "current": "270C6D71598A5D872642FDE61B2ECF104F057255543B9677409FC8327A3DE270",
+    "status": "match"
+  },
+  {
+    "path": "D:\\study\\workflow-ui-delivery\\v5-daily-20261023\\evidence\\edge-run-reopen-output.json",
+    "baseline": "5EE93E4EA5218A3559639404409ECC5EDB693B286FD3C4C15B36F65DB9F38C67",
+    "current": "5EE93E4EA5218A3559639404409ECC5EDB693B286FD3C4C15B36F65DB9F38C67",
+    "status": "match"
+  },
+  {
+    "path": "D:\\study\\workflow-ui-delivery\\v5-daily-20261023\\evidence\\electron-disable-gpu-and-events.json",
+    "baseline": "95B668F7E13CC9E3C35304EB732EE85F7A2D32F36F8761B16A5E2C9C538FAAFA",
+    "current": "95B668F7E13CC9E3C35304EB732EE85F7A2D32F36F8761B16A5E2C9C538FAAFA",
+    "status": "match"
+  },
+  {
+    "path": "D:\\study\\workflow-ui-delivery\\v5-daily-20261023\\evidence\\electron-disable-gpu.stderr.log",
+    "baseline": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+    "current": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+    "status": "match"
+  },
+  {
+    "path": "D:\\study\\workflow-ui-delivery\\v5-daily-20261023\\evidence\\electron-disable-gpu.stdout.log",
+    "baseline": "7EB70257593DA06F682A3DDDA54A9D260D4FC514F645237F5CA74B08F8DA61A6",
+    "current": "7EB70257593DA06F682A3DDDA54A9D260D4FC514F645237F5CA74B08F8DA61A6",
+    "status": "match"
+  },
+  {
+    "path": "D:\\study\\workflow-ui-delivery\\v5-daily-20261023\\evidence\\electron-existing-logging-result.json",
+    "baseline": "379F0990E2390643A8BE346CF0FB02785E2354553CA1417992DC61484EC187A7",
+    "current": "379F0990E2390643A8BE346CF0FB02785E2354553CA1417992DC61484EC187A7",
+    "status": "match"
+  },
+  {
+    "path": "D:\\study\\workflow-ui-delivery\\v5-daily-20261023\\evidence\\electron-existing-logging.stderr.log",
+    "baseline": "B8FA47F7B8B447962CA6578928179ACB0698720E72928A9BCE21577C27E5C7EC",
+    "current": "B8FA47F7B8B447962CA6578928179ACB0698720E72928A9BCE21577C27E5C7EC",
+    "status": "match"
+  },
+  {
+    "path": "D:\\study\\workflow-ui-delivery\\v5-daily-20261023\\evidence\\electron-existing-logging.stdout.log",
+    "baseline": "7EB70257593DA06F682A3DDDA54A9D260D4FC514F645237F5CA74B08F8DA61A6",
+    "current": "7EB70257593DA06F682A3DDDA54A9D260D4FC514F645237F5CA74B08F8DA61A6",
+    "status": "match"
+  },
+  {
+    "path": "D:\\study\\workflow-ui-delivery\\v5-daily-20261023\\evidence\\electron-launch-result.md",
+    "baseline": "B55379829AF6F34572DC0D02826B0D02EDCCB5704D86AA504C07EDEFED82E0CA",
+    "current": "B55379829AF6F34572DC0D02826B0D02EDCCB5704D86AA504C07EDEFED82E0CA",
+    "status": "match"
+  },
+  {
+    "path": "D:\\study\\workflow-ui-delivery\\v5-daily-20261023\\evidence\\electron-launch.stderr.log",
+    "baseline": "0BFA8BBFD2803D934F03D3246429805682A2626D95E6CBD1D90B4270E3E452B3",
+    "current": "0BFA8BBFD2803D934F03D3246429805682A2626D95E6CBD1D90B4270E3E452B3",
+    "status": "match"
+  },
+  {
+    "path": "D:\\study\\workflow-ui-delivery\\v5-daily-20261023\\evidence\\electron-launch.stdout.log",
+    "baseline": "7EB70257593DA06F682A3DDDA54A9D260D4FC514F645237F5CA74B08F8DA61A6",
+    "current": "7EB70257593DA06F682A3DDDA54A9D260D4FC514F645237F5CA74B08F8DA61A6",
+    "status": "match"
+  },
+  {
+    "path": "D:\\study\\workflow-ui-delivery\\v5-daily-20261023\\evidence\\electron-minimal-result.json",
+    "baseline": "D96A74109BF2BACF1219B5C9A2FB0FC0EEC3BA7F1F96E4DE6C304EA0ECC01C08",
+    "current": "D96A74109BF2BACF1219B5C9A2FB0FC0EEC3BA7F1F96E4DE6C304EA0ECC01C08",
+    "status": "match"
+  },
+  {
+    "path": "D:\\study\\workflow-ui-delivery\\v5-daily-20261023\\evidence\\electron-stderr.log",
+    "baseline": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+    "current": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+    "status": "match"
+  },
+  {
+    "path": "D:\\study\\workflow-ui-delivery\\v5-daily-20261023\\evidence\\electron-stdout.log",
+    "baseline": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+    "current": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+    "status": "match"
+  },
+  {
+    "path": "D:\\study\\workflow-ui-delivery\\v5-daily-20261023\\evidence\\final-protection-comparison.json",
+    "baseline": "B5695440BF765706CD139BE6C5F284C4FB1925D2D8FD200B623469F7C8E1B2AF",
+    "current": "B5695440BF765706CD139BE6C5F284C4FB1925D2D8FD200B623469F7C8E1B2AF",
+    "status": "match"
+  },
+  {
+    "path": "D:\\study\\workflow-ui-delivery\\v5-daily-20261023\\evidence\\launcher-smoke.txt",
+    "baseline": "93516824BE90AD2E86A745767C2E04A2790555721317E1BB56358A395195CB50",
+    "current": "93516824BE90AD2E86A745767C2E04A2790555721317E1BB56358A395195CB50",
+    "status": "match"
+  },
+  {
+    "path": "D:\\study\\workflow-ui-delivery\\v5-daily-20261023\\evidence\\protected-hash-final.log",
+    "baseline": "3539F718B6643B6B2EE22A04FBA0B2C0E13A3D95BBADE7E94056AB83C03A5F35",
+    "current": "3539F718B6643B6B2EE22A04FBA0B2C0E13A3D95BBADE7E94056AB83C03A5F35",
+    "status": "match"
+  },
+  {
+    "path": "D:\\study\\workflow-ui-delivery\\v5-daily-20261023\\evidence\\protected-hashes-after.json",
+    "baseline": "84DBD4D0BB76FBE8BB315720975F969BB8017EC0CCDD72C2AB85AFC80762C2A3",
+    "current": "84DBD4D0BB76FBE8BB315720975F969BB8017EC0CCDD72C2AB85AFC80762C2A3",
+    "status": "match"
+  },
+  {
+    "path": "D:\\study\\workflow-ui-delivery\\v5-daily-20261023\\evidence\\run-final-reconciliation.json",
+    "baseline": "B907143A537286C27FD80FE22A465F6E952A86BF9B9AB82CC01AC761D6BAA2AD",
+    "current": "B907143A537286C27FD80FE22A465F6E952A86BF9B9AB82CC01AC761D6BAA2AD",
+    "status": "match"
+  },
+  {
+    "path": "D:\\study\\workflow-ui-delivery\\v5-daily-20261023\\evidence\\unittest-final.log",
+    "baseline": "BA25CE333B7C4452C4483D1BBF31F8F2B43D39D2959F70124F4F0996AD58EABF",
+    "current": "BA25CE333B7C4452C4483D1BBF31F8F2B43D39D2959F70124F4F0996AD58EABF",
+    "status": "match"
+  },
+  {
+    "path": "D:\\study\\workflow-ui-delivery\\v5-daily-20261023\\evidence\\unittest.log",
+    "baseline": "C9CAF6F35F71F754241ADED8B21B62A29B91600FCBA33C7BC1311CA30C033068",
+    "current": "C9CAF6F35F71F754241ADED8B21B62A29B91600FCBA33C7BC1311CA30C033068",
+    "status": "match"
+  },
+  {
+    "path": "D:\\study\\workflow-ui-delivery\\v5-daily-20261023\\evidence\\v5-daily-build.log",
+    "baseline": "BC29F32A50E8C8DFB3854DD515396DD9A20929CC2FB894D8369904F066DFDB72",
+    "current": "BC29F32A50E8C8DFB3854DD515396DD9A20929CC2FB894D8369904F066DFDB72",
+    "status": "match"
+  },
+  {
+    "path": "D:\\study\\workflow-ui-delivery\\v5-daily-20261023\\evidence\\v5-daily-tests.log",
+    "baseline": "DC1D3BEC01154CC6038A6FEFBF8E5473CF47DDDEC73E807A20F69451B9CCCDFA",
+    "current": "DC1D3BEC01154CC6038A6FEFBF8E5473CF47DDDEC73E807A20F69451B9CCCDFA",
+    "status": "match"
+  },
+  {
+    "path": "D:\\study\\workflow-ui-delivery\\v5-daily-20261023\\evidence\\v5.0-frozen-manifest.json",
+    "baseline": "F78A09FAF09EF282658C3699408EDD49B5384A32475EE07A15F5BA653EF3B6D4",
+    "current": "F78A09FAF09EF282658C3699408EDD49B5384A32475EE07A15F5BA653EF3B6D4",
+    "status": "match"
+  },
+  {
+    "path": "D:\\study\\workflow-ui-delivery\\v5-daily-20261023\\evidence\\v5.0.1-protected-hash-check.json",
+    "baseline": "6819792FED85DF0523B7DA65BBB63777A31B438B39706CB8D90505A68E6CE90B",
+    "current": "6819792FED85DF0523B7DA65BBB63777A31B438B39706CB8D90505A68E6CE90B",
+    "status": "match"
+  },
+  {
+    "path": "D:\\study\\workflow-ui-delivery\\v5-daily-20261023\\evidence\\v5.0.1-real-agent-e2e-final.json",
+    "baseline": "8CBC52161E7899F13FECCB4BB9D2862E1DD3B4656D772119CA4B0010E6227BBB",
+    "current": "8CBC52161E7899F13FECCB4BB9D2862E1DD3B4656D772119CA4B0010E6227BBB",
+    "status": "match"
+  },
+  {
+    "path": "D:\\study\\workflow-ui-delivery\\v5-daily-20261023\\evidence\\v5.0.1-real-agent-e2e-final.md",
+    "baseline": "2029437EAAA250564A4E4265A862C7CADDC172B718168F886601D64B8D082E5C",
+    "current": "2029437EAAA250564A4E4265A862C7CADDC172B718168F886601D64B8D082E5C",
+    "status": "match"
+  },
+  {
+    "path": "D:\\study\\workflow-ui-delivery\\v5-daily-20261023\\evidence\\v5.0.1-static-checks.log",
+    "baseline": "F477179D7A4DA8760592FA64F1DADAF113BCE1F709157A3BAD70EBED92BDA1FF",
+    "current": "F477179D7A4DA8760592FA64F1DADAF113BCE1F709157A3BAD70EBED92BDA1FF",
+    "status": "match"
+  },
+  {
+    "path": "D:\\study\\workflow-ui-delivery\\v5-daily-20261023\\evidence\\v5.0.1-unittest.log",
+    "baseline": "57858CEF1BC1F904D4D06429D078F76827AB19E367AFC3C290CCF56309D2D3B5",
+    "current": "57858CEF1BC1F904D4D06429D078F76827AB19E367AFC3C290CCF56309D2D3B5",
+    "status": "match"
+  },
+  {
+    "path": "D:\\study\\workflow-ui-delivery\\v5-daily-20261023\\evidence\\v5.0.1-vite-build.log",
+    "baseline": "003C53F628AEA7CF47A061EB514AC17B13E22279C0761CE28FF919F809ADBE2B",
+    "current": "003C53F628AEA7CF47A061EB514AC17B13E22279C0761CE28FF919F809ADBE2B",
+    "status": "match"
+  },
+  {
+    "path": "D:\\study\\workflow-ui-delivery\\v5-daily-20261023\\evidence\\vite-build-final.log",
+    "baseline": "1DE81541E224C0B9F93FA2F5664969DB655D09D41070D244A1D072446EA15CDB",
+    "current": "1DE81541E224C0B9F93FA2F5664969DB655D09D41070D244A1D072446EA15CDB",
+    "status": "match"
+  },
+  {
+    "path": "D:\\study\\workflow-ui-delivery\\v5-daily-20261023\\evidence\\vite-build.log",
+    "baseline": "F1E5F8AD9BC7190A16F4EBC4E526350E5CB1FE2F532A62223D94195D982F2617",
+    "current": "F1E5F8AD9BC7190A16F4EBC4E526350E5CB1FE2F532A62223D94195D982F2617",
+    "status": "match"
+  },
+  {
+    "path": "D:\\study\\workflow-ui-delivery\\v5-daily-20261023\\evidence\\electron-minimal\\main.cjs",
+    "baseline": "F2A30579F525D14D9D55CF26A7087B2DCE0A6208C706D39BA61D5544C38E3300",
+    "current": "F2A30579F525D14D9D55CF26A7087B2DCE0A6208C706D39BA61D5544C38E3300",
+    "status": "match"
+  },
+  {
+    "path": "D:\\study\\workflow-ui-delivery\\v5-daily-20261023\\evidence\\electron-minimal\\package.json",
+    "baseline": "112957D74FFAEC5EFA493B546E213413C004B11C51D83E32E681284ED6C1984F",
+    "current": "112957D74FFAEC5EFA493B546E213413C004B11C51D83E32E681284ED6C1984F",
+    "status": "match"
+  },
+  {
+    "path": "D:\\study\\workflow-ui-delivery\\v5-daily-20261023\\evidence\\electron-minimal\\stderr.log",
+    "baseline": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+    "current": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+    "status": "match"
+  },
+  {
+    "path": "D:\\study\\workflow-ui-delivery\\v5-daily-20261023\\evidence\\electron-minimal\\stdout.log",
+    "baseline": "7EB70257593DA06F682A3DDDA54A9D260D4FC514F645237F5CA74B08F8DA61A6",
+    "current": "7EB70257593DA06F682A3DDDA54A9D260D4FC514F645237F5CA74B08F8DA61A6",
+    "status": "match"
+  },
+  {
+    "path": "D:\\study\\workflow-ui-delivery\\v5-daily-20261023\\evidence\\vault-preupdate\\01-源码参考.bak",
+    "baseline": "49552890C6405175CFD6D3D2F678794BF1115BF8C9BE4648794EA53FC9D53F55",
+    "current": "49552890C6405175CFD6D3D2F678794BF1115BF8C9BE4648794EA53FC9D53F55",
+    "status": "match"
+  },
+  {
+    "path": "D:\\study\\workflow-ui-delivery\\v5-daily-20261023\\evidence\\vault-preupdate\\LOG-20261023-008.bak",
+    "baseline": "4F01D9F7EC2295F90118828982D259A6634586EA3D989CC8117914A0C938C4E6",
+    "current": "4F01D9F7EC2295F90118828982D259A6634586EA3D989CC8117914A0C938C4E6",
+    "status": "match"
+  },
+  {
+    "path": "D:\\study\\workflow-ui-delivery\\v5-daily-20261023\\runs\\daily-20261023-184514-286727\\controller-20261023-184514-358104.stderr.log",
+    "baseline": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+    "current": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+    "status": "match"
+  },
+  {
+    "path": "D:\\study\\workflow-ui-delivery\\v5-daily-20261023\\runs\\daily-20261023-184514-286727\\controller-20261023-184514-358104.stdout.log",
+    "baseline": "DD019761C788AD02ECDB3CC1D4DBAA673BA649B07362D2D4931657EB13337268",
+    "current": "DD019761C788AD02ECDB3CC1D4DBAA673BA649B07362D2D4931657EB13337268",
+    "status": "match"
+  },
+  {
+    "path": "D:\\study\\workflow-ui-delivery\\v5-daily-20261023\\runs\\daily-20261023-184514-286727\\controller-20261023-184628-115139.stderr.log",
+    "baseline": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+    "current": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+    "status": "match"
+  },
+  {
+    "path": "D:\\study\\workflow-ui-delivery\\v5-daily-20261023\\runs\\daily-20261023-184514-286727\\controller-20261023-184628-115139.stdout.log",
+    "baseline": "96FA590B56AA11507F51150B44B7F10A51C5AFF581D1D3D8AF09BA831A63D034",
+    "current": "96FA590B56AA11507F51150B44B7F10A51C5AFF581D1D3D8AF09BA831A63D034",
+    "status": "match"
+  },
+  {
+    "path": "D:\\study\\workflow-ui-delivery\\v5-daily-20261023\\runs\\daily-20261023-184514-286727\\controller-20261023-185002-587370.stderr.log",
+    "baseline": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+    "current": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+    "status": "match"
+  },
+  {
+    "path": "D:\\study\\workflow-ui-delivery\\v5-daily-20261023\\runs\\daily-20261023-184514-286727\\controller-20261023-185002-587370.stdout.log",
+    "baseline": "8FD1592AEBECEB2FC2C9B5A13D67F2F6BC1307CF2E37A023DDABC8D2AEDBABF5",
+    "current": "8FD1592AEBECEB2FC2C9B5A13D67F2F6BC1307CF2E37A023DDABC8D2AEDBABF5",
+    "status": "match"
+  },
+  {
+    "path": "D:\\study\\workflow-ui-delivery\\v5-daily-20261023\\runs\\daily-20261023-184514-286727\\controller-client-receipts.jsonl",
+    "baseline": "359064096EC3C62ABC20CC8BD9E0A7A62EB290EE1AB3B250DCD9B82EC9CFA2BB",
+    "current": "359064096EC3C62ABC20CC8BD9E0A7A62EB290EE1AB3B250DCD9B82EC9CFA2BB",
+    "status": "match"
+  },
+  {
+    "path": "D:\\study\\workflow-ui-delivery\\v5-daily-20261023\\runs\\daily-20261023-184514-286727\\controller-inbox.sqlite3",
+    "baseline": "554BD189F25F51DEBB59D700BBB79B0568960BBEF44966EEB1D0103CC1D92B7A",
+    "current": "554BD189F25F51DEBB59D700BBB79B0568960BBEF44966EEB1D0103CC1D92B7A",
+    "status": "match"
+  },
+  {
+    "path": "D:\\study\\workflow-ui-delivery\\v5-daily-20261023\\runs\\daily-20261023-184514-286727\\controller-process.json",
+    "baseline": "67FB365D96D64C8892EBC59966BBFEB2112AADA22C8F333BF772AA94736C502F",
+    "current": "67FB365D96D64C8892EBC59966BBFEB2112AADA22C8F333BF772AA94736C502F",
+    "status": "match"
+  },
+  {
+    "path": "D:\\study\\workflow-ui-delivery\\v5-daily-20261023\\runs\\daily-20261023-184514-286727\\controller-token.txt",
+    "baseline": "5F263FED9F50AD078D65F6AA46FEFE3A364872E460171BBBBF907522FA4CFC08",
+    "current": "5F263FED9F50AD078D65F6AA46FEFE3A364872E460171BBBBF907522FA4CFC08",
+    "status": "match"
+  },
+  {
+    "path": "D:\\study\\workflow-ui-delivery\\v5-daily-20261023\\runs\\daily-20261023-184514-286727\\plan-approval-decision.json",
+    "baseline": "8BB311432CFADE24BC1C7657E38CF9A8FFC1AF21693EFA487589780981CD67D2",
+    "current": "8BB311432CFADE24BC1C7657E38CF9A8FFC1AF21693EFA487589780981CD67D2",
+    "status": "match"
+  },
+  {
+    "path": "D:\\study\\workflow-ui-delivery\\v5-daily-20261023\\runs\\daily-20261023-184514-286727\\state.json",
+    "baseline": "F824CD6EEC6DFA6840C833160344816BDB9DB8C63844E2F9C9B410BF914EF34D",
+    "current": "F824CD6EEC6DFA6840C833160344816BDB9DB8C63844E2F9C9B410BF914EF34D",
+    "status": "match"
+  },
+  {
+    "path": "D:\\study\\workflow-ui-delivery\\v5-daily-20261023\\runs\\daily-20261023-184514-286727\\v5-run.json",
+    "baseline": "68B18D52A3B7C2DEEBECDDD2A2DD5A18E398E94B6D995A8C2235ACC7A4BD49A4",
+    "current": "68B18D52A3B7C2DEEBECDDD2A2DD5A18E398E94B6D995A8C2235ACC7A4BD49A4",
+    "status": "match"
+  },
+  {
+    "path": "D:\\study\\workflow-ui-delivery\\v5-daily-20261023\\runs\\daily-20261023-184514-286727\\commands\\30c08384-edba-4342-ad49-2932f6ad4059.json",
+    "baseline": "B8B90AA5013E48214769EF47D5E95033BABC661A81D3CAA0244B3E68A60724FD",
+    "current": "B8B90AA5013E48214769EF47D5E95033BABC661A81D3CAA0244B3E68A60724FD",
+    "status": "match"
+  },
+  {
+    "path": "D:\\study\\workflow-ui-delivery\\v5-daily-20261023\\runs\\daily-20261023-184514-286727\\commands\\46a754b5-0a82-4757-a50f-208742f759f6.json",
+    "baseline": "85BFC7CE8CBC878396A2BE7FCB88E24B8AB3980F804E87D09051FD63320205D4",
+    "current": "85BFC7CE8CBC878396A2BE7FCB88E24B8AB3980F804E87D09051FD63320205D4",
+    "status": "match"
+  },
+  {
+    "path": "D:\\study\\workflow-ui-delivery\\v5-daily-20261023\\runs\\daily-20261023-184514-286727\\commands\\82b92967-af21-4e52-8526-427f2e49140b.json",
+    "baseline": "BC7A6A0706EE3386678643D265174D60C01B350204C4D5082A7D9BDA3517D737",
+    "current": "BC7A6A0706EE3386678643D265174D60C01B350204C4D5082A7D9BDA3517D737",
+    "status": "match"
+  },
+  {
+    "path": "D:\\study\\workflow-ui-delivery\\v5-daily-20261023\\runs\\daily-20261023-184514-286727\\commands\\8a9cc8fe-2366-4dcd-90cf-e24b884bf05d.json",
+    "baseline": "76AA082F5F213A4B24ED0C1F6295A73BDD812D1A43A227BD4D27B0FFF7C9B852",
+    "current": "76AA082F5F213A4B24ED0C1F6295A73BDD812D1A43A227BD4D27B0FFF7C9B852",
+    "status": "match"
+  },
+  {
+    "path": "D:\\study\\workflow-ui-delivery\\v5-daily-20261023\\runs\\daily-20261023-184514-286727\\commands\\93349776-bd05-4fe2-ba85-c837f839f067.json",
+    "baseline": "9ED8DAEA0D39E2C81D251A03CD5ACD296634301A2DCE1A2D7513FF51D0D91697",
+    "current": "9ED8DAEA0D39E2C81D251A03CD5ACD296634301A2DCE1A2D7513FF51D0D91697",
+    "status": "match"
+  },
+  {
+    "path": "D:\\study\\workflow-ui-delivery\\v5-daily-20261023\\runs\\daily-20261023-184514-286727\\commands\\aa1dab4c-fa56-409c-9139-3d7b12775abf.json",
+    "baseline": "4141C979680D598CA21E824F177D17AD55B8DC5BC1EFD4ED4CD5FDFBCBF4278E",
+    "current": "4141C979680D598CA21E824F177D17AD55B8DC5BC1EFD4ED4CD5FDFBCBF4278E",
+    "status": "match"
+  },
+  {
+    "path": "D:\\study\\workflow-ui-delivery\\v5-daily-20261023\\runs\\daily-20261023-184514-286727\\commands\\c591a137-70d0-44a8-962a-46aecb8068c0.json",
+    "baseline": "69608A05794E938254DDBF78D168FEDF7634F362605A03A313312BF5A117DFD3",
+    "current": "69608A05794E938254DDBF78D168FEDF7634F362605A03A313312BF5A117DFD3",
+    "status": "match"
+  },
+  {
+    "path": "D:\\study\\workflow-ui-delivery\\v5-daily-20261023\\runs\\daily-20261023-184514-286727\\commands\\ca366ada-97b9-41f2-8655-e9cec74d2835.json",
+    "baseline": "61E12A26AF2B3F5DB847FDB4C9F57A0868C1156B228231CD9D5091513E822E7B",
+    "current": "61E12A26AF2B3F5DB847FDB4C9F57A0868C1156B228231CD9D5091513E822E7B",
+    "status": "match"
+  },
+  {
+    "path": "D:\\study\\workflow-ui-delivery\\v5-daily-20261023\\runs\\daily-20261023-184514-286727\\commands\\cae63cc4-32ca-4218-b241-bd0eb58a7181.json",
+    "baseline": "F6248CC76BF007B9222F0DEF8C88B5CB6D56ED9D19064E18D9F70CE2930F3376",
+    "current": "F6248CC76BF007B9222F0DEF8C88B5CB6D56ED9D19064E18D9F70CE2930F3376",
+    "status": "match"
+  },
+  {
+    "path": "D:\\study\\workflow-ui-delivery\\v5-daily-20261023\\runs\\daily-20261023-184514-286727\\commands\\e04e9291-ea29-43dc-bf04-f32f99424e57.json",
+    "baseline": "397E5780A0ECA5CBA27F7FCE898C6D44DE062733312056065729363429E49FE2",
+    "current": "397E5780A0ECA5CBA27F7FCE898C6D44DE062733312056065729363429E49FE2",
+    "status": "match"
+  },
+  {
+    "path": "D:\\study\\workflow-ui-delivery\\v5-daily-20261023\\runs\\daily-20261023-184514-286727\\commands\\e6fb6598-f23b-48d0-9253-dfd7f81d569b.json",
+    "baseline": "39AFE90EC1F6A40CEF72D67DCB3541D58AB65C6357016F28C403DDD0F5F83B5C",
+    "current": "39AFE90EC1F6A40CEF72D67DCB3541D58AB65C6357016F28C403DDD0F5F83B5C",
+    "status": "match"
+  },
+  {
+    "path": "D:\\study\\workflow-ui-delivery\\v5-daily-20261023\\runs\\daily-20261023-184514-286727\\results\\30c08384-edba-4342-ad49-2932f6ad4059.json",
+    "baseline": "4E5BAD7C3D10BD1E7A43D12CEFD49F3A114E18FA3727D1E28E30CCBCCC270318",
+    "current": "4E5BAD7C3D10BD1E7A43D12CEFD49F3A114E18FA3727D1E28E30CCBCCC270318",
+    "status": "match"
+  },
+  {
+    "path": "D:\\study\\workflow-ui-delivery\\v5-daily-20261023\\runs\\daily-20261023-184514-286727\\results\\8a9cc8fe-2366-4dcd-90cf-e24b884bf05d.json",
+    "baseline": "2870757A547C557542F7F375FA34C017952E66A074E13EF24A2040DEFA100E28",
+    "current": "2870757A547C557542F7F375FA34C017952E66A074E13EF24A2040DEFA100E28",
+    "status": "match"
+  },
+  {
+    "path": "D:\\study\\workflow-ui-delivery\\v5-daily-20261023\\runs\\daily-20261023-184514-286727\\results\\aa1dab4c-fa56-409c-9139-3d7b12775abf.json",
+    "baseline": "25AA9595309E08C6B6A7E3563584BCA3C7855E1DC529365D91AD701351074477",
+    "current": "25AA9595309E08C6B6A7E3563584BCA3C7855E1DC529365D91AD701351074477",
+    "status": "match"
+  },
+  {
+    "path": "D:\\study\\workflow-ui-delivery\\v5-daily-20261023\\runs\\daily-20261023-184514-286727\\results\\c591a137-70d0-44a8-962a-46aecb8068c0.json",
+    "baseline": "75991B40CD5686DE6501F71AC0A3561035EA2923A5FDAD6A37A790C29285DC0F",
+    "current": "75991B40CD5686DE6501F71AC0A3561035EA2923A5FDAD6A37A790C29285DC0F",
+    "status": "match"
+  },
+  {
+    "path": "D:\\study\\workflow-ui-delivery\\v5-daily-20261023\\runs\\daily-20261023-184514-286727\\results\\e6fb6598-f23b-48d0-9253-dfd7f81d569b.json",
+    "baseline": "30AAB6A34FB82F71600326EC8CA1BDBB15661A60392C2CB290206B68BD58E5DF",
+    "current": "30AAB6A34FB82F71600326EC8CA1BDBB15661A60392C2CB290206B68BD58E5DF",
+    "status": "match"
+  },
+  {
+    "path": "D:\\study\\workflow-ui-delivery\\v5-daily-20261023\\runs\\daily-20261023-184514-286727\\results\\edge-agent-link.json",
+    "baseline": "4BB5D2A6A07501FA46E8DDE775D6FD4605AA6C97EF78C70C9A37B7912C80D517",
+    "current": "4BB5D2A6A07501FA46E8DDE775D6FD4605AA6C97EF78C70C9A37B7912C80D517",
+    "status": "match"
+  },
+  {
+    "path": "D:\\study\\workflow-ui-delivery\\v5-daily-20261023\\runs\\daily-20261023-184514-286727\\results\\edge-audit-command-data.json",
+    "baseline": "8239AE0853B9752E7E3797F78D58AC3A5A89EFB65F5AD39C6D78BED177D4D672",
+    "current": "8239AE0853B9752E7E3797F78D58AC3A5A89EFB65F5AD39C6D78BED177D4D672",
+    "status": "match"
+  },
+  {
+    "path": "D:\\study\\workflow-ui-delivery\\v5-daily-20261023\\runs\\daily-20261023-184514-286727\\results\\edge-audit-completion.json",
+    "baseline": "7274540BCA8E71EFE9FE3679ED2F278DD58E79EC626C0035F10ECBFF29090186",
+    "current": "7274540BCA8E71EFE9FE3679ED2F278DD58E79EC626C0035F10ECBFF29090186",
+    "status": "match"
+  },
+  {
+    "path": "D:\\study\\workflow-ui-delivery\\v5-daily-20261023\\runs\\daily-20261023-184514-286727\\results\\edge-audit.md",
+    "baseline": "8B29A9333D7E19C77128698364DB098AC3A0D9A5DACA5958C6B64D31DAF8CDC2",
+    "current": "8B29A9333D7E19C77128698364DB098AC3A0D9A5DACA5958C6B64D31DAF8CDC2",
+    "status": "match"
+  },
+  {
+    "path": "D:\\study\\workflow-ui-delivery\\v5-daily-20261023\\runs\\daily-20261023-184514-286727\\results\\merge-review-command-data.json",
+    "baseline": "A4B37F21F5B8543C57EDC4376C14D308BA77AD5618D80B7830D97A9E380DFB1B",
+    "current": "A4B37F21F5B8543C57EDC4376C14D308BA77AD5618D80B7830D97A9E380DFB1B",
+    "status": "match"
+  },
+  {
+    "path": "D:\\study\\workflow-ui-delivery\\v5-daily-20261023\\runs\\daily-20261023-184514-286727\\results\\merge-review.md",
+    "baseline": "C228AB4E7074C5979A7EB814831E74FF2E4F7EEFBA8ADE15909E728E8BE37FB9",
+    "current": "C228AB4E7074C5979A7EB814831E74FF2E4F7EEFBA8ADE15909E728E8BE37FB9",
+    "status": "match"
+  },
+  {
+    "path": "D:\\study\\workflow-ui-delivery\\v5-daily-20261023\\runs\\daily-20261023-184514-286727\\results\\recovery-agent-link.json",
+    "baseline": "7F61B939B661D319B4B3E2544DC5DB0AC86496436C3C91651686679F85438511",
+    "current": "7F61B939B661D319B4B3E2544DC5DB0AC86496436C3C91651686679F85438511",
+    "status": "match"
+  },
+  {
+    "path": "D:\\study\\workflow-ui-delivery\\v5-daily-20261023\\runs\\daily-20261023-184514-286727\\results\\recovery-audit-command-data.json",
+    "baseline": "26A86135DD9159D940FD63B502776A99A8882F44551D3D265C9009BF560FB23C",
+    "current": "26A86135DD9159D940FD63B502776A99A8882F44551D3D265C9009BF560FB23C",
+    "status": "match"
+  },
+  {
+    "path": "D:\\study\\workflow-ui-delivery\\v5-daily-20261023\\runs\\daily-20261023-184514-286727\\results\\recovery-audit-completion.json",
+    "baseline": "3F0EF420973FD4DFC03035E0F921C8168935F0CAEA62014DC0040F5C93A7228B",
+    "current": "3F0EF420973FD4DFC03035E0F921C8168935F0CAEA62014DC0040F5C93A7228B",
+    "status": "match"
+  },
+  {
+    "path": "D:\\study\\workflow-ui-delivery\\v5-daily-20261023\\runs\\daily-20261023-184514-286727\\results\\recovery-audit.md",
+    "baseline": "305F52A77BAEB51E88F4C9621512C6F7E3759F199C10360326A18D0D49A4B90C",
+    "current": "305F52A77BAEB51E88F4C9621512C6F7E3759F199C10360326A18D0D49A4B90C",
+    "status": "match"
+  },
+  {
+    "path": "D:\\study\\workflow-ui-delivery\\v5-daily-20261023\\runs\\daily-20261023-184514-286727\\results\\scope-lock-command-data.json",
+    "baseline": "73B2FDCFE9964CC4F547D8FA7E4BFEB89B59BDDA350DDCE67675C42F16F4A6B2",
+    "current": "73B2FDCFE9964CC4F547D8FA7E4BFEB89B59BDDA350DDCE67675C42F16F4A6B2",
+    "status": "match"
+  },
+  {
+    "path": "D:\\study\\workflow-ui-delivery\\v5-daily-20261023\\runs\\daily-20261023-184514-286727\\results\\scope-lock-completion.json",
+    "baseline": "BE4E7F2602265110FC540AD3F9E0175F63AEF43D69D44F2C06451A507D2BE135",
+    "current": "BE4E7F2602265110FC540AD3F9E0175F63AEF43D69D44F2C06451A507D2BE135",
+    "status": "match"
+  },
+  {
+    "path": "D:\\study\\workflow-ui-delivery\\v5-daily-20261023\\runs\\daily-20261023-184514-286727\\results\\scope-lock.md",
+    "baseline": "22FBDC62546B9EBFE43A61458690D0CC48CDC2EC651CD607238A22741C7E24A1",
+    "current": "22FBDC62546B9EBFE43A61458690D0CC48CDC2EC651CD607238A22741C7E24A1",
+    "status": "match"
+  },
+  {
+    "path": "D:\\study\\workflow-ui-delivery\\v5-daily-20261023\\runs\\daily-20261023-184514-286727\\state.json.snapshots\\snapshot-000000000001.json",
+    "baseline": "4984F34983D3957C59E15897DE04CC32281DB8FEB7E5D9AAE9E827BAFC8DE602",
+    "current": "4984F34983D3957C59E15897DE04CC32281DB8FEB7E5D9AAE9E827BAFC8DE602",
+    "status": "match"
+  },
+  {
+    "path": "D:\\study\\workflow-ui-delivery\\v5-daily-20261023\\runs\\daily-20261023-184514-286727\\state.json.snapshots\\snapshot-000000000002.json",
+    "baseline": "4F2FAE9235EAF4C259E886520CA4C0DF571C78FE6E2B19BAADFF65018BDFE7F0",
+    "current": "4F2FAE9235EAF4C259E886520CA4C0DF571C78FE6E2B19BAADFF65018BDFE7F0",
+    "status": "match"
+  },
+  {
+    "path": "D:\\study\\workflow-ui-delivery\\v5-daily-20261023\\runs\\daily-20261023-184514-286727\\state.json.snapshots\\snapshot-000000000003.json",
+    "baseline": "AAAC9F0A7CAE9646297856432A5A40F5280E4FFC7E84681712925D3C64E0D11A",
+    "current": "AAAC9F0A7CAE9646297856432A5A40F5280E4FFC7E84681712925D3C64E0D11A",
+    "status": "match"
+  },
+  {
+    "path": "D:\\study\\workflow-ui-delivery\\v5-daily-20261023\\runs\\daily-20261023-184514-286727\\state.json.snapshots\\snapshot-000000000004.json",
+    "baseline": "EDA1D949BEDA662A58BE7096E840F2E1331E05EC481E3E557A316FD21093E44C",
+    "current": "EDA1D949BEDA662A58BE7096E840F2E1331E05EC481E3E557A316FD21093E44C",
+    "status": "match"
+  },
+  {
+    "path": "D:\\study\\workflow-ui-delivery\\v5-daily-20261023\\runs\\daily-20261023-184514-286727\\state.json.snapshots\\snapshot-000000000005.json",
+    "baseline": "E5783671E907035DFBF730A487465F7411AC47FA5D91B69D32C8A3C46D95198D",
+    "current": "E5783671E907035DFBF730A487465F7411AC47FA5D91B69D32C8A3C46D95198D",
+    "status": "match"
+  },
+  {
+    "path": "D:\\study\\workflow-ui-delivery\\v5-daily-20261023\\runs\\daily-20261023-184514-286727\\state.json.snapshots\\snapshot-000000000006.json",
+    "baseline": "0F485D313DC1576ECE2B7D6A0421E36E09E9F8DEB6CEC5114F1EE5B6F670D982",
+    "current": "0F485D313DC1576ECE2B7D6A0421E36E09E9F8DEB6CEC5114F1EE5B6F670D982",
+    "status": "match"
+  },
+  {
+    "path": "D:\\study\\workflow-ui-delivery\\v5-daily-20261023\\runs\\daily-20261023-184514-286727\\state.json.snapshots\\snapshot-000000000007.json",
+    "baseline": "90FAE2723D9DB51E36F15D7BCEFA605E5AD7C5CA27956850EB188B48953DD6F7",
+    "current": "90FAE2723D9DB51E36F15D7BCEFA605E5AD7C5CA27956850EB188B48953DD6F7",
+    "status": "match"
+  },
+  {
+    "path": "D:\\study\\workflow-ui-delivery\\v5-daily-20261023\\runs\\daily-20261023-184514-286727\\state.json.snapshots\\snapshot-000000000008.json",
+    "baseline": "F17E56B36EE199A4CC74ED6A77E2A149E2398709C1143812BD794B7FC12787E7",
+    "current": "F17E56B36EE199A4CC74ED6A77E2A149E2398709C1143812BD794B7FC12787E7",
+    "status": "match"
+  },
+  {
+    "path": "D:\\study\\workflow-ui-delivery\\v5-daily-20261023\\runs\\daily-20261023-184514-286727\\state.json.snapshots\\snapshot-000000000009.json",
+    "baseline": "487574496544450011A7B5F8EAFB8FD64448966CB19B6A9774D78684C004BAEE",
+    "current": "487574496544450011A7B5F8EAFB8FD64448966CB19B6A9774D78684C004BAEE",
+    "status": "match"
+  },
+  {
+    "path": "D:\\study\\workflow-ui-delivery\\v5-daily-20261023\\runs\\daily-20261023-184514-286727\\state.json.snapshots\\snapshot-000000000010.json",
+    "baseline": "ED1D55E36F501311CC2986A01AC6C6A4F73D735CF4E881530C3A911256F60128",
+    "current": "ED1D55E36F501311CC2986A01AC6C6A4F73D735CF4E881530C3A911256F60128",
+    "status": "match"
+  },
+  {
+    "path": "D:\\study\\workflow-ui-delivery\\v5-daily-20261023\\runs\\daily-20261023-184514-286727\\state.json.snapshots\\snapshot-000000000011.json",
+    "baseline": "E495A7141C1DD9BB235F87953E46F64AE89B552B1E8A3CC7661D8866D8124EEE",
+    "current": "E495A7141C1DD9BB235F87953E46F64AE89B552B1E8A3CC7661D8866D8124EEE",
+    "status": "match"
+  },
+  {
+    "path": "D:\\study\\workflow-ui-delivery\\v5-daily-20261023\\runs\\daily-20261023-184514-286727\\state.json.snapshots\\snapshot-000000000012.json",
+    "baseline": "F824CD6EEC6DFA6840C833160344816BDB9DB8C63844E2F9C9B410BF914EF34D",
+    "current": "F824CD6EEC6DFA6840C833160344816BDB9DB8C63844E2F9C9B410BF914EF34D",
+    "status": "match"
+  },
+  {
+    "path": "D:\\study\\workflow-ui-delivery\\v5-daily-20261023\\scripts\\controller_client.py",
+    "baseline": "9F8807D771ECB656414F2B09B4B45CDB208A682E669D82796B7A544A87C1D850",
+    "current": "9F8807D771ECB656414F2B09B4B45CDB208A682E669D82796B7A544A87C1D850",
+    "status": "match"
+  },
+  {
+    "path": "D:\\study\\workflow-ui-delivery\\v5-daily-20261023\\scripts\\inspect_vault_sections.py",
+    "baseline": "620978079B263A1894035A740A3BB968B5C17157468476504F510553488ACBC6",
+    "current": "620978079B263A1894035A740A3BB968B5C17157468476504F510553488ACBC6",
+    "status": "match"
+  },
+  {
+    "path": "D:\\study\\workflow-ui-delivery\\v5-daily-20261023\\scripts\\Start-Agent-E2E.ps1",
+    "baseline": "D47B1E8680DADECF09B4FF897E0855DB9C3D3A22910E307616C3DD82135DA6B0",
+    "current": "D47B1E8680DADECF09B4FF897E0855DB9C3D3A22910E307616C3DD82135DA6B0",
+    "status": "match"
+  },
+  {
+    "path": "D:\\study\\workflow-ui-delivery\\v5-daily-20261023\\scripts\\update_vault_log.py",
+    "baseline": "2C90325DD03AAA38BC305B40E13BA3297740C1EA5569575F6706957C335D4F22",
+    "current": "2C90325DD03AAA38BC305B40E13BA3297740C1EA5569575F6706957C335D4F22",
+    "status": "match"
+  },
+  {
+    "path": "D:\\study\\workflow-ui-delivery\\v5-daily-20261023\\scripts\\update_vault_v5_daily.py",
+    "baseline": "C7A8B340EB9C905E40B30A17C44DD1D6C4C0A5680D5D2E9BAC22CA1217DF809E",
+    "current": "C7A8B340EB9C905E40B30A17C44DD1D6C4C0A5680D5D2E9BAC22CA1217DF809E",
+    "status": "match"
+  },
+  {
+    "path": "D:\\study\\workflow-ui-delivery\\v5-daily-20261023\\scripts\\verify_agent_e2e.py",
+    "baseline": "979E7913E27F4DBB9ED87A6A7F5DD9A92FB18BA6319AB5DE9780C24AF747C801",
+    "current": "979E7913E27F4DBB9ED87A6A7F5DD9A92FB18BA6319AB5DE9780C24AF747C801",
+    "status": "match"
+  },
+  {
+    "path": "D:\\study\\workflow-ui-delivery\\v5-daily-20261023\\scripts\\verify_delivery_protection.py",
+    "baseline": "73AB98865BED8EA4D70CEC80E6FC29EAE424D284B7C5F3CDD523D92D89E50919",
+    "current": "73AB98865BED8EA4D70CEC80E6FC29EAE424D284B7C5F3CDD523D92D89E50919",
+    "status": "match"
+  },
+  {
+    "path": "D:\\study\\workflow-ui-delivery\\v5-daily-20261023\\scripts\\verify_protected_hashes.py",
+    "baseline": "15E3FB1860FE7F6DB9F87AB4793B236E5DAF451257FF605B886F09E4C9ACE0E8",
+    "current": "15E3FB1860FE7F6DB9F87AB4793B236E5DAF451257FF605B886F09E4C9ACE0E8",
+    "status": "match"
+  },
+  {
+    "path": "D:\\study\\workflow-ui-delivery\\v5-daily-20261023\\scripts\\verify-protected-hashes.ps1",
+    "baseline": "CB881660D7A5F5672535C99041F3C9BFF2D8E51C501F0D0B89B861EC501CEACD",
+    "current": "CB881660D7A5F5672535C99041F3C9BFF2D8E51C501F0D0B89B861EC501CEACD",
+    "status": "match"
+  },
+  {
+    "path": "D:\\study\\workflow-ui-delivery\\v5-daily-20261023\\scripts\\workflow_launcher.py",
+    "baseline": "5D854522AF06456A830BC54C8541613241DFA66CDDBA4EFECA7E1687DE711A4E",
+    "current": "5D854522AF06456A830BC54C8541613241DFA66CDDBA4EFECA7E1687DE711A4E",
+    "status": "match"
+  },
+  {
+    "path": "D:\\study\\workflow-ui-delivery\\v5-daily-20261023\\tests\\test_controller.py",
+    "baseline": "48AB226E1ACF11DC114FAD078D24066E15830549608AF4FB6098EC3636E6C0E6",
+    "current": "48AB226E1ACF11DC114FAD078D24066E15830549608AF4FB6098EC3636E6C0E6",
+    "status": "match"
+  }
+]

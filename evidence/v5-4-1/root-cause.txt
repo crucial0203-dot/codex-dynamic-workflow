@@ -1,0 +1,10 @@
+# V5.4.1 startup diagnosis evidence
+run_id=1a5a88ce-3430-4743-badd-79dc8aa4c200
+old run directory=runs/daily-20261024-133544-709722
+recorded process: pid=66224 url=http://127.0.0.1:50851/
+verified live process before shutdown: pid=54772 url=http://127.0.0.1:54483/ mutex=owned
+verified health: run_id matched, revision=2, snapshot_status=idempotent
+shutdown: authenticated /shutdown accepted for exact run_id + pid 54772
+post-shutdown: PID absent; port 54483 not listening
+retry using stale record: failed with 'another V5 controller already owns this run'
+prior sandbox direct HTTP: denied by host socket access policy; elevated local loopback request succeeded

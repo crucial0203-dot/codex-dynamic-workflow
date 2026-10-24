@@ -1,0 +1,45 @@
+# Installed dependencies and generated frontend bundles
+node_modules/
+**/node_modules/
+apps/desktop/renderer/dist/
+**/dist/
+
+# Python bytecode and test/tool caches
+__pycache__/
+**/__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+
+# Local runtime data: tokens, mutable state, snapshots and SQLite receipts
+runs/
+**/runs/
+controller-token.txt
+**/controller-token.txt
+controller-process.json
+**/controller-process.json
+*.sqlite
+*.sqlite3
+*.db
+*.lock
+
+# Temporary test output and local secrets
+/test-tmp/
+**/test-tmp/
+.env
+.env.*
+!.env.example
+*.pem
+*.pfx
+*.key
+*.p12
+*.crt
+
+# Editor and OS detritus
+.DS_Store
+Thumbs.db
+
+# Independent V5.4.2 recovery copy (kept on disk; avoid duplicate source in Git)
+evidence/v5-4-3/stable-baseline-v5-4-2/

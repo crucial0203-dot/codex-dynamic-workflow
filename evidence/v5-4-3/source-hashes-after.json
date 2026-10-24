@@ -1,0 +1,51 @@
+[
+  {
+    "path": "apps\\desktop\\renderer\\dist\\assets\\elk.bundled-ohX_ATKJ.js",
+    "baseline_sha256": "C49ED275716B70F8BD8332C121411299883F477CCF90ECF3F6BF73E047E87335",
+    "current_sha256": null,
+    "changed": true,
+    "baseline_copy_verified": true
+  },
+  {
+    "path": "apps\\desktop\\renderer\\dist\\assets\\index-Bi3o65JM.js",
+    "baseline_sha256": "E1C2A74F175F751CB6441F8636218677A59C3156686E29BA96E3ECD09C7B9DD1",
+    "current_sha256": null,
+    "changed": true,
+    "baseline_copy_verified": true
+  },
+  {
+    "path": "apps\\desktop\\renderer\\dist\\index.html",
+    "baseline_sha256": "7C21B402D878304EE35A9F1AE1AC1994B4090EF15855868B64F72380EE626E1A",
+    "current_sha256": "C86EC03C41AF6CFAD9FD408804366F7441A636254408F5971C5E1ECDC3E0A648",
+    "changed": true,
+    "baseline_copy_verified": true
+  },
+  {
+    "path": "apps\\desktop\\renderer\\index.html",
+    "baseline_sha256": "B6391D00B69253816E8F8C5948B6421C59EDF108B9505719D03CC97ECED38BF9",
+    "current_sha256": "18F3DF207CBADF8F65D9675055D5E65BBD24C72A7C229681B03ACCE81A85D83E",
+    "changed": true,
+    "baseline_copy_verified": true
+  },
+  {
+    "path": "apps\\desktop\\renderer\\src\\Workbench.jsx",
+    "baseline_sha256": "3EE75DE48E263DB550D6419112DC81EDB391AD9896E761B94A5E26DD3E7698B4",
+    "current_sha256": "E8D6BDBEA66D4B760838A15DC6A856665B4A40A3189BCDCA2D73D8FC1475A539",
+    "changed": true,
+    "baseline_copy_verified": true
+  },
+  {
+    "path": "apps\\desktop\\renderer\\dist\\assets\\elk.bundled-ByT4ZZQf.js",
+    "baseline_sha256": null,
+    "current_sha256": "7EC11049483133FD8951955A5EBA5AD74D2F4EAFA7861A64C387DCA02A2C84E1",
+    "changed": true,
+    "baseline_copy_verified": false
+  },
+  {
+    "path": "apps\\desktop\\renderer\\dist\\assets\\index-D6pwUgr2.js",
+    "baseline_sha256": null,
+    "current_sha256": "F143567E5B887B6469862F577D9B02B1AC92CF6AA0311650EA2AE90ED21C5000",
+    "changed": true,
+    "baseline_copy_verified": false
+  }
+]

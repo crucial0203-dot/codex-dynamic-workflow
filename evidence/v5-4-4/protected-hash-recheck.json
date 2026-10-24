@@ -1,0 +1,9 @@
+{
+  "checked": 327,
+  "match": 327,
+  "changed": 0,
+  "missing": 0,
+  "checked_at": "2026-10-24T16:06:16.9999571+08:00",
+  "baseline": "evidence/v5-4-1/protected-hashes-current.csv",
+  "changed_or_missing": []
+}

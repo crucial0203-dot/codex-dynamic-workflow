@@ -1,0 +1,28 @@
+[
+  {
+    "run_dir": "D:\\study\\workflow-ui-delivery\\v5-open-source-ui-port-20261024\\runs\\daily-20261024-133544-709722",
+    "run_id": "1a5a88ce-3430-4743-badd-79dc8aa4c200",
+    "revision": 2,
+    "plan_version": 1,
+    "updated_at": "2026-10-24T05:42:52Z",
+    "last_recorded_controller_pid": 66224,
+    "pid_visible_to_command_process": false,
+    "browser_observed_connected": false,
+    "browser_observation_time": null,
+    "browser_observation": "本轮未绑定此 run；不对其当前连接状态作判断。",
+    "process_lookup_note": "Get-Process 在当前命令执行环境中未列出记录的 PID；Edge 对隔离 run 的成功刷新证明端点可访问，但不证明 PID 与进程映射。"
+  },
+  {
+    "run_dir": "D:\\study\\workflow-ui-delivery\\v5-open-source-ui-port-20261024\\runs\\daily-20261024-151648-378189",
+    "run_id": "96f768d3-cc58-43f0-ae73-14e616f94f0a",
+    "revision": 2,
+    "plan_version": 1,
+    "updated_at": "2026-10-24T07:17:59Z",
+    "last_recorded_controller_pid": 74108,
+    "pid_visible_to_command_process": false,
+    "browser_observed_connected": true,
+    "browser_observation_time": "2026-10-24 15:56:01 +08:00",
+    "browser_observation": "Edge 实际刷新后显示 Controller connected、snapshot consistent；命令进程未能枚举记录 PID，故不据此确认 PID 存活。",
+    "process_lookup_note": "Get-Process 在当前命令执行环境中未列出记录的 PID；Edge 对隔离 run 的成功刷新证明端点可访问，但不证明 PID 与进程映射。"
+  }
+]

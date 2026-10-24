@@ -1,0 +1,29 @@
+
+> codex-dynamic-workflow-v5@0.1.0 test:controller
+> python -m unittest discover -s tests -v
+
+test_concurrent_same_command_id_commits_once (test_controller.ControllerTests.test_concurrent_same_command_id_commits_once) ... ok
+test_controller_accepts_only_an_explicit_plan_inside_isolated_project (test_controller.ControllerTests.test_controller_accepts_only_an_explicit_plan_inside_isolated_project) ... ok
+test_distinct_commands_are_serialized_and_revision_conflict_rejected (test_controller.ControllerTests.test_distinct_commands_are_serialized_and_revision_conflict_rejected) ... ok
+test_early_return_commands_commit_idempotent_receipts (test_controller.ControllerTests.test_early_return_commands_commit_idempotent_receipts) ... ok
+test_inflight_before_commit_is_retryable_and_commits_once (test_controller.ControllerTests.test_inflight_before_commit_is_retryable_and_commits_once) ... ok
+test_inflight_command_reconciles_after_commit_before_receipt (test_controller.ControllerTests.test_inflight_command_reconciles_after_commit_before_receipt) ... ok
+test_initial_view_is_real_state_snapshot_and_bound_run (test_controller.ControllerTests.test_initial_view_is_real_state_snapshot_and_bound_run) ... ok
+test_parallel_branches_unlock_merge_and_snapshot_readers_see_monotonic_revisions (test_controller.ControllerTests.test_parallel_branches_unlock_merge_and_snapshot_readers_see_monotonic_revisions) ... ok
+test_patch_commit_before_receipt_recovers_without_reapplying (test_controller.ControllerTests.test_patch_commit_before_receipt_recovers_without_reapplying) ... ok
+test_patch_commit_survives_approval_sidecar_failure_and_restart (test_controller.ControllerTests.test_patch_commit_survives_approval_sidecar_failure_and_restart) ... ok
+test_patch_plan_invalid_dependency_does_not_change_dag (test_controller.ControllerTests.test_patch_plan_invalid_dependency_does_not_change_dag) ... ok
+test_patch_plan_rejects_cycle_and_started_node_edit (test_controller.ControllerTests.test_patch_plan_rejects_cycle_and_started_node_edit) ... ok
+test_patch_plan_requires_new_approval_before_dispatch (test_controller.ControllerTests.test_patch_plan_requires_new_approval_before_dispatch) ... ok
+test_plan_approval_identity_idempotency_expiry_and_consumer_gate (test_controller.ControllerTests.test_plan_approval_identity_idempotency_expiry_and_consumer_gate) ... ok
+test_rejected_mutation_publishes_its_committed_rejection_revision (test_controller.ControllerTests.test_rejected_mutation_publishes_its_committed_rejection_revision) ... ok
+test_rejects_path_escape_and_unknown_command_data (test_controller.ControllerTests.test_rejects_path_escape_and_unknown_command_data) ... ok
+test_replay_is_idempotent_and_conflicting_body_is_rejected (test_controller.ControllerTests.test_replay_is_idempotent_and_conflicting_body_is_rejected) ... ok
+test_second_process_cannot_own_same_run_controller (test_controller.ControllerTests.test_second_process_cannot_own_same_run_controller) ... ok
+test_snapshot_failure_does_not_roll_back_authoritative_state (test_controller.ControllerTests.test_snapshot_failure_does_not_roll_back_authoritative_state) ... ok
+test_unknown_and_cancelled_keep_distinct_projection (test_controller.ControllerTests.test_unknown_and_cancelled_keep_distinct_projection) ... ok
+
+----------------------------------------------------------------------
+Ran 20 tests in 7.726s
+
+OK

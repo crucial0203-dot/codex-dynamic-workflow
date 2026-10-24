@@ -1,0 +1,34 @@
+
+> codex-dynamic-workflow-v5@0.1.0 test:ui-model
+> node --test tests/ui-model.test.mjs tests/graph-layout.test.mjs
+
+(node:80820) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///D:/study/workflow-ui-delivery/v5-open-source-ui-port-20261024/apps/desktop/renderer/src/graph-model.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to \\?\D:\study\workflow-ui-delivery\v5-open-source-ui-port-20261024\apps\desktop\package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ linear DAG receives distinct left-to-right ELK positions (150.5652ms)
+✔ parallel DAG receives distinct left-to-right ELK positions (30.0481ms)
+✔ complex DAG receives distinct left-to-right ELK positions (33.5322ms)
+(node:68032) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///D:/study/workflow-ui-delivery/v5-open-source-ui-port-20261024/apps/desktop/renderer/src/status-model.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to \\?\D:\study\workflow-ui-delivery\v5-open-source-ui-port-20261024\apps\desktop\package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ preserves exceptional states instead of presenting them as ordinary execution (1.5248ms)
+✔ summaries and filters stay derived from the current read-only snapshot (0.4859ms)
+✔ the view contract requires an exact run binding and rejects mismatches (2.7011ms)
+✔ summaries and Controller event labels are localized without inventing status (35.8012ms)
+✔ active workbench only reads /view and has no state or approval write route (10.624ms)
+✔ layout identity changes only for run, plan or graph shape (1.0533ms)
+✔ layout runs once for concurrent viewers and zero times for status-only revisions (0.6624ms)
+✔ automatic fit is one-time; later topology and filter layouts preserve the viewport (2.5722ms)
+✔ GraphCanvas never resets the user viewport after the initial layout (2.9975ms)
+✔ fan-in readiness explains accepted, waiting and uncertain prerequisites without dispatch (1.8953ms)
+✔ active stale snapshot is not described as live Agent execution (0.6333ms)
+ℹ tests 14
+ℹ suites 0
+ℹ pass 14
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 606.4334

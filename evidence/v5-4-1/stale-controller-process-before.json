@@ -1,0 +1,9 @@
+{
+  "pid": 66224,
+  "run_id": "1a5a88ce-3430-4743-badd-79dc8aa4c200",
+  "url": "http://127.0.0.1:50851/",
+  "mode": "edge-app",
+  "token_file": "D:\\study\\workflow-ui-delivery\\v5-open-source-ui-port-20261024\\runs\\daily-20261024-133544-709722\\controller-token.txt",
+  "controller_log": "D:\\study\\workflow-ui-delivery\\v5-open-source-ui-port-20261024\\runs\\daily-20261024-133544-709722\\controller-20261024-145557-060.stdout.log",
+  "started_at": "2026-10-24T06:55:58.2871419Z"
+}

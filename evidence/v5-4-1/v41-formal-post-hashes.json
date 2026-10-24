@@ -1,0 +1,18 @@
+[
+  {
+    "path": "D:\\study\\learning-workflow-acceptance\\v4-implementation\\learning-study-workflow\\SKILL.md",
+    "sha256": "9309B659C081794D79EB2462CB0010C20526B20EEBB2620B3E5F75FD463A98C6"
+  },
+  {
+    "path": "D:\\study\\learning-workflow-acceptance\\v4-implementation\\learning-study-workflow\\scripts\\workflow_state.py",
+    "sha256": "EA1092A5059ADE9D9A17301719A1170D30698C9F267E00AF724A5F39CB7494AF"
+  },
+  {
+    "path": "D:\\study\\learning-workflow-acceptance\\v4-implementation\\learning-study-workflow\\scripts\\workflow_ui.py",
+    "sha256": "577A8CEDD34BDE1A19FD8790E009CBE7F3EC1B212C39B72117CF1F30A4D2F364"
+  },
+  {
+    "path": "D:\\study\\learning-workflow-acceptance\\v4-implementation\\learning-study-workflow\\references\\workflow-state-protocol.md",
+    "sha256": "D3D59CBFDC94CBCBCA10ED7FCB9E787BCE20780E19F35599BCB6406B3376EA81"
+  }
+]

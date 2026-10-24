@@ -1,0 +1,91 @@
+{
+  "captured_at": "2026-10-24T07:39:43.3704255Z",
+  "root": "D:\\study\\workflow-ui-delivery\\v5-open-source-ui-port-20261024",
+  "files": [
+    {
+      "path": "apps\\desktop\\renderer\\index.html",
+      "exists": true,
+      "sha256": "B6391D00B69253816E8F8C5948B6421C59EDF108B9505719D03CC97ECED38BF9"
+    },
+    {
+      "path": "apps\\desktop\\renderer\\src\\main.jsx",
+      "exists": true,
+      "sha256": "481259C1265A89AD6D16EF76A2E5490A3C3F46D3B184D9864052954B85409299"
+    },
+    {
+      "path": "apps\\desktop\\renderer\\src\\Workbench.jsx",
+      "exists": true,
+      "sha256": "3EE75DE48E263DB550D6419112DC81EDB391AD9896E761B94A5E26DD3E7698B4"
+    },
+    {
+      "path": "apps\\desktop\\renderer\\src\\ZCodeWorkflowTimeline.jsx",
+      "exists": true,
+      "sha256": "9059D99999F6DF25A91CEF4CDD7B0EAE2A2F9849F917B6416138A9FF1ACBC217"
+    },
+    {
+      "path": "apps\\desktop\\renderer\\src\\ZCodeTimelineNode.jsx",
+      "exists": true,
+      "sha256": "09ACA97642B5BEAE2AF2A3FDC1FF4A7B6FA3D343EC14832F067C2F3674582A6E"
+    },
+    {
+      "path": "apps\\desktop\\renderer\\src\\zcode-timeline-model.js",
+      "exists": true,
+      "sha256": "4AF1C86057AF2AE1EA678A15A27ED3532F838D29577877446D06D80239E1D044"
+    },
+    {
+      "path": "apps\\desktop\\renderer\\src\\zcode-timeline-geometry.js",
+      "exists": true,
+      "sha256": "40BE38D37DBEC14E0A1453A3D00FF7ADB8D887EC4191FBED3B21568F48DE4550"
+    },
+    {
+      "path": "vite.config.js",
+      "exists": true,
+      "sha256": "A260FA571B0D8421859C7D4D530CF8A3A2E95A83DF77B4FD79808F984CC8439A"
+    },
+    {
+      "path": "controller\\service.py",
+      "exists": true,
+      "sha256": "3DEA5C41C8B0A23DA4E37BEA43781C25BA7ADF82880F36EFF8C2545F260005F1"
+    },
+    {
+      "path": "scripts\\workflow_launcher.py",
+      "exists": true,
+      "sha256": "D2F9889AE30A70F072A1A20E04E316493767D8C054F212D7AB74B22356E2EAF6"
+    },
+    {
+      "path": "Start-Workflow.ps1",
+      "exists": true,
+      "sha256": "E0DA9FDE181378A412577A5CFF2AC4187DA21E2CDDE693512E709EF79A2F2742"
+    },
+    {
+      "path": "README.md",
+      "exists": true,
+      "sha256": "DD03C6EF8354F6D1BC44A1D02E394104E5765874B5B2C5425CC3F0CA052A94DC"
+    },
+    {
+      "path": "package.json",
+      "exists": true,
+      "sha256": "2E980CEB95BE437781A59ACBEED154C8CFCAFE97E56F86850CBEA205580A5507"
+    },
+    {
+      "path": "apps\\desktop\\renderer\\dist\\index.html",
+      "exists": true,
+      "sha256": "7C21B402D878304EE35A9F1AE1AC1994B4090EF15855868B64F72380EE626E1A"
+    },
+    {
+      "path": "apps\\desktop\\renderer\\dist\\assets\\elk.bundled-ohX_ATKJ.js",
+      "exists": true,
+      "sha256": "C49ED275716B70F8BD8332C121411299883F477CCF90ECF3F6BF73E047E87335"
+    },
+    {
+      "path": "apps\\desktop\\renderer\\dist\\assets\\index-Bi3o65JM.js",
+      "exists": true,
+      "sha256": "E1C2A74F175F751CB6441F8636218677A59C3156686E29BA96E3ECD09C7B9DD1"
+    },
+    {
+      "path": "apps\\desktop\\renderer\\dist\\assets\\index-OuNQVXbB.css",
+      "exists": true,
+      "sha256": "6142123A472852EDA0DFAE1E1882123F76694D56DB21A10FB953BD999DBCB0B4"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "command_id": "b171b4f5-2a08-46a1-b648-521c6f13d50e",
+  "run_id": "1a5a88ce-3430-4743-badd-79dc8aa4c200",
+  "task_id": "",
+  "action": "verify-deps",
+  "revision_before": 1,
+  "revision_after": 2,
+  "controller_receipt": {
+    "run_id": "1a5a88ce-3430-4743-badd-79dc8aa4c200",
+    "revision": 2,
+    "plan_version": 1,
+    "task_id": "",
+    "status": null,
+    "attempts": null,
+    "dispatch_id": null,
+    "agent_id": null,
+    "updated_at": "2026-10-24T05:42:52Z",
+    "command_id": "b171b4f5-2a08-46a1-b648-521c6f13d50e"
+  },
+  "accepted_view": true
+}

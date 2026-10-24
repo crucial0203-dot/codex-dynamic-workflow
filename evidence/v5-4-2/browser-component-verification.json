@@ -1,0 +1,41 @@
+{
+  "captured_at": "2026-10-24T15:44:01+08:00",
+  "environment": "Windows Codex desktop session, actual Edge browser tab via browser control",
+  "page": {
+    "url": "http://127.0.0.1:55360/?run_id=96f768d3-cc58-43f0-ae73-14e616f94f0a",
+    "run_id": "96f768d3-cc58-43f0-ae73-14e616f94f0a",
+    "revision": 2,
+    "plan_version": 1,
+    "node_count": 12,
+    "dependency_count": 15,
+    "source_status": "真实隔离状态; 快照与已知提交一致",
+    "selected_view": "时间线",
+    "visible_component_signals": [
+      "工作流时间线 container",
+      "并行 × 2 groups",
+      "汇合 · 2 项依赖 labels",
+      "状态版本 2 · 计划版本 1"
+    ],
+    "title": "动态工作流 · V5.2",
+    "title_explanation": "Static legacy title in source index.html; not build version metadata. Same stale 5.2 branding also appears in Workbench connection card and rail."
+  },
+  "built_resources": [
+    {
+      "name": "elk.bundled-ohX_ATKJ.js",
+      "sha256": "C49ED275716B70F8BD8332C121411299883F477CCF90ECF3F6BF73E047E87335",
+      "length": 1420114
+    },
+    {
+      "name": "index-Bi3o65JM.js",
+      "sha256": "E1C2A74F175F751CB6441F8636218677A59C3156686E29BA96E3ECD09C7B9DD1",
+      "length": 414952
+    },
+    {
+      "name": "index-OuNQVXbB.css",
+      "sha256": "6142123A472852EDA0DFAE1E1882123F76694D56DB21A10FB953BD999DBCB0B4",
+      "length": 52978
+    }
+  ],
+  "resource_evidence": "Fresh dist/index.html references /assets/index-Bi3o65JM.js and /assets/index-OuNQVXbB.css; controller/service.py serves renderer/dist. Browser was reloaded after fresh Vite build and rendered the component-specific timeline signals. Raw DevTools network log was not captured.",
+  "screenshot": "Actual Edge screenshot captured through browser control and displayed inline in the Codex session. Browser control did not provide a local screenshot file path; no PNG was fabricated."
+}

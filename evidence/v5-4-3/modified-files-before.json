@@ -1,0 +1,14 @@
+[
+  {
+    "path": "apps\\desktop\\renderer\\index.html",
+    "sha256": "B6391D00B69253816E8F8C5948B6421C59EDF108B9505719D03CC97ECED38BF9",
+    "baseline_copy": "D:\\study\\workflow-ui-delivery\\v5-open-source-ui-port-20261024\\evidence\\v5-4-3\\stable-baseline-v5-4-2\\apps\\desktop\\renderer\\index.html",
+    "baseline_copy_sha256": "B6391D00B69253816E8F8C5948B6421C59EDF108B9505719D03CC97ECED38BF9"
+  },
+  {
+    "path": "apps\\desktop\\renderer\\src\\Workbench.jsx",
+    "sha256": "3EE75DE48E263DB550D6419112DC81EDB391AD9896E761B94A5E26DD3E7698B4",
+    "baseline_copy": "D:\\study\\workflow-ui-delivery\\v5-open-source-ui-port-20261024\\evidence\\v5-4-3\\stable-baseline-v5-4-2\\apps\\desktop\\renderer\\src\\Workbench.jsx",
+    "baseline_copy_sha256": "3EE75DE48E263DB550D6419112DC81EDB391AD9896E761B94A5E26DD3E7698B4"
+  }
+]

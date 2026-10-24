@@ -1,0 +1,8 @@
+command: git apply --reverse --check --unsafe-paths evidence/source-diff.patch
+exit_code: 1
+error: patch failed: D:\study\workflow-ui-delivery\v5-open-source-ui-port-20261024\scripts\workflow_launcher.py:137
+error: D:\study\workflow-ui-delivery\v5-open-source-ui-port-20261024\scripts\workflow_launcher.py: patch does not apply
+error: patch failed: D:\study\workflow-ui-delivery\v5-open-source-ui-port-20261024\apps\desktop\renderer\src\v5.css:33
+error: D:\study\workflow-ui-delivery\v5-open-source-ui-port-20261024\apps\desktop\renderer\src\v5.css: patch does not apply
+error: patch failed: D:\study\workflow-ui-delivery\v5-open-source-ui-port-20261024\apps\desktop\renderer\src\Workbench.jsx:1
+error: D:\study\workflow-ui-delivery\v5-open-source-ui-port-20261024\apps\desktop\renderer\src\Workbench.jsx: patch does not apply

@@ -1,0 +1,17 @@
+{
+  "run_id": "1a5a88ce-3430-4743-badd-79dc8aa4c200",
+  "run_directory": "runs/daily-20261024-133544-709722",
+  "revision_observed": 2,
+  "launch_url": "http://127.0.0.1:54483/?run_id=1a5a88ce-3430-4743-badd-79dc8aa4c200",
+  "launcher_log": "evidence/browser-start.log",
+  "browser_attempts": [
+    {"result": "ERR_CONNECTION_REFUSED", "evidence": "Edge extension browser showed 127.0.0.1 refused connection"},
+    {"result": "ERR_CONNECTION_TIMED_OUT", "evidence": "in-app browser navigation timed out"},
+    {"result": "CDP Page.getFrameTree timeout", "evidence": "CUA Edge tab call timed out after 10 seconds"}
+  ],
+  "screenshot": null,
+  "ui_visual_acceptance": "not_verified",
+  "agent_dispatched": false,
+  "controller_stopped": true,
+  "controller_stop_log": "evidence/controller-stop.log"
+}

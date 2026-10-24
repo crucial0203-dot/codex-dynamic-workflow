@@ -1,0 +1,45 @@
+{
+  "objective": "V5 日常可用性隔离验收：并行资料核对与汇合交付",
+  "limits": {
+    "max_parallel_tasks": 2,
+    "max_attempts_per_task": 1
+  },
+  "tasks": [
+    {
+      "task_id": "scope-lock",
+      "title": "主 Agent 记录任务范围与隔离边界",
+      "stage": "任务规划",
+      "depends_on": [],
+      "acceptance_criteria": [
+        {"criterion_id": "scope-recorded", "description": "本次测试范围、只读历史 run 和隔离产物目录已明确记录", "required": true}
+      ]
+    },
+    {
+      "task_id": "recovery-audit",
+      "title": "原生 Agent 核查命令崩溃恢复协议",
+      "stage": "并行核验",
+      "depends_on": ["scope-lock"],
+      "acceptance_criteria": [
+        {"criterion_id": "recovery-review", "description": "原生子 Agent 对命令身份提交与恢复设计提供独立检查结果", "required": true}
+      ]
+    },
+    {
+      "task_id": "edge-audit",
+      "title": "原生 Agent 核查 Edge 独立窗口生命周期",
+      "stage": "并行核验",
+      "depends_on": ["scope-lock"],
+      "acceptance_criteria": [
+        {"criterion_id": "edge-review", "description": "原生子 Agent 对 Edge app 窗口和 Controller 生命周期入口提供独立检查结果", "required": true}
+      ]
+    },
+    {
+      "task_id": "merge-review",
+      "title": "主 Agent 汇合并验收并行核验结果",
+      "stage": "汇合验收",
+      "depends_on": ["recovery-audit", "edge-audit"],
+      "acceptance_criteria": [
+        {"criterion_id": "parallel-merge", "description": "两个原生 Agent 的真实结果已检查、合并并保存为隔离证据", "required": true}
+      ]
+    }
+  ]
+}

@@ -1,0 +1,418 @@
+{
+  "created_at": "2026-10-24T07:51:22.7158912Z",
+  "baseline": "V5.4.2 current source/build/docs before V5.4.3 UI version-label edits",
+  "root": "D:\\study\\workflow-ui-delivery\\v5-open-source-ui-port-20261024",
+  "git_repository": false,
+  "scope": [
+    "apps",
+    "controller",
+    "scripts",
+    "tests",
+    "licenses",
+    ".agents",
+    "README.md",
+    "PORTING-MANIFEST.md",
+    "package.json",
+    "package-lock.json",
+    "vite.config.js",
+    "Start-Workflow.cmd",
+    "Start-Workflow.ps1",
+    "Stop-Workflow.cmd",
+    "Stop-Workflow.ps1"
+  ],
+  "excluded": [
+    "node_modules",
+    "runs",
+    "test-tmp",
+    "evidence (retained in place; existing acceptance evidence not copied)"
+  ],
+  "file_count": 55,
+  "mismatches": 0,
+  "files": [
+    {
+      "path": ".agents\\skills\\learning-study-workflow-v5\\SKILL.md",
+      "sha256": "4C2511ACCC8D6DEE105E844A828B84AE1CA38F883F791E36E825EDA1AA433B76",
+      "backup_path": "D:\\study\\workflow-ui-delivery\\v5-open-source-ui-port-20261024\\evidence\\v5-4-3\\stable-baseline-v5-4-2\\.agents\\skills\\learning-study-workflow-v5\\SKILL.md",
+      "backup_sha256": "4C2511ACCC8D6DEE105E844A828B84AE1CA38F883F791E36E825EDA1AA433B76",
+      "matches": true
+    },
+    {
+      "path": "apps\\desktop\\main\\main.cjs",
+      "sha256": "73F745B94AE2A54DD47092644EB1BCC2924E62512425767F82AD5F4E234BCEEC",
+      "backup_path": "D:\\study\\workflow-ui-delivery\\v5-open-source-ui-port-20261024\\evidence\\v5-4-3\\stable-baseline-v5-4-2\\apps\\desktop\\main\\main.cjs",
+      "backup_sha256": "73F745B94AE2A54DD47092644EB1BCC2924E62512425767F82AD5F4E234BCEEC",
+      "matches": true
+    },
+    {
+      "path": "apps\\desktop\\package-lock.json",
+      "sha256": "A618F29956D6B8CAD9A7069A507BEE7330B0006D3A53AF9218805D2BFEAF4267",
+      "backup_path": "D:\\study\\workflow-ui-delivery\\v5-open-source-ui-port-20261024\\evidence\\v5-4-3\\stable-baseline-v5-4-2\\apps\\desktop\\package-lock.json",
+      "backup_sha256": "A618F29956D6B8CAD9A7069A507BEE7330B0006D3A53AF9218805D2BFEAF4267",
+      "matches": true
+    },
+    {
+      "path": "apps\\desktop\\package.json",
+      "sha256": "07399943041051832912F23AB93CC8D4236337469794FA92087C0126C3B834EF",
+      "backup_path": "D:\\study\\workflow-ui-delivery\\v5-open-source-ui-port-20261024\\evidence\\v5-4-3\\stable-baseline-v5-4-2\\apps\\desktop\\package.json",
+      "backup_sha256": "07399943041051832912F23AB93CC8D4236337469794FA92087C0126C3B834EF",
+      "matches": true
+    },
+    {
+      "path": "apps\\desktop\\preload\\preload.cjs",
+      "sha256": "4A92809E4D555AEB077E7586156234C911839EB07591A55C6C027C4FC6C111B2",
+      "backup_path": "D:\\study\\workflow-ui-delivery\\v5-open-source-ui-port-20261024\\evidence\\v5-4-3\\stable-baseline-v5-4-2\\apps\\desktop\\preload\\preload.cjs",
+      "backup_sha256": "4A92809E4D555AEB077E7586156234C911839EB07591A55C6C027C4FC6C111B2",
+      "matches": true
+    },
+    {
+      "path": "apps\\desktop\\renderer\\dist\\assets\\elk.bundled-ohX_ATKJ.js",
+      "sha256": "C49ED275716B70F8BD8332C121411299883F477CCF90ECF3F6BF73E047E87335",
+      "backup_path": "D:\\study\\workflow-ui-delivery\\v5-open-source-ui-port-20261024\\evidence\\v5-4-3\\stable-baseline-v5-4-2\\apps\\desktop\\renderer\\dist\\assets\\elk.bundled-ohX_ATKJ.js",
+      "backup_sha256": "C49ED275716B70F8BD8332C121411299883F477CCF90ECF3F6BF73E047E87335",
+      "matches": true
+    },
+    {
+      "path": "apps\\desktop\\renderer\\dist\\assets\\index-Bi3o65JM.js",
+      "sha256": "E1C2A74F175F751CB6441F8636218677A59C3156686E29BA96E3ECD09C7B9DD1",
+      "backup_path": "D:\\study\\workflow-ui-delivery\\v5-open-source-ui-port-20261024\\evidence\\v5-4-3\\stable-baseline-v5-4-2\\apps\\desktop\\renderer\\dist\\assets\\index-Bi3o65JM.js",
+      "backup_sha256": "E1C2A74F175F751CB6441F8636218677A59C3156686E29BA96E3ECD09C7B9DD1",
+      "matches": true
+    },
+    {
+      "path": "apps\\desktop\\renderer\\dist\\assets\\index-OuNQVXbB.css",
+      "sha256": "6142123A472852EDA0DFAE1E1882123F76694D56DB21A10FB953BD999DBCB0B4",
+      "backup_path": "D:\\study\\workflow-ui-delivery\\v5-open-source-ui-port-20261024\\evidence\\v5-4-3\\stable-baseline-v5-4-2\\apps\\desktop\\renderer\\dist\\assets\\index-OuNQVXbB.css",
+      "backup_sha256": "6142123A472852EDA0DFAE1E1882123F76694D56DB21A10FB953BD999DBCB0B4",
+      "matches": true
+    },
+    {
+      "path": "apps\\desktop\\renderer\\dist\\index.html",
+      "sha256": "7C21B402D878304EE35A9F1AE1AC1994B4090EF15855868B64F72380EE626E1A",
+      "backup_path": "D:\\study\\workflow-ui-delivery\\v5-open-source-ui-port-20261024\\evidence\\v5-4-3\\stable-baseline-v5-4-2\\apps\\desktop\\renderer\\dist\\index.html",
+      "backup_sha256": "7C21B402D878304EE35A9F1AE1AC1994B4090EF15855868B64F72380EE626E1A",
+      "matches": true
+    },
+    {
+      "path": "apps\\desktop\\renderer\\index.html",
+      "sha256": "B6391D00B69253816E8F8C5948B6421C59EDF108B9505719D03CC97ECED38BF9",
+      "backup_path": "D:\\study\\workflow-ui-delivery\\v5-open-source-ui-port-20261024\\evidence\\v5-4-3\\stable-baseline-v5-4-2\\apps\\desktop\\renderer\\index.html",
+      "backup_sha256": "B6391D00B69253816E8F8C5948B6421C59EDF108B9505719D03CC97ECED38BF9",
+      "matches": true
+    },
+    {
+      "path": "apps\\desktop\\renderer\\src\\graph-model.js",
+      "sha256": "0A05392BB10EB196E8D29B731A9E50DFE4BDA50DA43CB93DA3BE8AA242E87E34",
+      "backup_path": "D:\\study\\workflow-ui-delivery\\v5-open-source-ui-port-20261024\\evidence\\v5-4-3\\stable-baseline-v5-4-2\\apps\\desktop\\renderer\\src\\graph-model.js",
+      "backup_sha256": "0A05392BB10EB196E8D29B731A9E50DFE4BDA50DA43CB93DA3BE8AA242E87E34",
+      "matches": true
+    },
+    {
+      "path": "apps\\desktop\\renderer\\src\\layout-service.js",
+      "sha256": "DB0D301CDCB9F41FAC03A84E2397C7162970D8C31B29E2F33B9CE45CD8E6F57B",
+      "backup_path": "D:\\study\\workflow-ui-delivery\\v5-open-source-ui-port-20261024\\evidence\\v5-4-3\\stable-baseline-v5-4-2\\apps\\desktop\\renderer\\src\\layout-service.js",
+      "backup_sha256": "DB0D301CDCB9F41FAC03A84E2397C7162970D8C31B29E2F33B9CE45CD8E6F57B",
+      "matches": true
+    },
+    {
+      "path": "apps\\desktop\\renderer\\src\\main.jsx",
+      "sha256": "481259C1265A89AD6D16EF76A2E5490A3C3F46D3B184D9864052954B85409299",
+      "backup_path": "D:\\study\\workflow-ui-delivery\\v5-open-source-ui-port-20261024\\evidence\\v5-4-3\\stable-baseline-v5-4-2\\apps\\desktop\\renderer\\src\\main.jsx",
+      "backup_sha256": "481259C1265A89AD6D16EF76A2E5490A3C3F46D3B184D9864052954B85409299",
+      "matches": true
+    },
+    {
+      "path": "apps\\desktop\\renderer\\src\\overrides.css",
+      "sha256": "D8F46A6A336F9D99BF464AAF7A717426446C131DD5E70B8805D9F1C3A777270D",
+      "backup_path": "D:\\study\\workflow-ui-delivery\\v5-open-source-ui-port-20261024\\evidence\\v5-4-3\\stable-baseline-v5-4-2\\apps\\desktop\\renderer\\src\\overrides.css",
+      "backup_sha256": "D8F46A6A336F9D99BF464AAF7A717426446C131DD5E70B8805D9F1C3A777270D",
+      "matches": true
+    },
+    {
+      "path": "apps\\desktop\\renderer\\src\\status-model.js",
+      "sha256": "006CBBDF28DBE004A0B0FAF5849E31C140B790128D790DFA2A0B132C26D3BC68",
+      "backup_path": "D:\\study\\workflow-ui-delivery\\v5-open-source-ui-port-20261024\\evidence\\v5-4-3\\stable-baseline-v5-4-2\\apps\\desktop\\renderer\\src\\status-model.js",
+      "backup_sha256": "006CBBDF28DBE004A0B0FAF5849E31C140B790128D790DFA2A0B132C26D3BC68",
+      "matches": true
+    },
+    {
+      "path": "apps\\desktop\\renderer\\src\\styles.css",
+      "sha256": "544D619A497D732EA12ACDE7FD3353F93CD3CD10260E231BC25CBDEEEA540870",
+      "backup_path": "D:\\study\\workflow-ui-delivery\\v5-open-source-ui-port-20261024\\evidence\\v5-4-3\\stable-baseline-v5-4-2\\apps\\desktop\\renderer\\src\\styles.css",
+      "backup_sha256": "544D619A497D732EA12ACDE7FD3353F93CD3CD10260E231BC25CBDEEEA540870",
+      "matches": true
+    },
+    {
+      "path": "apps\\desktop\\renderer\\src\\v5.css",
+      "sha256": "9DB1CC6DDAA70D7EF06470669E38EE5CC8AF89C7641B80174DA1D26C3C89F7BC",
+      "backup_path": "D:\\study\\workflow-ui-delivery\\v5-open-source-ui-port-20261024\\evidence\\v5-4-3\\stable-baseline-v5-4-2\\apps\\desktop\\renderer\\src\\v5.css",
+      "backup_sha256": "9DB1CC6DDAA70D7EF06470669E38EE5CC8AF89C7641B80174DA1D26C3C89F7BC",
+      "matches": true
+    },
+    {
+      "path": "apps\\desktop\\renderer\\src\\v5.jsx",
+      "sha256": "374B6BCA10094FD6BBFE30106F85908A7191BA0FC61A2A147E4C737BD8D604AF",
+      "backup_path": "D:\\study\\workflow-ui-delivery\\v5-open-source-ui-port-20261024\\evidence\\v5-4-3\\stable-baseline-v5-4-2\\apps\\desktop\\renderer\\src\\v5.jsx",
+      "backup_sha256": "374B6BCA10094FD6BBFE30106F85908A7191BA0FC61A2A147E4C737BD8D604AF",
+      "matches": true
+    },
+    {
+      "path": "apps\\desktop\\renderer\\src\\viewport-policy.js",
+      "sha256": "8479C1D2110B39B5A0319F58F8EE8BCD1122CD873E9AF25553D9797F1F7D6CEC",
+      "backup_path": "D:\\study\\workflow-ui-delivery\\v5-open-source-ui-port-20261024\\evidence\\v5-4-3\\stable-baseline-v5-4-2\\apps\\desktop\\renderer\\src\\viewport-policy.js",
+      "backup_sha256": "8479C1D2110B39B5A0319F58F8EE8BCD1122CD873E9AF25553D9797F1F7D6CEC",
+      "matches": true
+    },
+    {
+      "path": "apps\\desktop\\renderer\\src\\Workbench.jsx",
+      "sha256": "3EE75DE48E263DB550D6419112DC81EDB391AD9896E761B94A5E26DD3E7698B4",
+      "backup_path": "D:\\study\\workflow-ui-delivery\\v5-open-source-ui-port-20261024\\evidence\\v5-4-3\\stable-baseline-v5-4-2\\apps\\desktop\\renderer\\src\\Workbench.jsx",
+      "backup_sha256": "3EE75DE48E263DB550D6419112DC81EDB391AD9896E761B94A5E26DD3E7698B4",
+      "matches": true
+    },
+    {
+      "path": "apps\\desktop\\renderer\\src\\zcode-timeline-geometry.js",
+      "sha256": "40BE38D37DBEC14E0A1453A3D00FF7ADB8D887EC4191FBED3B21568F48DE4550",
+      "backup_path": "D:\\study\\workflow-ui-delivery\\v5-open-source-ui-port-20261024\\evidence\\v5-4-3\\stable-baseline-v5-4-2\\apps\\desktop\\renderer\\src\\zcode-timeline-geometry.js",
+      "backup_sha256": "40BE38D37DBEC14E0A1453A3D00FF7ADB8D887EC4191FBED3B21568F48DE4550",
+      "matches": true
+    },
+    {
+      "path": "apps\\desktop\\renderer\\src\\zcode-timeline-model.js",
+      "sha256": "4AF1C86057AF2AE1EA678A15A27ED3532F838D29577877446D06D80239E1D044",
+      "backup_path": "D:\\study\\workflow-ui-delivery\\v5-open-source-ui-port-20261024\\evidence\\v5-4-3\\stable-baseline-v5-4-2\\apps\\desktop\\renderer\\src\\zcode-timeline-model.js",
+      "backup_sha256": "4AF1C86057AF2AE1EA678A15A27ED3532F838D29577877446D06D80239E1D044",
+      "matches": true
+    },
+    {
+      "path": "apps\\desktop\\renderer\\src\\ZCodeTimelineNode.jsx",
+      "sha256": "09ACA97642B5BEAE2AF2A3FDC1FF4A7B6FA3D343EC14832F067C2F3674582A6E",
+      "backup_path": "D:\\study\\workflow-ui-delivery\\v5-open-source-ui-port-20261024\\evidence\\v5-4-3\\stable-baseline-v5-4-2\\apps\\desktop\\renderer\\src\\ZCodeTimelineNode.jsx",
+      "backup_sha256": "09ACA97642B5BEAE2AF2A3FDC1FF4A7B6FA3D343EC14832F067C2F3674582A6E",
+      "matches": true
+    },
+    {
+      "path": "apps\\desktop\\renderer\\src\\ZCodeWorkflowTimeline.jsx",
+      "sha256": "9059D99999F6DF25A91CEF4CDD7B0EAE2A2F9849F917B6416138A9FF1ACBC217",
+      "backup_path": "D:\\study\\workflow-ui-delivery\\v5-open-source-ui-port-20261024\\evidence\\v5-4-3\\stable-baseline-v5-4-2\\apps\\desktop\\renderer\\src\\ZCodeWorkflowTimeline.jsx",
+      "backup_sha256": "9059D99999F6DF25A91CEF4CDD7B0EAE2A2F9849F917B6416138A9FF1ACBC217",
+      "matches": true
+    },
+    {
+      "path": "controller\\__pycache__\\service.cpython-313.pyc",
+      "sha256": "97579254E0BDEA979CAD3E14B0BD464B2D019DDE839328742498164EA2DA88E1",
+      "backup_path": "D:\\study\\workflow-ui-delivery\\v5-open-source-ui-port-20261024\\evidence\\v5-4-3\\stable-baseline-v5-4-2\\controller\\__pycache__\\service.cpython-313.pyc",
+      "backup_sha256": "97579254E0BDEA979CAD3E14B0BD464B2D019DDE839328742498164EA2DA88E1",
+      "matches": true
+    },
+    {
+      "path": "controller\\agent-e2e-plan.json",
+      "sha256": "8715CA80C8AFB9926E15EA8290B32935DFE8B89D66E0E45AC5841A646936536F",
+      "backup_path": "D:\\study\\workflow-ui-delivery\\v5-open-source-ui-port-20261024\\evidence\\v5-4-3\\stable-baseline-v5-4-2\\controller\\agent-e2e-plan.json",
+      "backup_sha256": "8715CA80C8AFB9926E15EA8290B32935DFE8B89D66E0E45AC5841A646936536F",
+      "matches": true
+    },
+    {
+      "path": "controller\\daily-parallel-plan.json",
+      "sha256": "C07E7B55FD7D7958ED4334A74D7C84261A4C6F3AF1A3B8AB4022265C7B435233",
+      "backup_path": "D:\\study\\workflow-ui-delivery\\v5-open-source-ui-port-20261024\\evidence\\v5-4-3\\stable-baseline-v5-4-2\\controller\\daily-parallel-plan.json",
+      "backup_sha256": "C07E7B55FD7D7958ED4334A74D7C84261A4C6F3AF1A3B8AB4022265C7B435233",
+      "matches": true
+    },
+    {
+      "path": "controller\\demo-plan.json",
+      "sha256": "81B7E871DE90364704A9A4E75EB9F0B300AF41B28F543E04568DF6A608241E3F",
+      "backup_path": "D:\\study\\workflow-ui-delivery\\v5-open-source-ui-port-20261024\\evidence\\v5-4-3\\stable-baseline-v5-4-2\\controller\\demo-plan.json",
+      "backup_sha256": "81B7E871DE90364704A9A4E75EB9F0B300AF41B28F543E04568DF6A608241E3F",
+      "matches": true
+    },
+    {
+      "path": "controller\\service.py",
+      "sha256": "3DEA5C41C8B0A23DA4E37BEA43781C25BA7ADF82880F36EFF8C2545F260005F1",
+      "backup_path": "D:\\study\\workflow-ui-delivery\\v5-open-source-ui-port-20261024\\evidence\\v5-4-3\\stable-baseline-v5-4-2\\controller\\service.py",
+      "backup_sha256": "3DEA5C41C8B0A23DA4E37BEA43781C25BA7ADF82880F36EFF8C2545F260005F1",
+      "matches": true
+    },
+    {
+      "path": "controller\\snapshots\\__pycache__\\snapshot_channel.cpython-313.pyc",
+      "sha256": "BB50CC111DA715AB732C6007EA7DEE9D1142D9F9E2088A698EECD01FC9BF6817",
+      "backup_path": "D:\\study\\workflow-ui-delivery\\v5-open-source-ui-port-20261024\\evidence\\v5-4-3\\stable-baseline-v5-4-2\\controller\\snapshots\\__pycache__\\snapshot_channel.cpython-313.pyc",
+      "backup_sha256": "BB50CC111DA715AB732C6007EA7DEE9D1142D9F9E2088A698EECD01FC9BF6817",
+      "matches": true
+    },
+    {
+      "path": "controller\\snapshots\\snapshot_channel.py",
+      "sha256": "D1F4A721A89455FEAC17B7D4FFD6617E408BAD72F3B68DC9BB2CC06C03CE662C",
+      "backup_path": "D:\\study\\workflow-ui-delivery\\v5-open-source-ui-port-20261024\\evidence\\v5-4-3\\stable-baseline-v5-4-2\\controller\\snapshots\\snapshot_channel.py",
+      "backup_sha256": "D1F4A721A89455FEAC17B7D4FFD6617E408BAD72F3B68DC9BB2CC06C03CE662C",
+      "matches": true
+    },
+    {
+      "path": "controller\\state\\__pycache__\\workflow_state.cpython-313.pyc",
+      "sha256": "336CCA59D0EA8F4795D6B492183768DF2626D73F28C21436E3BF7E777A548130",
+      "backup_path": "D:\\study\\workflow-ui-delivery\\v5-open-source-ui-port-20261024\\evidence\\v5-4-3\\stable-baseline-v5-4-2\\controller\\state\\__pycache__\\workflow_state.cpython-313.pyc",
+      "backup_sha256": "336CCA59D0EA8F4795D6B492183768DF2626D73F28C21436E3BF7E777A548130",
+      "matches": true
+    },
+    {
+      "path": "controller\\state\\workflow_state.py",
+      "sha256": "F7D59AB742EAAEC9E3234998B249A54B799F70B1832752A84946BA0E0037E3AC",
+      "backup_path": "D:\\study\\workflow-ui-delivery\\v5-open-source-ui-port-20261024\\evidence\\v5-4-3\\stable-baseline-v5-4-2\\controller\\state\\workflow_state.py",
+      "backup_sha256": "F7D59AB742EAAEC9E3234998B249A54B799F70B1832752A84946BA0E0037E3AC",
+      "matches": true
+    },
+    {
+      "path": "licenses\\zcode\\LICENSE",
+      "sha256": "FA36DC312BC4946B1C22DBA3C726AD8D3052B353F81424E7B997DBB3D9B40A49",
+      "backup_path": "D:\\study\\workflow-ui-delivery\\v5-open-source-ui-port-20261024\\evidence\\v5-4-3\\stable-baseline-v5-4-2\\licenses\\zcode\\LICENSE",
+      "backup_sha256": "FA36DC312BC4946B1C22DBA3C726AD8D3052B353F81424E7B997DBB3D9B40A49",
+      "matches": true
+    },
+    {
+      "path": "licenses\\zcode\\NOTICE.md",
+      "sha256": "8A7244DD134F93C2A29BE2D176AA947CBADA0E51092A80DE9F9B7E9A464EE068",
+      "backup_path": "D:\\study\\workflow-ui-delivery\\v5-open-source-ui-port-20261024\\evidence\\v5-4-3\\stable-baseline-v5-4-2\\licenses\\zcode\\NOTICE.md",
+      "backup_sha256": "8A7244DD134F93C2A29BE2D176AA947CBADA0E51092A80DE9F9B7E9A464EE068",
+      "matches": true
+    },
+    {
+      "path": "package-lock.json",
+      "sha256": "4E509CC503ADC3CBD9F3CD6BF9745972D022E05465838EC1FC85DF9FA8C617FC",
+      "backup_path": "D:\\study\\workflow-ui-delivery\\v5-open-source-ui-port-20261024\\evidence\\v5-4-3\\stable-baseline-v5-4-2\\package-lock.json",
+      "backup_sha256": "4E509CC503ADC3CBD9F3CD6BF9745972D022E05465838EC1FC85DF9FA8C617FC",
+      "matches": true
+    },
+    {
+      "path": "package.json",
+      "sha256": "2E980CEB95BE437781A59ACBEED154C8CFCAFE97E56F86850CBEA205580A5507",
+      "backup_path": "D:\\study\\workflow-ui-delivery\\v5-open-source-ui-port-20261024\\evidence\\v5-4-3\\stable-baseline-v5-4-2\\package.json",
+      "backup_sha256": "2E980CEB95BE437781A59ACBEED154C8CFCAFE97E56F86850CBEA205580A5507",
+      "matches": true
+    },
+    {
+      "path": "PORTING-MANIFEST.md",
+      "sha256": "50BD789EB19EE2C765F4710704F2B81FDED8F3ED6A74A86199C68A161C1C5DE0",
+      "backup_path": "D:\\study\\workflow-ui-delivery\\v5-open-source-ui-port-20261024\\evidence\\v5-4-3\\stable-baseline-v5-4-2\\PORTING-MANIFEST.md",
+      "backup_sha256": "50BD789EB19EE2C765F4710704F2B81FDED8F3ED6A74A86199C68A161C1C5DE0",
+      "matches": true
+    },
+    {
+      "path": "README.md",
+      "sha256": "15BFF5F8B9E621EC72D5503B2BB69048924F6E19CFD27B6463961547CBA28FDE",
+      "backup_path": "D:\\study\\workflow-ui-delivery\\v5-open-source-ui-port-20261024\\evidence\\v5-4-3\\stable-baseline-v5-4-2\\README.md",
+      "backup_sha256": "15BFF5F8B9E621EC72D5503B2BB69048924F6E19CFD27B6463961547CBA28FDE",
+      "matches": true
+    },
+    {
+      "path": "scripts\\__pycache__\\workflow_launcher.cpython-313.pyc",
+      "sha256": "809BE7B275C29B441FE85366FB96E80DE4D76DDC9AC512A139D04B3C3263E126",
+      "backup_path": "D:\\study\\workflow-ui-delivery\\v5-open-source-ui-port-20261024\\evidence\\v5-4-3\\stable-baseline-v5-4-2\\scripts\\__pycache__\\workflow_launcher.cpython-313.pyc",
+      "backup_sha256": "809BE7B275C29B441FE85366FB96E80DE4D76DDC9AC512A139D04B3C3263E126",
+      "matches": true
+    },
+    {
+      "path": "scripts\\bootstrap_isolated.py",
+      "sha256": "7D304B11D68433A3CABFAB3E0B6E9A1F2B0D204E05CB8AB7C6FA45DB3CE13DC1",
+      "backup_path": "D:\\study\\workflow-ui-delivery\\v5-open-source-ui-port-20261024\\evidence\\v5-4-3\\stable-baseline-v5-4-2\\scripts\\bootstrap_isolated.py",
+      "backup_sha256": "7D304B11D68433A3CABFAB3E0B6E9A1F2B0D204E05CB8AB7C6FA45DB3CE13DC1",
+      "matches": true
+    },
+    {
+      "path": "scripts\\controller_client.py",
+      "sha256": "9F8807D771ECB656414F2B09B4B45CDB208A682E669D82796B7A544A87C1D850",
+      "backup_path": "D:\\study\\workflow-ui-delivery\\v5-open-source-ui-port-20261024\\evidence\\v5-4-3\\stable-baseline-v5-4-2\\scripts\\controller_client.py",
+      "backup_sha256": "9F8807D771ECB656414F2B09B4B45CDB208A682E669D82796B7A544A87C1D850",
+      "matches": true
+    },
+    {
+      "path": "scripts\\run_acceptance.py",
+      "sha256": "B454E1C3BC9365CBDA1F3D0D3B068A157170A61FB6C86F7B1EE2F7BD764FBD62",
+      "backup_path": "D:\\study\\workflow-ui-delivery\\v5-open-source-ui-port-20261024\\evidence\\v5-4-3\\stable-baseline-v5-4-2\\scripts\\run_acceptance.py",
+      "backup_sha256": "B454E1C3BC9365CBDA1F3D0D3B068A157170A61FB6C86F7B1EE2F7BD764FBD62",
+      "matches": true
+    },
+    {
+      "path": "scripts\\verify_agent_e2e.py",
+      "sha256": "979E7913E27F4DBB9ED87A6A7F5DD9A92FB18BA6319AB5DE9780C24AF747C801",
+      "backup_path": "D:\\study\\workflow-ui-delivery\\v5-open-source-ui-port-20261024\\evidence\\v5-4-3\\stable-baseline-v5-4-2\\scripts\\verify_agent_e2e.py",
+      "backup_sha256": "979E7913E27F4DBB9ED87A6A7F5DD9A92FB18BA6319AB5DE9780C24AF747C801",
+      "matches": true
+    },
+    {
+      "path": "scripts\\workflow_launcher.py",
+      "sha256": "D2F9889AE30A70F072A1A20E04E316493767D8C054F212D7AB74B22356E2EAF6",
+      "backup_path": "D:\\study\\workflow-ui-delivery\\v5-open-source-ui-port-20261024\\evidence\\v5-4-3\\stable-baseline-v5-4-2\\scripts\\workflow_launcher.py",
+      "backup_sha256": "D2F9889AE30A70F072A1A20E04E316493767D8C054F212D7AB74B22356E2EAF6",
+      "matches": true
+    },
+    {
+      "path": "Start-Workflow.cmd",
+      "sha256": "D7732FD7EC5044B43EE2272876AA6328D5D3BA6FAB4E22DEDAF87FECD4E33EC1",
+      "backup_path": "D:\\study\\workflow-ui-delivery\\v5-open-source-ui-port-20261024\\evidence\\v5-4-3\\stable-baseline-v5-4-2\\Start-Workflow.cmd",
+      "backup_sha256": "D7732FD7EC5044B43EE2272876AA6328D5D3BA6FAB4E22DEDAF87FECD4E33EC1",
+      "matches": true
+    },
+    {
+      "path": "Start-Workflow.ps1",
+      "sha256": "E0DA9FDE181378A412577A5CFF2AC4187DA21E2CDDE693512E709EF79A2F2742",
+      "backup_path": "D:\\study\\workflow-ui-delivery\\v5-open-source-ui-port-20261024\\evidence\\v5-4-3\\stable-baseline-v5-4-2\\Start-Workflow.ps1",
+      "backup_sha256": "E0DA9FDE181378A412577A5CFF2AC4187DA21E2CDDE693512E709EF79A2F2742",
+      "matches": true
+    },
+    {
+      "path": "Stop-Workflow.cmd",
+      "sha256": "D553A9839C4888E261F180110980263801317E1F7D41B3774A0A2533A34410CE",
+      "backup_path": "D:\\study\\workflow-ui-delivery\\v5-open-source-ui-port-20261024\\evidence\\v5-4-3\\stable-baseline-v5-4-2\\Stop-Workflow.cmd",
+      "backup_sha256": "D553A9839C4888E261F180110980263801317E1F7D41B3774A0A2533A34410CE",
+      "matches": true
+    },
+    {
+      "path": "Stop-Workflow.ps1",
+      "sha256": "554DD308012B6C256E4DA8C6E6E619FA73FE2EE6D6D68427DA5FE65591F9157B",
+      "backup_path": "D:\\study\\workflow-ui-delivery\\v5-open-source-ui-port-20261024\\evidence\\v5-4-3\\stable-baseline-v5-4-2\\Stop-Workflow.ps1",
+      "backup_sha256": "554DD308012B6C256E4DA8C6E6E619FA73FE2EE6D6D68427DA5FE65591F9157B",
+      "matches": true
+    },
+    {
+      "path": "tests\\__pycache__\\test_controller.cpython-313.pyc",
+      "sha256": "19D22F251104E87D32E7D1B4153FAE14D3D7C45C47C1EA59EC90A535B62648F7",
+      "backup_path": "D:\\study\\workflow-ui-delivery\\v5-open-source-ui-port-20261024\\evidence\\v5-4-3\\stable-baseline-v5-4-2\\tests\\__pycache__\\test_controller.cpython-313.pyc",
+      "backup_sha256": "19D22F251104E87D32E7D1B4153FAE14D3D7C45C47C1EA59EC90A535B62648F7",
+      "matches": true
+    },
+    {
+      "path": "tests\\graph-layout.test.mjs",
+      "sha256": "2D17F70B58FC5A5A6A7B94FD529481A8A3618425BBBA70BA3F9A0B27C502C77F",
+      "backup_path": "D:\\study\\workflow-ui-delivery\\v5-open-source-ui-port-20261024\\evidence\\v5-4-3\\stable-baseline-v5-4-2\\tests\\graph-layout.test.mjs",
+      "backup_sha256": "2D17F70B58FC5A5A6A7B94FD529481A8A3618425BBBA70BA3F9A0B27C502C77F",
+      "matches": true
+    },
+    {
+      "path": "tests\\test_controller.py",
+      "sha256": "C0B2768F9357EF2B15986DA22EED0F02F4D901B74D4645CEAD9F0BFDB32F036F",
+      "backup_path": "D:\\study\\workflow-ui-delivery\\v5-open-source-ui-port-20261024\\evidence\\v5-4-3\\stable-baseline-v5-4-2\\tests\\test_controller.py",
+      "backup_sha256": "C0B2768F9357EF2B15986DA22EED0F02F4D901B74D4645CEAD9F0BFDB32F036F",
+      "matches": true
+    },
+    {
+      "path": "tests\\ui-model.test.mjs",
+      "sha256": "13342948488D5FAB32222649993BF4755DD6AABC1BDD735487022A1DB1538E06",
+      "backup_path": "D:\\study\\workflow-ui-delivery\\v5-open-source-ui-port-20261024\\evidence\\v5-4-3\\stable-baseline-v5-4-2\\tests\\ui-model.test.mjs",
+      "backup_sha256": "13342948488D5FAB32222649993BF4755DD6AABC1BDD735487022A1DB1538E06",
+      "matches": true
+    },
+    {
+      "path": "tests\\zcode-timeline.test.mjs",
+      "sha256": "D55A7DFEC4D3622AADC21EA0F7DE3296CCD90F91DC377F2408BAEBBDC1A5C586",
+      "backup_path": "D:\\study\\workflow-ui-delivery\\v5-open-source-ui-port-20261024\\evidence\\v5-4-3\\stable-baseline-v5-4-2\\tests\\zcode-timeline.test.mjs",
+      "backup_sha256": "D55A7DFEC4D3622AADC21EA0F7DE3296CCD90F91DC377F2408BAEBBDC1A5C586",
+      "matches": true
+    },
+    {
+      "path": "vite.config.js",
+      "sha256": "A260FA571B0D8421859C7D4D530CF8A3A2E95A83DF77B4FD79808F984CC8439A",
+      "backup_path": "D:\\study\\workflow-ui-delivery\\v5-open-source-ui-port-20261024\\evidence\\v5-4-3\\stable-baseline-v5-4-2\\vite.config.js",
+      "backup_sha256": "A260FA571B0D8421859C7D4D530CF8A3A2E95A83DF77B4FD79808F984CC8439A",
+      "matches": true
+    }
+  ]
+}

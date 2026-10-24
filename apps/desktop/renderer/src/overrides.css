@@ -1,0 +1,4 @@
+.head-controls{display:flex;align-items:center;gap:7px}
+.demo-advance{border:1px solid #8d7aff4d;border-radius:8px;padding:8px 10px;background:#8d7aff14;color:var(--accent);font-size:9px;font-weight:600;white-space:nowrap}
+.demo-advance:hover{background:#8d7aff25;transform:translateY(-1px)}
+@media(max-width:720px){.head-controls{gap:4px}.demo-advance{padding:7px 8px;font-size:8px}}
