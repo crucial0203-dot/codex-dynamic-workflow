@@ -58,6 +58,6 @@ PNG 由隔离的 Microsoft Edge Chromium renderer 经 CDP 实际捕获；同轮�
 
 基线复核对比 708 个文件：275 个受保护文件零变化。历史 runtime-data 清单中有 1 项变化：本轮 synthetic 12 节点 run 的 `controller-process.json` 因安全重启更新为当前 PID/端口；该 run 的状态、审批、执行历史未改。其余 284 项历史 run 文件零变化。当前 V5 副本仅 `controller/service.py` 与 `tests/test_controller.py` 两个预期源码文件变化。`main` 和 `v5.4.3-stable` 未改动。
 
-哈希计数与引用：`protected-hash-final.json`。提交与远端审查分支状态在 Git 交付后补记；不会自动合并。
+哈希计数与引用：`protected-hash-final.json`。验收修复提交 `87a053e98222741a53ad7800cee5313d293e5f86` 已推送到 GitHub `fix/final-product-integration`，远端分支 SHA 与本地一致。GitHub 拒绝创建 PR（HTTP 422：该分支与远端 `main` 没有共同历史；本地基线 `978b4a6`，远端 `main` 为 `4ff507c`），因此本轮交付为可审查分支，未创建 PR、未合并、未改写历史。`main` 和 `v5.4.3-stable` 保持原 SHA。
 
 回滚代码：撤销本分支的最终修复提交即可恢复固定 `v5_session` 行为；删除本目录下本轮新增的验收证据文件不会影响 Controller run。测试 run 只含待审批 synthetic 计划，不调用真实 Agent。
