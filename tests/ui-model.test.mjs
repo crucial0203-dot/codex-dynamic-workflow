@@ -138,3 +138,16 @@ test('active stale snapshot is not described as live Agent execution', () => {
   assert.equal(snapshotFreshness({ freshness: 'confirmed_sync', updated: old, nodes: [{ rawStatus: '已完成' }] }).key, 'fresh');
   assert.equal(snapshotFreshness({ freshness: 'confirmed_sync', nodes: [{ rawStatus: '进行中' }] }).key, 'unknown');
 });
+
+test('light theme styles cover the document canvas and disconnected screen', async () => {
+  const css = await readFile(new URL('../apps/desktop/renderer/src/v5.css', import.meta.url), 'utf8');
+  assert.match(css, /html\[data-theme="light"\] body\{background:#f2f4f8\}/);
+  assert.match(css, /\.connection-screen\[data-theme="light"\]\{color-scheme:light;/);
+});
+
+test('Windows stop wrapper delegates to verified launcher without killing PIDs', async () => {
+  const source = await readFile(new URL('../Stop-Workflow.ps1', import.meta.url), 'utf8');
+  assert.match(source, /workflow_launcher\.py/);
+  assert.match(source, /stop --run-dir/);
+  assert.doesNotMatch(source, /Stop-Process|GetRelativePath/);
+});
