@@ -95,11 +95,16 @@ function NodeCard({ data, selected }) {
   </div>;
 }
 
+const workflowNodeTypes = { workflow: NodeCard };
+const graphProOptions = { hideAttribution: false };
+const graphFitOptions = { padding: 0.18, duration: 220 };
+
 function GraphCanvas({ workflow, visibleNodes, selectedId, onSelect, initialFitDone, onInitialFit }) {
   const [layout, setLayout] = useState(null);
   const [layoutError, setLayoutError] = useState('');
   const { fitView } = useReactFlow();
   const topology = graphTopology(workflow, visibleNodes);
+  const handleNodeClick = useCallback((_, node) => onSelect(node.id), [onSelect]);
 
   useEffect(() => {
     let alive = true;
@@ -144,10 +149,10 @@ function GraphCanvas({ workflow, visibleNodes, selectedId, onSelect, initialFitD
   const selectedStatus = selectedNode ? statusOf(selectedNode) : null;
 
   return <div className="graph-wrap">
-    {visibleNodes.length ? <ReactFlow nodes={nodes} edges={edges} nodeTypes={{ workflow: NodeCard }} onNodeClick={(_, node) => onSelect(node.id)}
-      nodesDraggable={false} nodesConnectable={false} elementsSelectable minZoom={0.18} maxZoom={1.45} proOptions={{ hideAttribution: false }}>
+    {visibleNodes.length ? <ReactFlow nodes={nodes} edges={edges} nodeTypes={workflowNodeTypes} onNodeClick={handleNodeClick}
+      nodesDraggable={false} nodesConnectable={false} elementsSelectable minZoom={0.18} maxZoom={1.45} proOptions={graphProOptions}>
       <Background variant={BackgroundVariant.Dots} gap={24} size={1} color="var(--grid)"/>
-      <Controls position="bottom-left" showInteractive={false} fitViewOptions={{ padding: 0.18, duration: 220 }} aria-label="画布控制"/>
+      <Controls position="bottom-left" showInteractive={false} fitViewOptions={graphFitOptions} aria-label="画布控制"/>
       <MiniMap width={148} height={92} position="bottom-right" pannable zoomable nodeColor={minimapNodeColor} nodeStrokeColor="var(--line-strong)"
         bgColor="var(--surface-2)" nodeBorderRadius={5} maskColor={minimapMask} maskStrokeColor="var(--line-strong)" ariaLabel="工作流缩略图"/>
       <Panel position="top-left" className="graph-selection-panel" aria-live="polite">

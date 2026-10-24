@@ -173,7 +173,7 @@ class ControllerTests(unittest.TestCase):
             db.execute("INSERT INTO commands(command_id,body_hash,body_json,status,expected_revision,received_at,updated_at) VALUES(?,?,?,?,?,?,?)", (command["command_id"], digest, body, "processing", before["revision"], service.utc_now(), service.utc_now()))
         class SimulatedCrash(Exception):
             pass
-        self.controller._fault_hook = lambda point: (_ for _ in ()).throw(SimulatedCrash(point))
+        self.controller._fault_hook = lambda point: (_ for _ in ()).throw(SimulatedCrash(point)) if point == "after_state_commit_before_sqlite_receipt" else None
         with self.assertRaises(SimulatedCrash):
             self.controller._process(command)
         second = service.Controller(self.run_dir, "test-token")
@@ -271,12 +271,121 @@ class ControllerTests(unittest.TestCase):
 
     def test_snapshot_failure_does_not_roll_back_authoritative_state(self):
         view = self.controller.view()
+        command = command_for(view)
         with patch.object(service.snapshot, "publish_snapshot", side_effect=OSError("injected snapshot outage")):
-            result = self.controller.submit(command_for(view))
+            result = self.controller.submit(command)
         state = service.helper.read_state(self.controller.state_path)
         self.assertEqual(state["revision"], view["revision"] + 1)
         self.assertEqual(result["revision"], state["revision"])
         self.assertIn("lagging", self.controller.view()["snapshotStatus"])
+        self.assertEqual(self.controller.submit(command), result)
+        state = service.helper.read_state(self.controller.state_path)
+        self.assertEqual(sum(e.get("controller_command", {}).get("command_id") == command["command_id"] for e in state["execution_log"]), 1)
+
+    def test_precommit_failure_is_rejected_without_authoritative_change(self):
+        view = self.controller.view()
+        command = command_for(view)
+        before = service.helper.read_state(self.controller.state_path)
+        with patch.object(service.helper, "mutate", side_effect=OSError("injected before helper commit")):
+            with self.assertRaisesRegex(RuntimeError, "injected before helper commit"):
+                self.controller.submit(command)
+        after = service.helper.read_state(self.controller.state_path)
+        self.assertEqual(after["revision"], before["revision"])
+        self.assertEqual(after["execution_log"], before["execution_log"])
+        with self.controller._db() as db:
+            row = db.execute("SELECT status FROM commands WHERE command_id=?", (command["command_id"],)).fetchone()
+        self.assertEqual(row["status"], "rejected")
+        with self.assertRaisesRegex(RuntimeError, "injected before helper commit"):
+            self.controller.submit(command)
+
+    def test_postcommit_exception_returns_authoritative_receipt_and_same_process_replay(self):
+        view = self.controller.view()
+        command = command_for(view)
+        raised = False
+
+        def fail_once(point):
+            nonlocal raised
+            if point == "after_state_commit_before_sqlite_receipt" and not raised:
+                raised = True
+                raise OSError("injected after authoritative commit")
+
+        self.controller._fault_hook = fail_once
+        result = self.controller.submit(command)
+        self.controller._fault_hook = None
+        state = service.helper.read_state(self.controller.state_path)
+        self.assertEqual(result["revision"], view["revision"] + 1)
+        self.assertEqual(result, self.controller.submit(command))
+        self.assertEqual(state["revision"], result["revision"])
+        self.assertEqual(state["checkpoint"]["revision"], result["revision"])
+        self.assertEqual(sum(e.get("controller_command", {}).get("command_id") == command["command_id"] for e in state["execution_log"]), 1)
+        with self.controller._db() as db:
+            row = db.execute("SELECT status,result_json FROM commands WHERE command_id=?", (command["command_id"],)).fetchone()
+        self.assertEqual(row["status"], "committed")
+        self.assertEqual(json.loads(row["result_json"]), result)
+
+    def test_restart_repairs_legacy_rejected_receipt_after_authoritative_commit(self):
+        view = self.controller.view()
+        command = command_for(view)
+        body = service.canonical_json(command).decode("utf-8")
+        digest = __import__("hashlib").sha256(body.encode()).hexdigest()
+        with self.controller._db() as db:
+            db.execute("INSERT INTO commands(command_id,body_hash,body_json,status,expected_revision,received_at,updated_at) VALUES(?,?,?,?,?,?,?)", (command["command_id"], digest, body, "processing", view["revision"], service.utc_now(), service.utc_now()))
+
+        class SimulatedCrash(Exception):
+            pass
+
+        self.controller._fault_hook = lambda point: (_ for _ in ()).throw(SimulatedCrash(point)) if point == "after_state_commit_before_sqlite_receipt" else None
+        with self.assertRaises(SimulatedCrash):
+            self.controller._process(command)
+        with self.controller._db() as db:
+            db.execute("UPDATE commands SET status='rejected',result_json=? WHERE command_id=?", (json.dumps({"error": "legacy worker classification"}), command["command_id"]))
+
+        recovered = service.Controller(self.run_dir, "test-token")
+        try:
+            with recovered._db() as db:
+                row = db.execute("SELECT status,result_json FROM commands WHERE command_id=?", (command["command_id"],)).fetchone()
+            state = service.helper.read_state(recovered.state_path)
+            self.assertEqual(row["status"], "committed")
+            receipt = recovered._command_record(state, command["command_id"])["receipt"]
+            self.assertEqual(json.loads(row["result_json"]), receipt)
+            self.assertEqual(recovered.submit(command), receipt)
+            self.assertEqual(sum(e.get("controller_command", {}).get("command_id") == command["command_id"] for e in state["execution_log"]), 1)
+        finally:
+            recovered.stop.set()
+
+    def test_process_exit_after_state_commit_recovers_on_controller_restart(self):
+        view = self.controller.view()
+        command = command_for(view)
+        runner = (
+            "import json,os,sys; from pathlib import Path; "
+            "sys.path.insert(0,sys.argv[1]); import service; "
+            "controller=service.Controller(Path(sys.argv[2]),'test-token'); "
+            "controller._fault_hook=lambda point: os._exit(77) if point == 'after_state_commit_before_sqlite_receipt' else None; "
+            "controller.submit(json.loads(sys.argv[3])); os._exit(0)"
+        )
+        child = subprocess.run(
+            [sys.executable, "-c", runner, str(ROOT / "controller"), str(self.run_dir), json.dumps(command)],
+            cwd=ROOT, capture_output=True, text=True, timeout=20,
+        )
+        self.assertEqual(child.returncode, 77, msg=child.stderr)
+        state = service.helper.read_state(self.controller.state_path)
+        self.assertEqual(state["revision"], view["revision"] + 1)
+        self.assertEqual(state["checkpoint"]["revision"], state["revision"])
+        self.controller.stop.set()
+        self.controller.worker.join(timeout=2)
+
+        recovered = service.Controller(self.run_dir, "test-token")
+        try:
+            with recovered._db() as db:
+                row = db.execute("SELECT status,result_json FROM commands WHERE command_id=?", (command["command_id"],)).fetchone()
+            receipt = recovered._command_record(service.helper.read_state(recovered.state_path), command["command_id"])["receipt"]
+            self.assertEqual(row["status"], "committed")
+            self.assertEqual(json.loads(row["result_json"]), receipt)
+            self.assertEqual(recovered.submit(command), receipt)
+            state = service.helper.read_state(recovered.state_path)
+            self.assertEqual(sum(e.get("controller_command", {}).get("command_id") == command["command_id"] for e in state["execution_log"]), 1)
+        finally:
+            recovered.stop.set()
 
     def test_rejected_mutation_publishes_its_committed_rejection_revision(self):
         before = self.controller.view()
@@ -350,7 +459,7 @@ class ControllerTests(unittest.TestCase):
             db.execute("INSERT INTO commands(command_id,body_hash,body_json,status,expected_revision,received_at,updated_at) VALUES(?,?,?,?,?,?,?)", (command["command_id"], digest, body, "processing", view["revision"], service.utc_now(), service.utc_now()))
         class SimulatedCrash(Exception):
             pass
-        self.controller._fault_hook = lambda point: (_ for _ in ()).throw(SimulatedCrash(point))
+        self.controller._fault_hook = lambda point: (_ for _ in ()).throw(SimulatedCrash(point)) if point == "after_state_commit_before_sqlite_receipt" else None
         with self.assertRaisesRegex(SimulatedCrash, "after_state_commit_before_sqlite_receipt"):
             self.controller._process(command)
         second = service.Controller(self.run_dir, "test-token")

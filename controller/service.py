@@ -136,6 +136,10 @@ class Controller:
         self.stop = threading.Event()
         self.snapshot_status = "not_published"
         self._fault_hook = None  # deterministic crash-window injection used only by tests
+        # Set only by the serialized worker immediately before invoking the
+        # authoritative helper. It distinguishes a known pre-commit rejection
+        # from an exception after mutation began.
+        self._active_command_mutation_started = False
         self.run_id = ""
         self.authoritative_revision = 0
         self._db_lock = threading.Lock()
@@ -290,28 +294,62 @@ class Controller:
     def _recover_inflight(self) -> None:
         state = self._state()
         with self._db() as db:
-            rows = db.execute("SELECT * FROM commands WHERE status='processing'").fetchall()
+            # Reconcile legacy rows too: an older worker could have written
+            # `rejected` after the helper had already atomically committed.
+            rows = db.execute("SELECT * FROM commands WHERE status IN ('processing','rejected','unknown')").fetchall()
             for row in rows:
                 expected = int(row["expected_revision"])
                 command = json.loads(row["body_json"])
-                record = self._command_record(state, row["command_id"])
-                if record is not None:
-                    if record.get("body_hash") != row["body_hash"]:
-                        db.execute("UPDATE commands SET status='unknown', updated_at=? WHERE command_id=?", (utc_now(), row["command_id"]))
-                        continue
-                    receipt = record.get("receipt")
-                    if not isinstance(receipt, dict) or receipt.get("run_id") != state["run_id"]:
-                        db.execute("UPDATE commands SET status='unknown', updated_at=? WHERE command_id=?", (utc_now(), row["command_id"]))
-                    elif "error" in receipt:
-                        db.execute("UPDATE commands SET status='rejected', result_json=?, updated_at=? WHERE command_id=?", (json.dumps(receipt, ensure_ascii=False), utc_now(), row["command_id"]))
-                    elif receipt.get("command_id") == row["command_id"] and receipt.get("revision") == expected + 1 and receipt.get("revision", state["revision"] + 1) <= state["revision"]:
-                        db.execute("UPDATE commands SET status='committed', result_json=?, updated_at=? WHERE command_id=?", (json.dumps(receipt, ensure_ascii=False), utc_now(), row["command_id"]))
-                    else:
-                        db.execute("UPDATE commands SET status='unknown', updated_at=? WHERE command_id=?", (utc_now(), row["command_id"]))
-                elif state["revision"] == expected:
-                    db.execute("UPDATE commands SET status='retryable', updated_at=? WHERE command_id=?", (utc_now(), row["command_id"]))
-                else:
-                    db.execute("UPDATE commands SET status='unknown', updated_at=? WHERE command_id=?", (utc_now(), row["command_id"]))
+                outcome, result, reason = self._authoritative_command_outcome(state, command, row["body_hash"])
+                now = utc_now()
+                if outcome == "committed":
+                    db.execute("UPDATE commands SET status='committed',result_json=?,updated_at=? WHERE command_id=?", (json.dumps(result, ensure_ascii=False), now, row["command_id"]))
+                elif outcome == "rejected":
+                    db.execute("UPDATE commands SET status='rejected',result_json=?,updated_at=? WHERE command_id=?", (json.dumps(result, ensure_ascii=False), now, row["command_id"]))
+                elif outcome == "not_committed" and row["status"] == "processing":
+                    db.execute("UPDATE commands SET status='retryable', updated_at=? WHERE command_id=?", (now, row["command_id"]))
+                elif outcome == "unknown":
+                    # Preserve a concise diagnostic without pretending that
+                    # SQLite knows the workflow result.
+                    detail = {"error": "command outcome unknown; run requires reconciliation", "reason": reason}
+                    db.execute("UPDATE commands SET status='unknown',result_json=?,updated_at=? WHERE command_id=?", (json.dumps(detail, ensure_ascii=False), now, row["command_id"]))
+
+    def _authoritative_command_outcome(self, state: dict[str, Any], command: dict[str, Any], body_hash: str) -> tuple[str, dict[str, Any] | None, str | None]:
+        """Resolve a command only from its exact in-state idempotency receipt.
+
+        SQLite receipts are a recoverable index. The state event is the source
+        of truth; absent or ambiguous evidence is never replayed automatically.
+        """
+        command_id = command["command_id"]
+        record = self._command_record(state, command_id)
+        if record is not None:
+            if record.get("duplicate_records"):
+                return "unknown", None, "multiple authoritative receipts share this command_id"
+            if record.get("body_hash") != body_hash:
+                return "unknown", None, "authoritative receipt body hash does not match the inbox command"
+            receipt = record.get("receipt")
+            if not isinstance(receipt, dict):
+                return "unknown", None, "authoritative receipt is malformed"
+            expected_revision = int(command["expected_revision"]) + 1
+            receipt_revision = receipt.get("revision")
+            if (receipt.get("command_id") != command_id or receipt.get("run_id") != state.get("run_id")
+                    or type(receipt_revision) is not int or receipt_revision < 1 or receipt_revision > state["revision"]):
+                return "unknown", None, "authoritative receipt identity or revision does not match"
+            # A helper-persisted rejection may follow a stale expected_revision,
+            # so its rejection revision can be later than expected+1. Successful
+            # state transitions must always be the exact next revision.
+            if "error" not in receipt and receipt_revision != expected_revision:
+                return "unknown", None, "accepted receipt revision is not the command's expected next revision"
+            expected_plan_version = command["plan_version"] + (1 if command["action"] == "patch-plan" and "error" not in receipt else 0)
+            if "plan_version" in receipt and receipt["plan_version"] != expected_plan_version:
+                return "unknown", None, "authoritative receipt plan_version does not match"
+            if "error" in receipt:
+                return "rejected", receipt, None
+            return "committed", receipt, None
+
+        if state["revision"] == command["expected_revision"]:
+            return "not_committed", None, None
+        return "unknown", None, f"no matching receipt at revision {state['revision']} (expected {command['expected_revision']})"
 
     @staticmethod
     def _command_record(state: dict[str, Any], command_id: str) -> dict[str, Any] | None:
@@ -420,11 +458,37 @@ class Controller:
             except queue.Empty:
                 continue
             try:
+                self._active_command_mutation_started = False
                 output["value"] = self._process(command)
             except Exception as exc:
-                output["error"] = str(exc)
-                with self._db() as db:
-                    db.execute("UPDATE commands SET status='rejected',result_json=?,updated_at=? WHERE command_id=? AND status!='committed'", (json.dumps({"error": str(exc)}, ensure_ascii=False), utc_now(), command["command_id"]))
+                try:
+                    state = self._state()
+                    body_hash = hashlib.sha256(canonical_json(command)).hexdigest()
+                    outcome, receipt, reason = self._authoritative_command_outcome(state, command, body_hash)
+                    if outcome in {"committed", "rejected"}:
+                        payload = self.state_path.read_bytes()
+                        self.authoritative_revision = state["revision"]
+                        self._publish(payload, state["revision"])
+                        with self._db() as db:
+                            db.execute("UPDATE commands SET status=?,result_json=?,updated_at=? WHERE command_id=?", (outcome, json.dumps(receipt, ensure_ascii=False), utc_now(), command["command_id"]))
+                        if outcome == "committed":
+                            output["value"] = receipt
+                        else:
+                            output["error"] = receipt.get("error", "command was authoritatively rejected")
+                    elif outcome == "not_committed" or not self._active_command_mutation_started:
+                        with self._db() as db:
+                            db.execute("UPDATE commands SET status='rejected',result_json=?,updated_at=? WHERE command_id=?", (json.dumps({"error": str(exc)}, ensure_ascii=False), utc_now(), command["command_id"]))
+                        output["error"] = str(exc)
+                    else:
+                        message = "command outcome unknown; run requires reconciliation"
+                        diagnostic = {"error": message, "cause": str(exc), "reason": reason}
+                        with self._db() as db:
+                            db.execute("UPDATE commands SET status='unknown',result_json=?,updated_at=? WHERE command_id=?", (json.dumps(diagnostic, ensure_ascii=False), utc_now(), command["command_id"]))
+                        output["error"] = message
+                except Exception as reconcile_exc:
+                    # Do not convert a recovery/SQLite failure into a durable
+                    # rejection. Leave processing for startup reconciliation.
+                    output["error"] = f"command outcome unknown; run requires reconciliation ({type(reconcile_exc).__name__})"
             finally:
                 done.set()
                 self.queue.task_done()
@@ -498,7 +562,11 @@ class Controller:
             args.retry_unstarted = data.get("retry_unstarted") is True
         if action == "verify-deps":
             args.task_id = command.get("task_id")
+        helper.LAST_COMMITTED_STATE_BYTES = None
         try:
+            if self._fault_hook:
+                self._fault_hook("before_helper_mutate")
+            self._active_command_mutation_started = True
             result = helper.mutate(self.state_path, args)
         except Exception:
             # The V4.1 helper durably records rejected transitions as events.

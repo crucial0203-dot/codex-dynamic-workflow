@@ -111,6 +111,34 @@ def verify_health(url: str, token: str, run_id: str, pid: int, process: subproce
     raise RuntimeError(f"Controller health check failed after READY: {type(last_error).__name__}: {last_error}")
 
 
+def reusable_controller(record_path: Path, run_id: str, token: str) -> tuple[dict | None, dict | None]:
+    """Reuse only an authenticated loopback Controller matching this run record.
+
+    A stale PID or URL is never treated as proof of liveness. If health cannot
+    be authenticated exactly, launch on an ephemeral port and let the per-run
+    kernel mutex decide whether another Controller still owns the run.
+    """
+    try:
+        old = json.loads(record_path.read_text(encoding="utf-8"))
+        if not isinstance(old, dict) or old.get("run_id") != run_id:
+            return None, None
+        url = old.get("url")
+        parsed = urllib.parse.urlparse(url if isinstance(url, str) else "")
+        if (parsed.scheme != "http" or parsed.hostname not in {"127.0.0.1", "localhost", "::1"}
+                or not parsed.port or parsed.username or parsed.password):
+            return None, None
+        try:
+            health = auth_request(url, token, "/health")
+        except Exception:
+            return None, None
+        if (health.get("run_id") == run_id and health.get("pid") == old.get("pid")
+                and health.get("mutex") == "owned"):
+            return old, health
+    except (OSError, ValueError, TypeError, KeyError):
+        return None, None
+    return None, None
+
+
 def launch(args: argparse.Namespace) -> int:
     if os.name != "nt":
         raise RuntimeError("The V5 desktop launcher is supported on Windows only.")
@@ -126,22 +154,10 @@ def launch(args: argparse.Namespace) -> int:
     token = token_path.read_text(encoding="ascii").strip()
     record_path = run_dir / "controller-process.json"
     record = None
-    restart_port = 0
+    health = None
     if args.run_dir and record_path.is_file():
-        try:
-            old = json.loads(record_path.read_text(encoding="utf-8"))
-            if old.get("run_id") == json.loads((run_dir / "state.json").read_text(encoding="utf-8"))["run_id"]:
-                health = auth_request(old["url"], token, "/health")
-                if health.get("run_id") == old["run_id"] and health.get("pid") == old["pid"] and health.get("mutex") == "owned":
-                    record = old
-                else:
-                    restart_port = urllib.parse.urlparse(old["url"]).port or 0
-        except (OSError, ValueError, KeyError, urllib.error.URLError, TimeoutError):
-            try:
-                restart_port = urllib.parse.urlparse(old.get("url", "")).port or 0
-            except Exception:
-                restart_port = 0
-            record = None
+        run_id = json.loads((run_dir / "state.json").read_text(encoding="utf-8"))["run_id"]
+        record, health = reusable_controller(record_path, run_id, token)
     process = None
     if not record:
         plan = inside_root(Path(args.plan or (ROOT / "controller" / "demo-plan.json")))
@@ -150,13 +166,26 @@ def launch(args: argparse.Namespace) -> int:
         stamp = datetime.now().strftime("%Y%m%d-%H%M%S-%f")
         stdout, stderr = run_dir / f"controller-{stamp}.stdout.log", run_dir / f"controller-{stamp}.stderr.log"
         out_handle, err_handle = stdout.open("w", encoding="utf-8"), stderr.open("w", encoding="utf-8")
-        command = [sys.executable, "-u", str(ROOT / "controller" / "service.py"), "--run-dir", str(run_dir), "--port", str(restart_port), "--serve-ui", "--token-file", str(token_path), "--plan", str(plan)]
-        process = subprocess.Popen(command, cwd=ROOT, stdin=subprocess.DEVNULL, stdout=out_handle, stderr=err_handle, creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
-        ready = read_ready(stdout, process)
-        health = verify_health(ready["url"], token, ready["run_id"], ready["pid"], process)
+        # Never bind a stale port from controller-process.json: it may now
+        # belong to another process. A live Controller for this run is guarded
+        # by the named mutex, which safely rejects this fresh ephemeral start.
+        command = [sys.executable, "-u", str(ROOT / "controller" / "service.py"), "--run-dir", str(run_dir), "--port", "0", "--serve-ui", "--token-file", str(token_path), "--plan", str(plan)]
+        with out_handle, err_handle:
+            process = subprocess.Popen(command, cwd=ROOT, stdin=subprocess.DEVNULL, stdout=out_handle, stderr=err_handle, creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
+        try:
+            ready = read_ready(stdout, process)
+            health = verify_health(ready["url"], token, ready["run_id"], ready["pid"], process)
+        except Exception as exc:
+            raise RuntimeError(
+                f"Controller 启动未通过 READY/认证 health 检查（{type(exc).__name__}: {exc}）。"
+                f"未复用旧端口、未删除锁或终止其他进程。请检查本次日志 {stdout} 和 {stderr}；"
+                "若提示该 run 已有 Controller，请确认原服务状态后重开原面板，勿删除 mutex。"
+            ) from exc
         record = {"pid": ready["pid"], "run_id": ready["run_id"], "url": ready["url"], "mode": "edge-app", "controller_log": str(stdout), "token_file": str(token_path), "started_at": datetime.now(timezone.utc).isoformat()}
         atomic_json(record_path, record)
     else:
+        # Recheck immediately before opening the UI; a record alone is not
+        # process-liveness evidence.
         health = verify_health(record["url"], token, record["run_id"], record["pid"])
     ui_url = record["url"].rstrip("/") + "/?" + urllib.parse.urlencode({"run_id": record["run_id"]})
     if args.browser:

@@ -1,0 +1,10 @@
+{
+  "checkedAt": "2026-10-24T09:17:20.0354689Z",
+  "baseline": "evidence/v5-4-3/protected-hash-comparison.json",
+  "total": 327,
+  "matches": 327,
+  "changed": 0,
+  "missing": 0,
+  "unreadable": 0,
+  "note": "Read-only rehash against the existing V5.4.3 protection manifest."
+}
