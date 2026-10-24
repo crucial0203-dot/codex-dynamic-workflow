@@ -290,7 +290,7 @@ class Controller:
     def _recover_inflight(self) -> None:
         state = self._state()
         with self._db() as db:
-            rows = db.execute("SELECT * FROM commands WHERE status='processing'").fetchall()
+            rows = db.execute("SELECT * FROM commands WHERE status IN ('processing', 'rejected', 'unknown')").fetchall()
             for row in rows:
                 expected = int(row["expected_revision"])
                 command = json.loads(row["body_json"])
@@ -304,11 +304,11 @@ class Controller:
                         db.execute("UPDATE commands SET status='unknown', updated_at=? WHERE command_id=?", (utc_now(), row["command_id"]))
                     elif "error" in receipt:
                         db.execute("UPDATE commands SET status='rejected', result_json=?, updated_at=? WHERE command_id=?", (json.dumps(receipt, ensure_ascii=False), utc_now(), row["command_id"]))
-                    elif receipt.get("command_id") == row["command_id"] and receipt.get("revision") == expected + 1 and receipt.get("revision", state["revision"] + 1) <= state["revision"]:
+                    elif receipt.get("command_id") == row["command_id"] and receipt.get("revision") == expected + (2 if command.get("action") == "patch-plan" else 1) and receipt.get("revision", state["revision"] + 1) <= state["revision"]:
                         db.execute("UPDATE commands SET status='committed', result_json=?, updated_at=? WHERE command_id=?", (json.dumps(receipt, ensure_ascii=False), utc_now(), row["command_id"]))
                     else:
                         db.execute("UPDATE commands SET status='unknown', updated_at=? WHERE command_id=?", (utc_now(), row["command_id"]))
-                elif state["revision"] == expected:
+                elif row["status"] == "processing" and state["revision"] == expected:
                     db.execute("UPDATE commands SET status='retryable', updated_at=? WHERE command_id=?", (utc_now(), row["command_id"]))
                 else:
                     db.execute("UPDATE commands SET status='unknown', updated_at=? WHERE command_id=?", (utc_now(), row["command_id"]))
@@ -422,9 +422,29 @@ class Controller:
             try:
                 output["value"] = self._process(command)
             except Exception as exc:
-                output["error"] = str(exc)
-                with self._db() as db:
-                    db.execute("UPDATE commands SET status='rejected',result_json=?,updated_at=? WHERE command_id=? AND status!='committed'", (json.dumps({"error": str(exc)}, ensure_ascii=False), utc_now(), command["command_id"]))
+                # State commit precedes SQLite acknowledgement. If the latter
+                # fails, never misclassify a durable mutation as rejected.
+                try:
+                    state = self._state()
+                    record = self._command_record(state, command["command_id"])
+                    digest = hashlib.sha256(canonical_json(command)).hexdigest()
+                    receipt = record.get("receipt") if isinstance(record, dict) and record.get("body_hash") == digest else None
+                    expected = command["expected_revision"] + (2 if command["action"] == "patch-plan" else 1)
+                    committed = isinstance(receipt, dict) and receipt.get("command_id") == command["command_id"] and receipt.get("run_id") == state["run_id"] and receipt.get("revision") == expected and state["revision"] >= expected and "error" not in receipt
+                    with self._db() as db:
+                        if committed:
+                            db.execute("UPDATE commands SET status='committed',result_json=?,updated_at=? WHERE command_id=?", (json.dumps(receipt, ensure_ascii=False), utc_now(), command["command_id"]))
+                        else:
+                            # No proven receipt: retain unknown on an advanced
+                            # revision; only definitively pre-commit failures reject.
+                            status = "rejected" if state["revision"] == command["expected_revision"] else "unknown"
+                            db.execute("UPDATE commands SET status=?,result_json=?,updated_at=? WHERE command_id=? AND status!='committed'", (status, json.dumps({"error": str(exc)}, ensure_ascii=False), utc_now(), command["command_id"]))
+                    if committed:
+                        output["value"] = receipt
+                    else:
+                        output["error"] = str(exc)
+                except Exception:
+                    output["error"] = "command outcome unknown; inspect authoritative state before retrying"
             finally:
                 done.set()
                 self.queue.task_done()
@@ -564,9 +584,15 @@ class Handler(BaseHTTPRequestHandler):
         return
 
     def _auth(self) -> bool:
-        auth = self.headers.get("Authorization") == f"Bearer {self.server.controller.token}"
-        cookie = self.headers.get("Cookie", "")
-        cookie_auth = f"v5_session={self.server.controller.token}" in cookie
+        token = self.server.controller.token
+        auth = secrets.compare_digest(self.headers.get("Authorization", "").encode("utf-8"), f"Bearer {token}".encode("utf-8"))
+        name = f"v5_session_{self.server.server_address[1]}"
+        cookie_auth = any(
+            key == name and secrets.compare_digest(value.encode("utf-8"), token.encode("utf-8"))
+            for part in self.headers.get("Cookie", "").split(";")
+            for key, sep, value in [part.strip().partition("=")]
+            if sep
+        )
         return auth or cookie_auth
 
     def _send(self, code: int, value: Any) -> None:
@@ -599,7 +625,7 @@ class Handler(BaseHTTPRequestHandler):
             self.send_header("Content-Length", str(len(payload)))
             self.send_header("Cache-Control", "no-store")
             if path == "/":
-                self.send_header("Set-Cookie", f"v5_session={self.server.controller.token}; HttpOnly; SameSite=Strict; Path=/; Max-Age=3600")
+                self.send_header("Set-Cookie", f"v5_session_{self.server.server_address[1]}={self.server.controller.token}; HttpOnly; SameSite=Strict; Path=/; Max-Age=3600")
             self.end_headers(); self.wfile.write(payload); return
         if not self._auth():
             self._send(401, {"error": "unauthorized"}); return
