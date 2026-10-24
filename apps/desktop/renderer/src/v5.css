@@ -1,6 +1,10 @@
 :root{font-family:Inter,"Segoe UI Variable","Segoe UI",sans-serif;font-synthesis:none;text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;font-optical-sizing:auto;color-scheme:dark;--font-display:"Segoe UI Variable Display","Segoe UI Variable","Segoe UI",sans-serif}
 *{box-sizing:border-box}
 body{margin:0;min-width:320px;min-height:100vh;background:#10131a}
+html[data-theme="light"]{color-scheme:light}
+html[data-theme="light"] body{background:#f2f4f8}
+html[data-theme="dark"]{color-scheme:dark}
+html[data-theme="dark"] body{background:#10131a}
 button{font:inherit;color:inherit}
 button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 button:disabled{opacity:.55;cursor:wait!important}
