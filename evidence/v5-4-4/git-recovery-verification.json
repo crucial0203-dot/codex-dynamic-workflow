@@ -1,0 +1,10 @@
+{
+  "commit": "a853556bb90ec83498b54219b2ce0a38a424c929",
+  "path": "apps/desktop/renderer/src/Workbench.jsx",
+  "source_sha256": "E8D6BDBEA66D4B760838A15DC6A856665B4A40A3189BCDCA2D73D8FC1475A539",
+  "git_blob_sha256": "E8D6BDBEA66D4B760838A15DC6A856665B4A40A3189BCDCA2D73D8FC1475A539",
+  "restored_sha256": "E8D6BDBEA66D4B760838A15DC6A856665B4A40A3189BCDCA2D73D8FC1475A539",
+  "source_matches_blob": true,
+  "restored_matches_source": true,
+  "restore_method": "git show <commit>:<path> to temporary file; byte comparison"
+}
