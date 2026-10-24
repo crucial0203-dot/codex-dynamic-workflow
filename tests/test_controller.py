@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+import http.client
 import os
 import subprocess
 import sys
@@ -11,7 +12,8 @@ import unittest
 import uuid
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
-from unittest.mock import patch
+from types import SimpleNamespace
+from unittest.mock import Mock, patch
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "controller"))
@@ -30,6 +32,70 @@ def command_for(view, action="claim", task_id="inspect-ui", data=None, command_i
         "issued_at": "2026-10-23T00:00:00Z",
         "data": data or {},
     }
+
+
+class HandlerAuthenticationTests(unittest.TestCase):
+    def setUp(self):
+        self.server = service.LocalServer(("127.0.0.1", 0), service.Handler)
+        self.port = self.server.server_address[1]
+        self.interaction = Mock(return_value={"status": "recorded_isolated_demo"})
+        self.server.controller = SimpleNamespace(
+            token="test-secret", run_id="test-run", authoritative_revision=1,
+            snapshot_status="published", view=Mock(return_value={"ok": True, "runId": "test-run"}),
+            interaction=self.interaction,
+        )
+        self.server.serve_ui = True
+        self.thread = threading.Thread(target=self.server.serve_forever, daemon=True)
+        self.thread.start()
+
+    def tearDown(self):
+        if self.thread.is_alive():
+            self.server.shutdown()
+        self.server.server_close()
+        self.thread.join(timeout=2)
+
+    def request(self, method, path, headers=None, body=None):
+        connection = http.client.HTTPConnection("127.0.0.1", self.port, timeout=3)
+        try:
+            connection.request(method, path, body=body, headers=headers or {})
+            response = connection.getresponse()
+            payload = response.read()
+            return response.status, payload
+        finally:
+            connection.close()
+
+    def test_http_get_requires_exact_cookie_or_bearer(self):
+        self.assertEqual(self.request("GET", "/view")[0], 401)
+        self.assertEqual(self.request("GET", "/view", {"Cookie": "other_v5_session=test-secret"})[0], 401)
+        self.assertEqual(self.request("GET", "/view", {"Cookie": "v5_session=test-secret-extra"})[0], 401)
+        self.assertEqual(self.request("GET", "/view", {"Cookie": "v5_session=é"})[0], 401)
+        self.assertEqual(self.request("GET", "/view", {"Cookie": "v5_session=wrong; other_v5_session=test-secret"})[0], 401)
+        status, payload = self.request("GET", "/view", {"Cookie": "theme=dark; v5_session=test-secret; other=1"})
+        self.assertEqual(status, 200)
+        self.assertEqual(json.loads(payload)["runId"], "test-run")
+        status, payload = self.request("GET", "/health", {"Authorization": "Bearer test-secret"})
+        self.assertEqual(status, 200)
+        self.assertTrue(json.loads(payload)["ok"])
+        self.assertEqual(self.request("GET", "/health", {"Authorization": "Bearer test-secret-extra"})[0], 401)
+
+    def test_http_write_route_keeps_cookie_auth_and_origin_gate(self):
+        body = json.dumps({"request_id": "req-1", "kind": "plan", "outcome": "closed", "payload": {}})
+        headers = {"Cookie": "v5_session=test-secret", "Origin": f"http://127.0.0.1:{self.port}", "Content-Type": "application/json"}
+        status, _ = self.request("POST", "/interaction", headers, body)
+        self.assertEqual(status, 200)
+        self.interaction.assert_called_once()
+        bad_cookie_headers = {**headers, "Cookie": "other_v5_session=test-secret"}
+        self.assertEqual(self.request("POST", "/interaction", bad_cookie_headers, body)[0], 401)
+        bad_origin_headers = {**headers, "Origin": "http://127.0.0.1:1"}
+        self.assertEqual(self.request("POST", "/interaction", bad_origin_headers, body)[0], 403)
+        self.interaction.assert_called_once()
+
+    def test_bearer_auth_still_reaches_shutdown_route(self):
+        body = json.dumps({"run_id": "test-run", "pid": os.getpid()})
+        headers = {"Authorization": "Bearer test-secret", "Origin": f"http://127.0.0.1:{self.port}", "Content-Type": "application/json"}
+        status, payload = self.request("POST", "/shutdown", headers, body)
+        self.assertEqual(status, 202)
+        self.assertEqual(json.loads(payload)["status"], "shutdown_accepted")
 
 
 class ControllerTests(unittest.TestCase):

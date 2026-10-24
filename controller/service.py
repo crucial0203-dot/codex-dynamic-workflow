@@ -629,9 +629,18 @@ class Handler(BaseHTTPRequestHandler):
         return
 
     def _auth(self) -> bool:
-        auth = self.headers.get("Authorization") == f"Bearer {self.server.controller.token}"
-        cookie = self.headers.get("Cookie", "")
-        cookie_auth = f"v5_session={self.server.controller.token}" in cookie
+        token = self.server.controller.token
+        token_bytes = token.encode("utf-8")
+        auth = secrets.compare_digest(
+            self.headers.get("Authorization", "").encode("utf-8"),
+            f"Bearer {token}".encode("utf-8"),
+        )
+        cookie_auth = False
+        for pair in self.headers.get("Cookie", "").split(";"):
+            name, sep, value = pair.strip().partition("=")
+            if sep and name == "v5_session" and secrets.compare_digest(value.encode("utf-8"), token_bytes):
+                cookie_auth = True
+                break
         return auth or cookie_auth
 
     def _send(self, code: int, value: Any) -> None:

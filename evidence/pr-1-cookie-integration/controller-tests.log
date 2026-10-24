@@ -1,0 +1,175 @@
+
+> codex-dynamic-workflow-v5@0.1.0 test:controller
+> python -m unittest discover -s tests -v
+
+test_concurrent_same_command_id_commits_once (test_controller.ControllerTests.test_concurrent_same_command_id_commits_once) ... ok
+test_controller_accepts_only_an_explicit_plan_inside_isolated_project (test_controller.ControllerTests.test_controller_accepts_only_an_explicit_plan_inside_isolated_project) ... ok
+test_distinct_commands_are_serialized_and_revision_conflict_rejected (test_controller.ControllerTests.test_distinct_commands_are_serialized_and_revision_conflict_rejected) ... ok
+test_early_return_commands_commit_idempotent_receipts (test_controller.ControllerTests.test_early_return_commands_commit_idempotent_receipts) ... ok
+test_inflight_before_commit_is_retryable_and_commits_once (test_controller.ControllerTests.test_inflight_before_commit_is_retryable_and_commits_once) ... ok
+test_inflight_command_reconciles_after_commit_before_receipt (test_controller.ControllerTests.test_inflight_command_reconciles_after_commit_before_receipt) ... ok
+test_initial_view_is_real_state_snapshot_and_bound_run (test_controller.ControllerTests.test_initial_view_is_real_state_snapshot_and_bound_run) ... ok
+test_parallel_branches_unlock_merge_and_snapshot_readers_see_monotonic_revisions (test_controller.ControllerTests.test_parallel_branches_unlock_merge_and_snapshot_readers_see_monotonic_revisions) ... ok
+test_patch_commit_before_receipt_recovers_without_reapplying (test_controller.ControllerTests.test_patch_commit_before_receipt_recovers_without_reapplying) ... ok
+test_patch_commit_survives_approval_sidecar_failure_and_restart (test_controller.ControllerTests.test_patch_commit_survives_approval_sidecar_failure_and_restart) ... ok
+test_patch_plan_invalid_dependency_does_not_change_dag (test_controller.ControllerTests.test_patch_plan_invalid_dependency_does_not_change_dag) ... ok
+test_patch_plan_rejects_cycle_and_started_node_edit (test_controller.ControllerTests.test_patch_plan_rejects_cycle_and_started_node_edit) ... ok
+test_patch_plan_requires_new_approval_before_dispatch (test_controller.ControllerTests.test_patch_plan_requires_new_approval_before_dispatch) ... ok
+test_plan_approval_identity_idempotency_expiry_and_consumer_gate (test_controller.ControllerTests.test_plan_approval_identity_idempotency_expiry_and_consumer_gate) ... ok
+test_postcommit_exception_returns_authoritative_receipt_and_same_process_replay (test_controller.ControllerTests.test_postcommit_exception_returns_authoritative_receipt_and_same_process_replay) ... ok
+test_precommit_failure_is_rejected_without_authoritative_change (test_controller.ControllerTests.test_precommit_failure_is_rejected_without_authoritative_change) ... ok
+test_process_exit_after_state_commit_recovers_on_controller_restart (test_controller.ControllerTests.test_process_exit_after_state_commit_recovers_on_controller_restart) ... ok
+test_rejected_mutation_publishes_its_committed_rejection_revision (test_controller.ControllerTests.test_rejected_mutation_publishes_its_committed_rejection_revision) ... ok
+test_rejects_path_escape_and_unknown_command_data (test_controller.ControllerTests.test_rejects_path_escape_and_unknown_command_data) ... ok
+test_replay_is_idempotent_and_conflicting_body_is_rejected (test_controller.ControllerTests.test_replay_is_idempotent_and_conflicting_body_is_rejected) ... ok
+test_restart_repairs_legacy_rejected_receipt_after_authoritative_commit (test_controller.ControllerTests.test_restart_repairs_legacy_rejected_receipt_after_authoritative_commit) ... ok
+test_second_process_cannot_own_same_run_controller (test_controller.ControllerTests.test_second_process_cannot_own_same_run_controller) ... ok
+test_snapshot_failure_does_not_roll_back_authoritative_state (test_controller.ControllerTests.test_snapshot_failure_does_not_roll_back_authoritative_state) ... ok
+test_unknown_and_cancelled_keep_distinct_projection (test_controller.ControllerTests.test_unknown_and_cancelled_keep_distinct_projection) ... ok
+test_http_get_requires_exact_cookie_or_bearer (test_controller.HandlerAuthenticationTests.test_http_get_requires_exact_cookie_or_bearer) ... ERROR
+test_http_write_route_keeps_cookie_auth_and_origin_gate (test_controller.HandlerAuthenticationTests.test_http_write_route_keeps_cookie_auth_and_origin_gate) ... ERROR
+test_dead_pid_or_unreachable_old_port_restarts_on_ephemeral_port (test_workflow_launcher.WorkflowLauncherTests.test_dead_pid_or_unreachable_old_port_restarts_on_ephemeral_port) ... ok
+test_health_identity_mismatch_never_reuses_recorded_port (test_workflow_launcher.WorkflowLauncherTests.test_health_identity_mismatch_never_reuses_recorded_port) ... ok
+test_live_mutex_owner_blocks_stale_record_restart_without_kill (test_workflow_launcher.WorkflowLauncherTests.test_live_mutex_owner_blocks_stale_record_restart_without_kill) ... ok
+test_non_loopback_or_wrong_run_record_is_not_contacted (test_workflow_launcher.WorkflowLauncherTests.test_non_loopback_or_wrong_run_record_is_not_contacted) ... ok
+test_port_owned_by_unrelated_process_is_never_reused (test_workflow_launcher.WorkflowLauncherTests.test_port_owned_by_unrelated_process_is_never_reused) ... ok
+test_valid_record_and_authenticated_health_reuse_controller (test_workflow_launcher.WorkflowLauncherTests.test_valid_record_and_authenticated_health_reuse_controller) ... ok
+
+======================================================================
+ERROR: test_http_get_requires_exact_cookie_or_bearer (test_controller.HandlerAuthenticationTests.test_http_get_requires_exact_cookie_or_bearer)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\study\workflow-ui-delivery\v5-open-source-ui-port-20261024\tests\test_controller.py", line 67, in test_http_get_requires_exact_cookie_or_bearer
+    self.assertEqual(self.request("GET", "/view")[0], 401)
+                     ~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "D:\study\workflow-ui-delivery\v5-open-source-ui-port-20261024\tests\test_controller.py", line 59, in request
+    connection.request(method, path, body=body, headers=headers or {})
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\lovespace\Lib\http\client.py", line 1367, in request
+    self._send_request(method, url, body, headers, encode_chunked)
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\lovespace\Lib\http\client.py", line 1413, in _send_request
+    self.endheaders(body, encode_chunked=encode_chunked)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\lovespace\Lib\http\client.py", line 1362, in endheaders
+    self._send_output(message_body, encode_chunked=encode_chunked)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\lovespace\Lib\http\client.py", line 1122, in _send_output
+    self.send(msg)
+    ~~~~~~~~~^^^^^
+  File "D:\lovespace\Lib\http\client.py", line 1066, in send
+    self.connect()
+    ~~~~~~~~~~~~^^
+  File "D:\lovespace\Lib\http\client.py", line 1032, in connect
+    self.sock = self._create_connection(
+                ~~~~~~~~~~~~~~~~~~~~~~~^
+        (self.host,self.port), self.timeout, self.source_address)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\lovespace\Lib\socket.py", line 868, in create_connection
+    raise exceptions[0]
+  File "D:\lovespace\Lib\socket.py", line 853, in create_connection
+    sock.connect(sa)
+    ~~~~~~~~~~~~^^^^
+PermissionError: [WinError 10013] ��һ�ַ���Ȩ�޲������ķ�ʽ����һ�������׽��ֵĳ��ԡ�
+
+======================================================================
+ERROR: test_http_write_route_keeps_cookie_auth_and_origin_gate (test_controller.HandlerAuthenticationTests.test_http_write_route_keeps_cookie_auth_and_origin_gate)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\study\workflow-ui-delivery\v5-open-source-ui-port-20261024\tests\test_controller.py", line 83, in test_http_write_route_keeps_cookie_auth_and_origin_gate
+    status, _ = self.request("POST", "/interaction", headers, body)
+                ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\study\workflow-ui-delivery\v5-open-source-ui-port-20261024\tests\test_controller.py", line 59, in request
+    connection.request(method, path, body=body, headers=headers or {})
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\lovespace\Lib\http\client.py", line 1367, in request
+    self._send_request(method, url, body, headers, encode_chunked)
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\lovespace\Lib\http\client.py", line 1413, in _send_request
+    self.endheaders(body, encode_chunked=encode_chunked)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\lovespace\Lib\http\client.py", line 1362, in endheaders
+    self._send_output(message_body, encode_chunked=encode_chunked)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\lovespace\Lib\http\client.py", line 1122, in _send_output
+    self.send(msg)
+    ~~~~~~~~~^^^^^
+  File "D:\lovespace\Lib\http\client.py", line 1066, in send
+    self.connect()
+    ~~~~~~~~~~~~^^
+  File "D:\lovespace\Lib\http\client.py", line 1032, in connect
+    self.sock = self._create_connection(
+                ~~~~~~~~~~~~~~~~~~~~~~~^
+        (self.host,self.port), self.timeout, self.source_address)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\lovespace\Lib\socket.py", line 868, in create_connection
+    raise exceptions[0]
+  File "D:\lovespace\Lib\socket.py", line 853, in create_connection
+    sock.connect(sa)
+    ~~~~~~~~~~~~^^^^
+PermissionError: [WinError 10013] ��һ�ַ���Ȩ�޲������ķ�ʽ����һ�������׽��ֵĳ��ԡ�
+
+----------------------------------------------------------------------
+Ran 32 tests in 11.643s
+
+FAILED (errors=2)
+{
+  "status": "service_ready",
+  "browser_launch": "requested",
+  "mode": "browser-tab",
+  "run_id": "11111111-1111-4111-8111-111111111111",
+  "url": "http://127.0.0.1:54001/?run_id=11111111-1111-4111-8111-111111111111",
+  "controller_pid": 7202,
+  "browser_launcher_pid": 9001,
+  "health_check": {
+    "run_id": "11111111-1111-4111-8111-111111111111",
+    "pid": 7202,
+    "mutex": "owned"
+  },
+  "run_dir": "D:\\study\\workflow-ui-delivery\\v5-open-source-ui-port-20261024\\test-tmp\\v5-launcher-lpe_781n\\run"
+}
+{
+  "status": "service_ready",
+  "browser_launch": "requested",
+  "mode": "browser-tab",
+  "run_id": "11111111-1111-4111-8111-111111111111",
+  "url": "http://127.0.0.1:54001/?run_id=11111111-1111-4111-8111-111111111111",
+  "controller_pid": 7202,
+  "browser_launcher_pid": 9003,
+  "health_check": {
+    "run_id": "11111111-1111-4111-8111-111111111111",
+    "pid": 7202,
+    "mutex": "owned"
+  },
+  "run_dir": "D:\\study\\workflow-ui-delivery\\v5-open-source-ui-port-20261024\\test-tmp\\v5-launcher-ux_yb61g\\run"
+}
+{
+  "status": "service_ready",
+  "browser_launch": "requested",
+  "mode": "browser-tab",
+  "run_id": "11111111-1111-4111-8111-111111111111",
+  "url": "http://127.0.0.1:54001/?run_id=11111111-1111-4111-8111-111111111111",
+  "controller_pid": 7202,
+  "browser_launcher_pid": 9002,
+  "health_check": {
+    "run_id": "11111111-1111-4111-8111-111111111111",
+    "pid": 7202,
+    "mutex": "owned"
+  },
+  "run_dir": "D:\\study\\workflow-ui-delivery\\v5-open-source-ui-port-20261024\\test-tmp\\v5-launcher-z8ed0180\\run"
+}
+{
+  "status": "service_ready",
+  "browser_launch": "requested",
+  "mode": "browser-tab",
+  "run_id": "11111111-1111-4111-8111-111111111111",
+  "url": "http://127.0.0.1:43123/?run_id=11111111-1111-4111-8111-111111111111",
+  "controller_pid": 7001,
+  "browser_launcher_pid": 9000,
+  "health_check": {
+    "run_id": "11111111-1111-4111-8111-111111111111",
+    "pid": 7202,
+    "mutex": "owned"
+  },
+  "run_dir": "D:\\study\\workflow-ui-delivery\\v5-open-source-ui-port-20261024\\test-tmp\\v5-launcher-hkcc4aq5\\run"
+}
