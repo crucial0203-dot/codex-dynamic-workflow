@@ -374,7 +374,7 @@ class Controller:
             datetime.fromisoformat(command["issued_at"].replace("Z", "+00:00"))
         except (ValueError, TypeError, AttributeError) as exc:
             raise ValueError("issued_at must be an ISO-8601 timestamp") from exc
-        allowed_data = {"start": set(), "claim": set(), "verify-deps": set(), "complete": {"result"}, "agent-link": {"agent_id"}, "block": {"reason"}, "fail": {"reason"}, "rework": {"reason"}, "retry": {"reason"}, "resume": set(), "reconcile": {"reason", "retry_unstarted"}, "cancel": {"reason"}, "set-checkpoint": {"summary"}, "patch-plan": {"plan"}}
+        allowed_data = {"start": set(), "claim": set(), "verify-deps": set(), "complete": {"result"}, "agent-link": {"agent_id"}, "block": {"reason"}, "fail": {"reason"}, "rework": {"reason"}, "retry": {"reason"}, "resume": set(), "reconcile": {"reason", "retry_unstarted", "result"}, "cancel": {"reason"}, "set-checkpoint": {"summary"}, "patch-plan": {"plan"}}
         if set(command["data"]) - allowed_data[command["action"]]:
             raise ValueError("command data contains unsupported fields")
         body = canonical_json(command)
