@@ -108,7 +108,7 @@ class WorkflowLauncherTests(unittest.TestCase):
         with self.patch_edge(popen):
             with patch.object(workflow_launcher, "auth_request", side_effect=ConnectionError("stale endpoint")):
                 with patch.object(workflow_launcher, "read_ready", side_effect=RuntimeError("another V5 controller already owns this run")):
-                    with self.assertRaisesRegex(RuntimeError, "未通过 READY/认证 health 检查"):
+                    with self.assertRaisesRegex(RuntimeError, "another V5 controller already owns this run"):
                         workflow_launcher.launch(self.args)
         command = popen.call_args.args[0]
         self.assertEqual(command[command.index("--port") + 1], "0")
@@ -118,11 +118,15 @@ class WorkflowLauncherTests(unittest.TestCase):
     def test_non_loopback_or_wrong_run_record_is_not_contacted(self):
         self.old["url"] = "http://example.invalid:43123/"
         self.record_path.write_text(json.dumps(self.old), encoding="utf-8")
-        with patch.object(workflow_launcher, "auth_request") as auth:
-            record, health = workflow_launcher.reusable_controller(self.record_path, self.run_id, "test-token")
-        self.assertIsNone(record)
-        self.assertIsNone(health)
-        auth.assert_not_called()
+        controller, edge = FakeProcess(pid=7202), FakeProcess(pid=9004)
+        popen = Mock(side_effect=[controller, edge])
+        with self.patch_edge(popen):
+            with patch.object(workflow_launcher, "auth_request") as auth:
+                self.assertEqual(workflow_launcher.launch(self.args), 0)
+                auth.assert_not_called()
+        command = popen.call_args_list[0].args[0]
+        self.assertEqual(command[command.index("--port") + 1], "0")
+        self.assertEqual(json.loads(self.record_path.read_text(encoding="utf-8"))["run_id"], self.run_id)
 
 
 if __name__ == "__main__":
