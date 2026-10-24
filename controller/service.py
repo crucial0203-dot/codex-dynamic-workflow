@@ -460,7 +460,9 @@ class Controller:
             plan_file.parent.mkdir(parents=True, exist_ok=True)
             plan_file.write_bytes(canonical_json(plan))
             args.plan = plan_file
-        if action == "complete":
+        if action in {"complete", "reconcile"} and (action == "complete" or data.get("result") is not None):
+            if action == "reconcile" and data.get("retry_unstarted") is True:
+                raise ValueError("reconcile cannot accept both verified result and retry_unstarted")
             result = data.get("result")
             if not isinstance(result, dict):
                 raise ValueError("complete requires a result object")
@@ -494,7 +496,8 @@ class Controller:
             tmp.write_text(json.dumps(result, ensure_ascii=False, indent=2), encoding="utf-8")
             args.result_file = tmp
         if action == "reconcile":
-            args.result_file = None
+            # Keep the validated result_file above when verified evidence is supplied;
+            # the state helper alone decides whether an unknown task can complete.
             args.retry_unstarted = data.get("retry_unstarted") is True
         if action == "verify-deps":
             args.task_id = command.get("task_id")
