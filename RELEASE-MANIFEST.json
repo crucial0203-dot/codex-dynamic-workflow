@@ -2,7 +2,7 @@
   "release": "V5.4.3-github-snapshot",
   "source_tag": "v5.4.3-stable",
   "source_commit": "a853556bb90ec83498b54219b2ce0a38a424c929",
-  "content_file_count": 42,
+  "content_file_count": 46,
   "files": [
     {
       "path": ".agents/skills/learning-study-workflow-v5/SKILL.md",
@@ -188,6 +188,26 @@
       "path": "scripts/workflow_launcher.py",
       "bytes": 10150,
       "sha256": "5761033df56559231cbe83ee0f86634397651dc45214687bcf947fe69fea667f"
+    },
+    {
+      "path": "Start-Workflow.cmd",
+      "bytes": 440,
+      "sha256": "784642dc857ad698af9262be6ec9b453c0834e48f2d471011e16b7b3ac7ad9d4"
+    },
+    {
+      "path": "Start-Workflow.ps1",
+      "bytes": 774,
+      "sha256": "63d5805587decadaabb2c8a90922e8af4acab47b7cb37ffc1655cdfe02d03f94"
+    },
+    {
+      "path": "Stop-Workflow.cmd",
+      "bytes": 423,
+      "sha256": "4ef55adfd04afa043f7a0d4128e9f47191a59b3d1d96023f25b7f1f11b3ecf1a"
+    },
+    {
+      "path": "Stop-Workflow.ps1",
+      "bytes": 1121,
+      "sha256": "53b30b3346f57cede193ecf59028cf3305ab4e4bf1e385914a616e5e97fac559"
     },
     {
       "path": "tests/graph-layout.test.mjs",
