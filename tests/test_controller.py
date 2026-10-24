@@ -52,6 +52,45 @@ class ControllerTests(unittest.TestCase):
         self.controller.stop.set()
         self.temp.cleanup()
 
+    def test_reconcile_unknown_accepts_verified_evidence_and_unlocks_join(self):
+        self.controller.submit(command_for(self.controller.view(), task_id="inspect-ui"))
+        self.controller.submit(command_for(self.controller.view(), task_id="inspect-controller"))
+        self.controller.submit(command_for(self.controller.view(), action="resume", task_id=None))
+        unknown = self.controller.view()
+        self.assertEqual(next(n for n in unknown["nodes"] if n["id"] == "inspect-ui")["status"], "unknown")
+
+        result = {"task_id": "inspect-ui", "results": [
+            {"criterion_id": "model-valid", "passed": True, "evidence": ["note:verified native Agent output"]}
+        ], "artifact_paths": []}
+        receipt = self.controller.submit(command_for(unknown, action="reconcile", task_id="inspect-ui",
+                                                     data={"result": result, "reason": "reviewed original Agent result"}))
+        self.assertEqual(receipt["status"], "已完成")
+        mid = self.controller.view()
+        self.assertEqual(next(n for n in mid["nodes"] if n["id"] == "inspect-ui")["status"], "completed")
+        self.assertEqual(next(n for n in mid["nodes"] if n["id"] == "integration-check")["status"], "waiting_dependencies")
+
+        second = {"task_id": "inspect-controller", "results": [
+            {"criterion_id": "controller-valid", "passed": True, "evidence": ["note:verified original Agent result"]}
+        ], "artifact_paths": []}
+        self.controller.submit(command_for(mid, action="reconcile", task_id="inspect-controller", data={"result": second}))
+        unlocked = self.controller.view()
+        self.assertEqual(next(n for n in unlocked["nodes"] if n["id"] == "integration-check")["status"], "waiting")
+
+    def test_reconcile_rejects_conflicting_retry_and_unsafe_evidence(self):
+        self.controller.submit(command_for(self.controller.view()))
+        self.controller.submit(command_for(self.controller.view(), action="resume", task_id=None))
+        view = self.controller.view()
+        result = {"task_id": "inspect-ui", "results": [
+            {"criterion_id": "model-valid", "passed": True, "evidence": ["note:verified"]}
+        ], "artifact_paths": []}
+        with self.assertRaisesRegex(RuntimeError, "both verified result and retry_unstarted"):
+            self.controller.submit(command_for(view, action="reconcile",
+                                               data={"result": result, "retry_unstarted": True}))
+        later = self.controller.view()
+        unsafe = {**result, "artifact_paths": ["C:/Windows/win.ini"]}
+        with self.assertRaisesRegex(RuntimeError, "outside isolated run"):
+            self.controller.submit(command_for(later, action="reconcile", data={"result": unsafe}))
+
     def test_initial_view_is_real_state_snapshot_and_bound_run(self):
         view = self.controller.view()
         self.assertTrue(view["ok"])
