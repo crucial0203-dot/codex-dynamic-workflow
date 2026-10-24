@@ -54,6 +54,8 @@ test('filter hides nodes without recomputing the authoritative topology', () => 
   const model = buildZCodeTimelineModel(workflow, [workflow.nodes[0], workflow.nodes[2]]);
   assert.equal(model.columns.length, 3);
   assert.deepEqual(model.columns.map((column) => column.nodes.map((item) => item.id)), [['a'], [], ['c']]);
+  assert.deepEqual(model.columns.map((column) => column.allNodeCount), [1, 1, 1]);
+  assert.equal(model.columns[1].nodes.length, 0, 'filtered stage remains represented but is not counted as visible');
   assert.deepEqual(model.edges.map((edge) => [edge.source, edge.target]), [['a', 'b'], ['b', 'c']]);
   assert.deepEqual([...model.position.keys()], ['a', 'c']);
 });
