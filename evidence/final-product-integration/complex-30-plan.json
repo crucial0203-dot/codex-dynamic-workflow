@@ -1,0 +1,479 @@
+{
+  "limits": {
+    "max_attempts_per_task": 1,
+    "max_parallel_tasks": 25
+  },
+  "tasks": [
+    {
+      "stage": "规划",
+      "depends_on": [],
+      "title": "整理目标 A",
+      "acceptance_criteria": [
+        {
+          "required": true,
+          "criterion_id": "a",
+          "description": "目标明确"
+        }
+      ],
+      "task_id": "start-a"
+    },
+    {
+      "stage": "规划",
+      "depends_on": [],
+      "title": "整理目标 B",
+      "acceptance_criteria": [
+        {
+          "required": true,
+          "criterion_id": "b",
+          "description": "目标完整"
+        }
+      ],
+      "task_id": "start-b"
+    },
+    {
+      "stage": "并行处理 01",
+      "depends_on": [
+        "start-a"
+      ],
+      "title": "并行分支 01：核对材料与条件",
+      "acceptance_criteria": [
+        {
+          "required": true,
+          "criterion_id": "branch-01",
+          "description": "分支记录完整"
+        }
+      ],
+      "task_id": "branch-01"
+    },
+    {
+      "stage": "并行处理 01",
+      "depends_on": [
+        "start-a"
+      ],
+      "title": "并行分支 02：核对材料与条件",
+      "acceptance_criteria": [
+        {
+          "required": true,
+          "criterion_id": "branch-02",
+          "description": "分支记录完整"
+        }
+      ],
+      "task_id": "branch-02"
+    },
+    {
+      "stage": "并行处理 01",
+      "depends_on": [
+        "start-a"
+      ],
+      "title": "并行分支 03：核对材料与条件",
+      "acceptance_criteria": [
+        {
+          "required": true,
+          "criterion_id": "branch-03",
+          "description": "分支记录完整"
+        }
+      ],
+      "task_id": "branch-03"
+    },
+    {
+      "stage": "并行处理 01",
+      "depends_on": [
+        "start-a"
+      ],
+      "title": "并行分支 04：核对材料与条件",
+      "acceptance_criteria": [
+        {
+          "required": true,
+          "criterion_id": "branch-04",
+          "description": "分支记录完整"
+        }
+      ],
+      "task_id": "branch-04"
+    },
+    {
+      "stage": "并行处理 01",
+      "depends_on": [
+        "start-a"
+      ],
+      "title": "并行分支 05：核对材料与条件",
+      "acceptance_criteria": [
+        {
+          "required": true,
+          "criterion_id": "branch-05",
+          "description": "分支记录完整"
+        }
+      ],
+      "task_id": "branch-05"
+    },
+    {
+      "stage": "并行处理 02",
+      "depends_on": [
+        "start-a"
+      ],
+      "title": "并行分支 06：核对材料与条件",
+      "acceptance_criteria": [
+        {
+          "required": true,
+          "criterion_id": "branch-06",
+          "description": "分支记录完整"
+        }
+      ],
+      "task_id": "branch-06"
+    },
+    {
+      "stage": "并行处理 02",
+      "depends_on": [
+        "start-a"
+      ],
+      "title": "并行分支 07：核对材料与条件",
+      "acceptance_criteria": [
+        {
+          "required": true,
+          "criterion_id": "branch-07",
+          "description": "分支记录完整"
+        }
+      ],
+      "task_id": "branch-07"
+    },
+    {
+      "stage": "并行处理 02",
+      "depends_on": [
+        "start-a"
+      ],
+      "title": "并行分支 08：核对材料与条件",
+      "acceptance_criteria": [
+        {
+          "required": true,
+          "criterion_id": "branch-08",
+          "description": "分支记录完整"
+        }
+      ],
+      "task_id": "branch-08"
+    },
+    {
+      "stage": "并行处理 02",
+      "depends_on": [
+        "start-a"
+      ],
+      "title": "并行分支 09：核对材料与条件",
+      "acceptance_criteria": [
+        {
+          "required": true,
+          "criterion_id": "branch-09",
+          "description": "分支记录完整"
+        }
+      ],
+      "task_id": "branch-09"
+    },
+    {
+      "stage": "并行处理 02",
+      "depends_on": [
+        "start-a"
+      ],
+      "title": "并行分支 10：核对材料与条件",
+      "acceptance_criteria": [
+        {
+          "required": true,
+          "criterion_id": "branch-10",
+          "description": "分支记录完整"
+        }
+      ],
+      "task_id": "branch-10"
+    },
+    {
+      "stage": "并行处理 03",
+      "depends_on": [
+        "start-a"
+      ],
+      "title": "并行分支 11：核对材料与条件",
+      "acceptance_criteria": [
+        {
+          "required": true,
+          "criterion_id": "branch-11",
+          "description": "分支记录完整"
+        }
+      ],
+      "task_id": "branch-11"
+    },
+    {
+      "stage": "并行处理 03",
+      "depends_on": [
+        "start-a"
+      ],
+      "title": "并行分支 12：核对材料与条件",
+      "acceptance_criteria": [
+        {
+          "required": true,
+          "criterion_id": "branch-12",
+          "description": "分支记录完整"
+        }
+      ],
+      "task_id": "branch-12"
+    },
+    {
+      "stage": "并行处理 03",
+      "depends_on": [
+        "start-a"
+      ],
+      "title": "并行分支 13：核对材料与条件",
+      "acceptance_criteria": [
+        {
+          "required": true,
+          "criterion_id": "branch-13",
+          "description": "分支记录完整"
+        }
+      ],
+      "task_id": "branch-13"
+    },
+    {
+      "stage": "并行处理 03",
+      "depends_on": [
+        "start-b"
+      ],
+      "title": "并行分支 14：核对材料与条件",
+      "acceptance_criteria": [
+        {
+          "required": true,
+          "criterion_id": "branch-14",
+          "description": "分支记录完整"
+        }
+      ],
+      "task_id": "branch-14"
+    },
+    {
+      "stage": "并行处理 03",
+      "depends_on": [
+        "start-b"
+      ],
+      "title": "并行分支 15：核对材料与条件",
+      "acceptance_criteria": [
+        {
+          "required": true,
+          "criterion_id": "branch-15",
+          "description": "分支记录完整"
+        }
+      ],
+      "task_id": "branch-15"
+    },
+    {
+      "stage": "并行处理 04",
+      "depends_on": [
+        "start-b"
+      ],
+      "title": "并行分支 16：核对材料与条件",
+      "acceptance_criteria": [
+        {
+          "required": true,
+          "criterion_id": "branch-16",
+          "description": "分支记录完整"
+        }
+      ],
+      "task_id": "branch-16"
+    },
+    {
+      "stage": "并行处理 04",
+      "depends_on": [
+        "start-b"
+      ],
+      "title": "并行分支 17：核对材料与条件",
+      "acceptance_criteria": [
+        {
+          "required": true,
+          "criterion_id": "branch-17",
+          "description": "分支记录完整"
+        }
+      ],
+      "task_id": "branch-17"
+    },
+    {
+      "stage": "并行处理 04",
+      "depends_on": [
+        "start-b"
+      ],
+      "title": "并行分支 18：核对材料与条件",
+      "acceptance_criteria": [
+        {
+          "required": true,
+          "criterion_id": "branch-18",
+          "description": "分支记录完整"
+        }
+      ],
+      "task_id": "branch-18"
+    },
+    {
+      "stage": "并行处理 04",
+      "depends_on": [
+        "start-b"
+      ],
+      "title": "并行分支 19：核对材料与条件",
+      "acceptance_criteria": [
+        {
+          "required": true,
+          "criterion_id": "branch-19",
+          "description": "分支记录完整"
+        }
+      ],
+      "task_id": "branch-19"
+    },
+    {
+      "stage": "并行处理 04",
+      "depends_on": [
+        "start-b"
+      ],
+      "title": "并行分支 20：核对材料与条件",
+      "acceptance_criteria": [
+        {
+          "required": true,
+          "criterion_id": "branch-20",
+          "description": "分支记录完整"
+        }
+      ],
+      "task_id": "branch-20"
+    },
+    {
+      "stage": "并行处理 05",
+      "depends_on": [
+        "start-b"
+      ],
+      "title": "并行分支 21：核对材料与条件",
+      "acceptance_criteria": [
+        {
+          "required": true,
+          "criterion_id": "branch-21",
+          "description": "分支记录完整"
+        }
+      ],
+      "task_id": "branch-21"
+    },
+    {
+      "stage": "并行处理 05",
+      "depends_on": [
+        "start-b"
+      ],
+      "title": "并行分支 22：核对材料与条件",
+      "acceptance_criteria": [
+        {
+          "required": true,
+          "criterion_id": "branch-22",
+          "description": "分支记录完整"
+        }
+      ],
+      "task_id": "branch-22"
+    },
+    {
+      "stage": "并行处理 05",
+      "depends_on": [
+        "start-b"
+      ],
+      "title": "并行分支 23：核对材料与条件",
+      "acceptance_criteria": [
+        {
+          "required": true,
+          "criterion_id": "branch-23",
+          "description": "分支记录完整"
+        }
+      ],
+      "task_id": "branch-23"
+    },
+    {
+      "stage": "并行处理 05",
+      "depends_on": [
+        "start-b"
+      ],
+      "title": "并行分支 24：核对材料与条件",
+      "acceptance_criteria": [
+        {
+          "required": true,
+          "criterion_id": "branch-24",
+          "description": "分支记录完整"
+        }
+      ],
+      "task_id": "branch-24"
+    },
+    {
+      "stage": "并行处理 05",
+      "depends_on": [
+        "start-b"
+      ],
+      "title": "并行分支 25：核对材料与条件",
+      "acceptance_criteria": [
+        {
+          "required": true,
+          "criterion_id": "branch-25",
+          "description": "分支记录完整"
+        }
+      ],
+      "task_id": "branch-25"
+    },
+    {
+      "stage": "汇合验收",
+      "depends_on": [
+        "branch-01",
+        "branch-02",
+        "branch-03",
+        "branch-04",
+        "branch-05",
+        "branch-06",
+        "branch-07",
+        "branch-08",
+        "branch-09",
+        "branch-10",
+        "branch-11",
+        "branch-12",
+        "branch-13"
+      ],
+      "title": "汇总第一组分支",
+      "acceptance_criteria": [
+        {
+          "required": true,
+          "criterion_id": "merge-a",
+          "description": "第一组合并"
+        }
+      ],
+      "task_id": "merge-a"
+    },
+    {
+      "stage": "汇合验收",
+      "depends_on": [
+        "branch-14",
+        "branch-15",
+        "branch-16",
+        "branch-17",
+        "branch-18",
+        "branch-19",
+        "branch-20",
+        "branch-21",
+        "branch-22",
+        "branch-23",
+        "branch-24",
+        "branch-25"
+      ],
+      "title": "汇总第二组分支",
+      "acceptance_criteria": [
+        {
+          "required": true,
+          "criterion_id": "merge-b",
+          "description": "第二组合并"
+        }
+      ],
+      "task_id": "merge-b"
+    },
+    {
+      "stage": "最终交付",
+      "depends_on": [
+        "merge-a",
+        "merge-b"
+      ],
+      "title": "综合复核并交付",
+      "acceptance_criteria": [
+        {
+          "required": true,
+          "criterion_id": "final",
+          "description": "最终完成"
+        }
+      ],
+      "task_id": "final"
+    }
+  ],
+  "objective": "隔离验收：30 节点 DAG（25 并行分支、两组汇合）"
+}

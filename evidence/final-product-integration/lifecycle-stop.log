@@ -1,0 +1,11 @@
+{
+  "status": "stopped",
+  "run_id": "6c62db48-74fb-4164-85df-19925e49d126",
+  "controller_pid": 33160,
+  "edge_windows_terminated": false,
+  "receipt": {
+    "ok": true,
+    "status": "shutdown_accepted",
+    "run_id": "6c62db48-74fb-4164-85df-19925e49d126"
+  }
+}

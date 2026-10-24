@@ -1,0 +1,18 @@
+{
+  "status": "service_ready",
+  "browser_launch": "requested",
+  "mode": "browser-tab",
+  "run_id": "6c62db48-74fb-4164-85df-19925e49d126",
+  "url": "http://127.0.0.1:53621/?run_id=6c62db48-74fb-4164-85df-19925e49d126",
+  "controller_pid": 91500,
+  "browser_launcher_pid": 55740,
+  "health_check": {
+    "ok": true,
+    "run_id": "6c62db48-74fb-4164-85df-19925e49d126",
+    "revision": 1,
+    "pid": 91500,
+    "mutex": "owned",
+    "snapshot_status": "idempotent"
+  },
+  "run_dir": "D:\\study\\workflow-ui-delivery\\v5-open-source-ui-port-20261024\\runs\\daily-20261024-211119-246316"
+}

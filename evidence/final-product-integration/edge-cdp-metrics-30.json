@@ -1,0 +1,125 @@
+{
+  "url": "http://127.0.0.1:54414/?run_id=6c62db48-74fb-4164-85df-19925e49d126",
+  "expectedNodes": 30,
+  "startedAt": "2026-10-24T13:16:58.334Z",
+  "views": {
+    "wide": {
+      "viewport": [
+        1536,
+        900
+      ],
+      "navigationToReadyMs": 658,
+      "domContentLoadedMs": 154.30000001192093,
+      "loadEventMs": 430,
+      "paint": [
+        {
+          "name": "first-paint",
+          "startTime": 104
+        },
+        {
+          "name": "first-contentful-paint",
+          "startTime": 392
+        }
+      ],
+      "textHasCount": true,
+      "timelineScroll": [
+        {
+          "scrollWidth": 1392,
+          "clientWidth": 1392,
+          "scrollHeight": 3098,
+          "clientHeight": 585
+        }
+      ],
+      "dagRenderMs": 451,
+      "graph": {
+        "nodes": 30,
+        "edges": 52
+      },
+      "nodeSelectMs": 118,
+      "nodeSelected": true,
+      "viewSwitchMs": 112
+    },
+    "medium": {
+      "viewport": [
+        1024,
+        768
+      ],
+      "navigationToReadyMs": 546,
+      "domContentLoadedMs": 120,
+      "loadEventMs": 366,
+      "paint": [
+        {
+          "name": "first-paint",
+          "startTime": 104
+        },
+        {
+          "name": "first-contentful-paint",
+          "startTime": 336
+        }
+      ],
+      "textHasCount": true,
+      "timelineScroll": [
+        {
+          "scrollWidth": 892,
+          "clientWidth": 892,
+          "scrollHeight": 3098,
+          "clientHeight": 499
+        }
+      ],
+      "dagRenderMs": 332,
+      "graph": {
+        "nodes": 30,
+        "edges": 52
+      },
+      "nodeSelectMs": 111,
+      "nodeSelected": true,
+      "viewSwitchMs": 109
+    },
+    "narrow": {
+      "viewport": [
+        390,
+        844
+      ],
+      "navigationToReadyMs": 521,
+      "domContentLoadedMs": 125.5,
+      "loadEventMs": 361.69999998807907,
+      "paint": [
+        {
+          "name": "first-paint",
+          "startTime": 112
+        },
+        {
+          "name": "first-contentful-paint",
+          "startTime": 328
+        }
+      ],
+      "textHasCount": true,
+      "timelineScroll": [
+        {
+          "scrollWidth": 752,
+          "clientWidth": 298,
+          "scrollHeight": 3098,
+          "clientHeight": 490
+        }
+      ],
+      "dagRenderMs": 279,
+      "graph": {
+        "nodes": 30,
+        "edges": 52
+      },
+      "nodeSelectMs": 117,
+      "nodeSelected": true,
+      "viewSwitchMs": 120
+    }
+  },
+  "screenshots": [
+    "timeline-30-wide-dark.png",
+    "dag-30-wide-dark.png",
+    "timeline-30-wide-light.png",
+    "timeline-30-medium-dark.png",
+    "dag-30-medium-dark.png",
+    "timeline-30-narrow-dark.png",
+    "dag-30-narrow-dark.png"
+  ],
+  "finishedAt": "2026-10-24T13:17:02.838Z"
+}

@@ -1,0 +1,23 @@
+{
+  "baseline_sha256": "1670DA9B87BBEF8957FAFEDDE44C64B13985CA8AA0BB259541F3D9B6E04DDDB9",
+  "files_in_baseline": 708,
+  "compared": 708,
+  "missing": 0,
+  "protected_files": 275,
+  "protected_changed": 0,
+  "historical_run_files": 285,
+  "historical_run_changed": 1,
+  "historical_run_changed_paths": [
+    "runs/daily-20261024-151648-378189/controller-process.json"
+  ],
+  "v54_files": 148,
+  "v54_changed": 2,
+  "v54_changed_paths": [
+    "controller/service.py",
+    "tests/test_controller.py"
+  ],
+  "branch": "fix/final-product-integration",
+  "base_commit": "978b4a6987e5b2ef5801d04fbd4c81a02d3d9fe8",
+  "main": "d4343912c49d4d8552d624e302d470c5c49b7de8",
+  "stable_tag": "a853556bb90ec83498b54219b2ce0a38a424c929"
+}

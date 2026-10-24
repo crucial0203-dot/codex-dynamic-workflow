@@ -65,12 +65,15 @@ class HandlerAuthenticationTests(unittest.TestCase):
             connection.close()
 
     def test_http_get_requires_exact_cookie_or_bearer(self):
+        cookie_name = f"v5_session_{self.port}"
         self.assertEqual(self.request("GET", "/view")[0], 401)
-        self.assertEqual(self.request("GET", "/view", {"Cookie": "other_v5_session=test-secret"})[0], 401)
-        self.assertEqual(self.request("GET", "/view", {"Cookie": "v5_session=test-secret-extra"})[0], 401)
-        self.assertEqual(self.request("GET", "/view", {"Cookie": "v5_session=é"})[0], 401)
-        self.assertEqual(self.request("GET", "/view", {"Cookie": "v5_session=wrong; other_v5_session=test-secret"})[0], 401)
-        status, payload = self.request("GET", "/view", {"Cookie": "theme=dark; v5_session=test-secret; other=1"})
+        self.assertEqual(self.request("GET", "/view", {"Cookie": f"other_{cookie_name}=test-secret"})[0], 401)
+        self.assertEqual(self.request("GET", "/view", {"Cookie": f"{cookie_name}=test-secret-extra"})[0], 401)
+        self.assertEqual(self.request("GET", "/view", {"Cookie": f"{cookie_name}=é"})[0], 401)
+        self.assertEqual(self.request("GET", "/view", {"Cookie": f"{cookie_name}=wrong; other_{cookie_name}=test-secret"})[0], 401)
+        self.assertEqual(self.request("GET", "/view", {"Cookie": "v5_session=test-secret"})[0], 401)
+        self.assertEqual(self.request("GET", "/view", {"Cookie": f"v5_session_{self.port + 1}=test-secret"})[0], 401)
+        status, payload = self.request("GET", "/view", {"Cookie": f"theme=dark; {cookie_name}=test-secret; other=1"})
         self.assertEqual(status, 200)
         self.assertEqual(json.loads(payload)["runId"], "test-run")
         status, payload = self.request("GET", "/health", {"Authorization": "Bearer test-secret"})
@@ -79,12 +82,13 @@ class HandlerAuthenticationTests(unittest.TestCase):
         self.assertEqual(self.request("GET", "/health", {"Authorization": "Bearer test-secret-extra"})[0], 401)
 
     def test_http_write_route_keeps_cookie_auth_and_origin_gate(self):
+        cookie_name = f"v5_session_{self.port}"
         body = json.dumps({"request_id": "req-1", "kind": "plan", "outcome": "closed", "payload": {}})
-        headers = {"Cookie": "v5_session=test-secret", "Origin": f"http://127.0.0.1:{self.port}", "Content-Type": "application/json"}
+        headers = {"Cookie": f"{cookie_name}=test-secret", "Origin": f"http://127.0.0.1:{self.port}", "Content-Type": "application/json"}
         status, _ = self.request("POST", "/interaction", headers, body)
         self.assertEqual(status, 200)
         self.interaction.assert_called_once()
-        bad_cookie_headers = {**headers, "Cookie": "other_v5_session=test-secret"}
+        bad_cookie_headers = {**headers, "Cookie": f"other_{cookie_name}=test-secret"}
         self.assertEqual(self.request("POST", "/interaction", bad_cookie_headers, body)[0], 401)
         bad_origin_headers = {**headers, "Origin": "http://127.0.0.1:1"}
         self.assertEqual(self.request("POST", "/interaction", bad_origin_headers, body)[0], 403)

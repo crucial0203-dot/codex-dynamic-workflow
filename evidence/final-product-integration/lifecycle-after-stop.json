@@ -1,0 +1,20 @@
+{
+  "snapshot_sha256": "27D5925DC901F6A9E42C7263E5EC3800A51A23A60A10AE07711DAF1528C26BCC",
+  "plan_version": 1,
+  "approval_status": "pending",
+  "approval_id": "6f52c5ac-1163-430f-8956-6bd9e8c2b00e",
+  "revision": 1,
+  "stop_elapsed_ms": 699.5,
+  "state_sha256": "27D5925DC901F6A9E42C7263E5EC3800A51A23A60A10AE07711DAF1528C26BCC",
+  "run_id": "6c62db48-74fb-4164-85df-19925e49d126",
+  "task_statuses": [
+    {
+      "status": "等待依赖",
+      "count": 28
+    },
+    {
+      "status": "就绪",
+      "count": 2
+    }
+  ]
+}

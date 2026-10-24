@@ -636,9 +636,10 @@ class Handler(BaseHTTPRequestHandler):
             f"Bearer {token}".encode("utf-8"),
         )
         cookie_auth = False
+        session_cookie = f"v5_session_{self.server.server_address[1]}"
         for pair in self.headers.get("Cookie", "").split(";"):
             name, sep, value = pair.strip().partition("=")
-            if sep and name == "v5_session" and secrets.compare_digest(value.encode("utf-8"), token_bytes):
+            if sep and name == session_cookie and secrets.compare_digest(value.encode("utf-8"), token_bytes):
                 cookie_auth = True
                 break
         return auth or cookie_auth
@@ -673,7 +674,8 @@ class Handler(BaseHTTPRequestHandler):
             self.send_header("Content-Length", str(len(payload)))
             self.send_header("Cache-Control", "no-store")
             if path == "/":
-                self.send_header("Set-Cookie", f"v5_session={self.server.controller.token}; HttpOnly; SameSite=Strict; Path=/; Max-Age=3600")
+                session_cookie = f"v5_session_{self.server.server_address[1]}"
+                self.send_header("Set-Cookie", f"{session_cookie}={self.server.controller.token}; HttpOnly; SameSite=Strict; Path=/; Max-Age=3600")
             self.end_headers(); self.wfile.write(payload); return
         if not self._auth():
             self._send(401, {"error": "unauthorized"}); return

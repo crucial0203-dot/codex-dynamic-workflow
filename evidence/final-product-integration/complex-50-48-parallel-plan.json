@@ -1,0 +1,804 @@
+{
+  "objective": "隔离视觉与性能验收：50 节点、48 路并行并汇合 DAG",
+  "tasks": [
+    {
+      "depends_on": [],
+      "acceptance_criteria": [
+        {
+          "description": "测试图已准备",
+          "criterion_id": "root",
+          "required": true
+        }
+      ],
+      "stage": "准备",
+      "title": "准备：48 个独立并行分支",
+      "task_id": "root"
+    },
+    {
+      "depends_on": [
+        "root"
+      ],
+      "acceptance_criteria": [
+        {
+          "description": "只读分支记录",
+          "criterion_id": "branch-01",
+          "required": true
+        }
+      ],
+      "stage": "48 路并行",
+      "title": "并行分支 01：进行只读核对与记录",
+      "task_id": "branch-01"
+    },
+    {
+      "depends_on": [
+        "root"
+      ],
+      "acceptance_criteria": [
+        {
+          "description": "只读分支记录",
+          "criterion_id": "branch-02",
+          "required": true
+        }
+      ],
+      "stage": "48 路并行",
+      "title": "并行分支 02：进行只读核对与记录",
+      "task_id": "branch-02"
+    },
+    {
+      "depends_on": [
+        "root"
+      ],
+      "acceptance_criteria": [
+        {
+          "description": "只读分支记录",
+          "criterion_id": "branch-03",
+          "required": true
+        }
+      ],
+      "stage": "48 路并行",
+      "title": "并行分支 03：进行只读核对与记录",
+      "task_id": "branch-03"
+    },
+    {
+      "depends_on": [
+        "root"
+      ],
+      "acceptance_criteria": [
+        {
+          "description": "只读分支记录",
+          "criterion_id": "branch-04",
+          "required": true
+        }
+      ],
+      "stage": "48 路并行",
+      "title": "并行分支 04：进行只读核对与记录",
+      "task_id": "branch-04"
+    },
+    {
+      "depends_on": [
+        "root"
+      ],
+      "acceptance_criteria": [
+        {
+          "description": "只读分支记录",
+          "criterion_id": "branch-05",
+          "required": true
+        }
+      ],
+      "stage": "48 路并行",
+      "title": "并行分支 05：进行只读核对与记录",
+      "task_id": "branch-05"
+    },
+    {
+      "depends_on": [
+        "root"
+      ],
+      "acceptance_criteria": [
+        {
+          "description": "只读分支记录",
+          "criterion_id": "branch-06",
+          "required": true
+        }
+      ],
+      "stage": "48 路并行",
+      "title": "并行分支 06：进行只读核对与记录",
+      "task_id": "branch-06"
+    },
+    {
+      "depends_on": [
+        "root"
+      ],
+      "acceptance_criteria": [
+        {
+          "description": "只读分支记录",
+          "criterion_id": "branch-07",
+          "required": true
+        }
+      ],
+      "stage": "48 路并行",
+      "title": "并行分支 07：进行只读核对与记录",
+      "task_id": "branch-07"
+    },
+    {
+      "depends_on": [
+        "root"
+      ],
+      "acceptance_criteria": [
+        {
+          "description": "只读分支记录",
+          "criterion_id": "branch-08",
+          "required": true
+        }
+      ],
+      "stage": "48 路并行",
+      "title": "并行分支 08：进行只读核对与记录",
+      "task_id": "branch-08"
+    },
+    {
+      "depends_on": [
+        "root"
+      ],
+      "acceptance_criteria": [
+        {
+          "description": "只读分支记录",
+          "criterion_id": "branch-09",
+          "required": true
+        }
+      ],
+      "stage": "48 路并行",
+      "title": "并行分支 09：进行只读核对与记录",
+      "task_id": "branch-09"
+    },
+    {
+      "depends_on": [
+        "root"
+      ],
+      "acceptance_criteria": [
+        {
+          "description": "只读分支记录",
+          "criterion_id": "branch-10",
+          "required": true
+        }
+      ],
+      "stage": "48 路并行",
+      "title": "并行分支 10：进行只读核对与记录",
+      "task_id": "branch-10"
+    },
+    {
+      "depends_on": [
+        "root"
+      ],
+      "acceptance_criteria": [
+        {
+          "description": "只读分支记录",
+          "criterion_id": "branch-11",
+          "required": true
+        }
+      ],
+      "stage": "48 路并行",
+      "title": "并行分支 11：进行只读核对与记录",
+      "task_id": "branch-11"
+    },
+    {
+      "depends_on": [
+        "root"
+      ],
+      "acceptance_criteria": [
+        {
+          "description": "只读分支记录",
+          "criterion_id": "branch-12",
+          "required": true
+        }
+      ],
+      "stage": "48 路并行",
+      "title": "并行分支 12：进行只读核对与记录",
+      "task_id": "branch-12"
+    },
+    {
+      "depends_on": [
+        "root"
+      ],
+      "acceptance_criteria": [
+        {
+          "description": "只读分支记录",
+          "criterion_id": "branch-13",
+          "required": true
+        }
+      ],
+      "stage": "48 路并行",
+      "title": "并行分支 13：进行只读核对与记录",
+      "task_id": "branch-13"
+    },
+    {
+      "depends_on": [
+        "root"
+      ],
+      "acceptance_criteria": [
+        {
+          "description": "只读分支记录",
+          "criterion_id": "branch-14",
+          "required": true
+        }
+      ],
+      "stage": "48 路并行",
+      "title": "并行分支 14：进行只读核对与记录",
+      "task_id": "branch-14"
+    },
+    {
+      "depends_on": [
+        "root"
+      ],
+      "acceptance_criteria": [
+        {
+          "description": "只读分支记录",
+          "criterion_id": "branch-15",
+          "required": true
+        }
+      ],
+      "stage": "48 路并行",
+      "title": "并行分支 15：进行只读核对与记录",
+      "task_id": "branch-15"
+    },
+    {
+      "depends_on": [
+        "root"
+      ],
+      "acceptance_criteria": [
+        {
+          "description": "只读分支记录",
+          "criterion_id": "branch-16",
+          "required": true
+        }
+      ],
+      "stage": "48 路并行",
+      "title": "并行分支 16：进行只读核对与记录",
+      "task_id": "branch-16"
+    },
+    {
+      "depends_on": [
+        "root"
+      ],
+      "acceptance_criteria": [
+        {
+          "description": "只读分支记录",
+          "criterion_id": "branch-17",
+          "required": true
+        }
+      ],
+      "stage": "48 路并行",
+      "title": "并行分支 17：进行只读核对与记录",
+      "task_id": "branch-17"
+    },
+    {
+      "depends_on": [
+        "root"
+      ],
+      "acceptance_criteria": [
+        {
+          "description": "只读分支记录",
+          "criterion_id": "branch-18",
+          "required": true
+        }
+      ],
+      "stage": "48 路并行",
+      "title": "并行分支 18：进行只读核对与记录",
+      "task_id": "branch-18"
+    },
+    {
+      "depends_on": [
+        "root"
+      ],
+      "acceptance_criteria": [
+        {
+          "description": "只读分支记录",
+          "criterion_id": "branch-19",
+          "required": true
+        }
+      ],
+      "stage": "48 路并行",
+      "title": "并行分支 19：进行只读核对与记录",
+      "task_id": "branch-19"
+    },
+    {
+      "depends_on": [
+        "root"
+      ],
+      "acceptance_criteria": [
+        {
+          "description": "只读分支记录",
+          "criterion_id": "branch-20",
+          "required": true
+        }
+      ],
+      "stage": "48 路并行",
+      "title": "并行分支 20：进行只读核对与记录",
+      "task_id": "branch-20"
+    },
+    {
+      "depends_on": [
+        "root"
+      ],
+      "acceptance_criteria": [
+        {
+          "description": "只读分支记录",
+          "criterion_id": "branch-21",
+          "required": true
+        }
+      ],
+      "stage": "48 路并行",
+      "title": "并行分支 21：进行只读核对与记录",
+      "task_id": "branch-21"
+    },
+    {
+      "depends_on": [
+        "root"
+      ],
+      "acceptance_criteria": [
+        {
+          "description": "只读分支记录",
+          "criterion_id": "branch-22",
+          "required": true
+        }
+      ],
+      "stage": "48 路并行",
+      "title": "并行分支 22：进行只读核对与记录",
+      "task_id": "branch-22"
+    },
+    {
+      "depends_on": [
+        "root"
+      ],
+      "acceptance_criteria": [
+        {
+          "description": "只读分支记录",
+          "criterion_id": "branch-23",
+          "required": true
+        }
+      ],
+      "stage": "48 路并行",
+      "title": "并行分支 23：进行只读核对与记录",
+      "task_id": "branch-23"
+    },
+    {
+      "depends_on": [
+        "root"
+      ],
+      "acceptance_criteria": [
+        {
+          "description": "只读分支记录",
+          "criterion_id": "branch-24",
+          "required": true
+        }
+      ],
+      "stage": "48 路并行",
+      "title": "并行分支 24：进行只读核对与记录",
+      "task_id": "branch-24"
+    },
+    {
+      "depends_on": [
+        "root"
+      ],
+      "acceptance_criteria": [
+        {
+          "description": "只读分支记录",
+          "criterion_id": "branch-25",
+          "required": true
+        }
+      ],
+      "stage": "48 路并行",
+      "title": "并行分支 25：进行只读核对与记录",
+      "task_id": "branch-25"
+    },
+    {
+      "depends_on": [
+        "root"
+      ],
+      "acceptance_criteria": [
+        {
+          "description": "只读分支记录",
+          "criterion_id": "branch-26",
+          "required": true
+        }
+      ],
+      "stage": "48 路并行",
+      "title": "并行分支 26：进行只读核对与记录",
+      "task_id": "branch-26"
+    },
+    {
+      "depends_on": [
+        "root"
+      ],
+      "acceptance_criteria": [
+        {
+          "description": "只读分支记录",
+          "criterion_id": "branch-27",
+          "required": true
+        }
+      ],
+      "stage": "48 路并行",
+      "title": "并行分支 27：进行只读核对与记录",
+      "task_id": "branch-27"
+    },
+    {
+      "depends_on": [
+        "root"
+      ],
+      "acceptance_criteria": [
+        {
+          "description": "只读分支记录",
+          "criterion_id": "branch-28",
+          "required": true
+        }
+      ],
+      "stage": "48 路并行",
+      "title": "并行分支 28：进行只读核对与记录",
+      "task_id": "branch-28"
+    },
+    {
+      "depends_on": [
+        "root"
+      ],
+      "acceptance_criteria": [
+        {
+          "description": "只读分支记录",
+          "criterion_id": "branch-29",
+          "required": true
+        }
+      ],
+      "stage": "48 路并行",
+      "title": "并行分支 29：进行只读核对与记录",
+      "task_id": "branch-29"
+    },
+    {
+      "depends_on": [
+        "root"
+      ],
+      "acceptance_criteria": [
+        {
+          "description": "只读分支记录",
+          "criterion_id": "branch-30",
+          "required": true
+        }
+      ],
+      "stage": "48 路并行",
+      "title": "并行分支 30：进行只读核对与记录",
+      "task_id": "branch-30"
+    },
+    {
+      "depends_on": [
+        "root"
+      ],
+      "acceptance_criteria": [
+        {
+          "description": "只读分支记录",
+          "criterion_id": "branch-31",
+          "required": true
+        }
+      ],
+      "stage": "48 路并行",
+      "title": "并行分支 31：进行只读核对与记录",
+      "task_id": "branch-31"
+    },
+    {
+      "depends_on": [
+        "root"
+      ],
+      "acceptance_criteria": [
+        {
+          "description": "只读分支记录",
+          "criterion_id": "branch-32",
+          "required": true
+        }
+      ],
+      "stage": "48 路并行",
+      "title": "并行分支 32：进行只读核对与记录",
+      "task_id": "branch-32"
+    },
+    {
+      "depends_on": [
+        "root"
+      ],
+      "acceptance_criteria": [
+        {
+          "description": "只读分支记录",
+          "criterion_id": "branch-33",
+          "required": true
+        }
+      ],
+      "stage": "48 路并行",
+      "title": "并行分支 33：进行只读核对与记录",
+      "task_id": "branch-33"
+    },
+    {
+      "depends_on": [
+        "root"
+      ],
+      "acceptance_criteria": [
+        {
+          "description": "只读分支记录",
+          "criterion_id": "branch-34",
+          "required": true
+        }
+      ],
+      "stage": "48 路并行",
+      "title": "并行分支 34：进行只读核对与记录",
+      "task_id": "branch-34"
+    },
+    {
+      "depends_on": [
+        "root"
+      ],
+      "acceptance_criteria": [
+        {
+          "description": "只读分支记录",
+          "criterion_id": "branch-35",
+          "required": true
+        }
+      ],
+      "stage": "48 路并行",
+      "title": "并行分支 35：进行只读核对与记录",
+      "task_id": "branch-35"
+    },
+    {
+      "depends_on": [
+        "root"
+      ],
+      "acceptance_criteria": [
+        {
+          "description": "只读分支记录",
+          "criterion_id": "branch-36",
+          "required": true
+        }
+      ],
+      "stage": "48 路并行",
+      "title": "并行分支 36：进行只读核对与记录",
+      "task_id": "branch-36"
+    },
+    {
+      "depends_on": [
+        "root"
+      ],
+      "acceptance_criteria": [
+        {
+          "description": "只读分支记录",
+          "criterion_id": "branch-37",
+          "required": true
+        }
+      ],
+      "stage": "48 路并行",
+      "title": "并行分支 37：进行只读核对与记录",
+      "task_id": "branch-37"
+    },
+    {
+      "depends_on": [
+        "root"
+      ],
+      "acceptance_criteria": [
+        {
+          "description": "只读分支记录",
+          "criterion_id": "branch-38",
+          "required": true
+        }
+      ],
+      "stage": "48 路并行",
+      "title": "并行分支 38：进行只读核对与记录",
+      "task_id": "branch-38"
+    },
+    {
+      "depends_on": [
+        "root"
+      ],
+      "acceptance_criteria": [
+        {
+          "description": "只读分支记录",
+          "criterion_id": "branch-39",
+          "required": true
+        }
+      ],
+      "stage": "48 路并行",
+      "title": "并行分支 39：进行只读核对与记录",
+      "task_id": "branch-39"
+    },
+    {
+      "depends_on": [
+        "root"
+      ],
+      "acceptance_criteria": [
+        {
+          "description": "只读分支记录",
+          "criterion_id": "branch-40",
+          "required": true
+        }
+      ],
+      "stage": "48 路并行",
+      "title": "并行分支 40：进行只读核对与记录",
+      "task_id": "branch-40"
+    },
+    {
+      "depends_on": [
+        "root"
+      ],
+      "acceptance_criteria": [
+        {
+          "description": "只读分支记录",
+          "criterion_id": "branch-41",
+          "required": true
+        }
+      ],
+      "stage": "48 路并行",
+      "title": "并行分支 41：进行只读核对与记录",
+      "task_id": "branch-41"
+    },
+    {
+      "depends_on": [
+        "root"
+      ],
+      "acceptance_criteria": [
+        {
+          "description": "只读分支记录",
+          "criterion_id": "branch-42",
+          "required": true
+        }
+      ],
+      "stage": "48 路并行",
+      "title": "并行分支 42：进行只读核对与记录",
+      "task_id": "branch-42"
+    },
+    {
+      "depends_on": [
+        "root"
+      ],
+      "acceptance_criteria": [
+        {
+          "description": "只读分支记录",
+          "criterion_id": "branch-43",
+          "required": true
+        }
+      ],
+      "stage": "48 路并行",
+      "title": "并行分支 43：进行只读核对与记录",
+      "task_id": "branch-43"
+    },
+    {
+      "depends_on": [
+        "root"
+      ],
+      "acceptance_criteria": [
+        {
+          "description": "只读分支记录",
+          "criterion_id": "branch-44",
+          "required": true
+        }
+      ],
+      "stage": "48 路并行",
+      "title": "并行分支 44：进行只读核对与记录",
+      "task_id": "branch-44"
+    },
+    {
+      "depends_on": [
+        "root"
+      ],
+      "acceptance_criteria": [
+        {
+          "description": "只读分支记录",
+          "criterion_id": "branch-45",
+          "required": true
+        }
+      ],
+      "stage": "48 路并行",
+      "title": "并行分支 45：进行只读核对与记录",
+      "task_id": "branch-45"
+    },
+    {
+      "depends_on": [
+        "root"
+      ],
+      "acceptance_criteria": [
+        {
+          "description": "只读分支记录",
+          "criterion_id": "branch-46",
+          "required": true
+        }
+      ],
+      "stage": "48 路并行",
+      "title": "并行分支 46：进行只读核对与记录",
+      "task_id": "branch-46"
+    },
+    {
+      "depends_on": [
+        "root"
+      ],
+      "acceptance_criteria": [
+        {
+          "description": "只读分支记录",
+          "criterion_id": "branch-47",
+          "required": true
+        }
+      ],
+      "stage": "48 路并行",
+      "title": "并行分支 47：进行只读核对与记录",
+      "task_id": "branch-47"
+    },
+    {
+      "depends_on": [
+        "root"
+      ],
+      "acceptance_criteria": [
+        {
+          "description": "只读分支记录",
+          "criterion_id": "branch-48",
+          "required": true
+        }
+      ],
+      "stage": "48 路并行",
+      "title": "并行分支 48：进行只读核对与记录",
+      "task_id": "branch-48"
+    },
+    {
+      "depends_on": [
+        "branch-01",
+        "branch-02",
+        "branch-03",
+        "branch-04",
+        "branch-05",
+        "branch-06",
+        "branch-07",
+        "branch-08",
+        "branch-09",
+        "branch-10",
+        "branch-11",
+        "branch-12",
+        "branch-13",
+        "branch-14",
+        "branch-15",
+        "branch-16",
+        "branch-17",
+        "branch-18",
+        "branch-19",
+        "branch-20",
+        "branch-21",
+        "branch-22",
+        "branch-23",
+        "branch-24",
+        "branch-25",
+        "branch-26",
+        "branch-27",
+        "branch-28",
+        "branch-29",
+        "branch-30",
+        "branch-31",
+        "branch-32",
+        "branch-33",
+        "branch-34",
+        "branch-35",
+        "branch-36",
+        "branch-37",
+        "branch-38",
+        "branch-39",
+        "branch-40",
+        "branch-41",
+        "branch-42",
+        "branch-43",
+        "branch-44",
+        "branch-45",
+        "branch-46",
+        "branch-47",
+        "branch-48"
+      ],
+      "acceptance_criteria": [
+        {
+          "description": "汇合拓扑可见",
+          "criterion_id": "merge",
+          "required": true
+        }
+      ],
+      "stage": "汇合",
+      "title": "汇合：整理 48 路分支结果",
+      "task_id": "merge"
+    }
+  ],
+  "limits": {
+    "max_attempts_per_task": 1,
+    "max_parallel_tasks": 48
+  }
+}

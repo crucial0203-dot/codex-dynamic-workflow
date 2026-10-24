@@ -1,0 +1,153 @@
+{
+  "startedAt": "2026-10-24T13:19:11.426Z",
+  "durationSeconds": 60,
+  "intervalSeconds": 5,
+  "samples": [
+    {
+      "at": "2026-10-24T13:19:11.496Z",
+      "taskDuration": 0.000296,
+      "scriptDuration": 0,
+      "jsHeapUsedBytes": 36305444,
+      "domNodes": 2209,
+      "controllerConnected": true,
+      "revision": "1",
+      "graphNodes": 0,
+      "graphEdges": 0,
+      "edgeProcessCpuSeconds": 144.73918299999994
+    },
+    {
+      "at": "2026-10-24T13:19:16.541Z",
+      "taskDuration": 0.076293,
+      "scriptDuration": 0.022817,
+      "jsHeapUsedBytes": 37055112,
+      "domNodes": 2209,
+      "controllerConnected": true,
+      "revision": "1",
+      "graphNodes": 0,
+      "graphEdges": 0,
+      "edgeProcessCpuSeconds": 145.65948099999997
+    },
+    {
+      "at": "2026-10-24T13:19:21.572Z",
+      "taskDuration": 0.133893,
+      "scriptDuration": 0.039776,
+      "jsHeapUsedBytes": 37142560,
+      "domNodes": 2209,
+      "controllerConnected": true,
+      "revision": "1",
+      "graphNodes": 0,
+      "graphEdges": 0,
+      "edgeProcessCpuSeconds": 147.92661000000004
+    },
+    {
+      "at": "2026-10-24T13:19:26.615Z",
+      "taskDuration": 0.186556,
+      "scriptDuration": 0.053776,
+      "jsHeapUsedBytes": 37201572,
+      "domNodes": 2209,
+      "controllerConnected": true,
+      "revision": "1",
+      "graphNodes": 0,
+      "graphEdges": 0,
+      "edgeProcessCpuSeconds": 148.237485
+    },
+    {
+      "at": "2026-10-24T13:19:31.651Z",
+      "taskDuration": 0.244018,
+      "scriptDuration": 0.070591,
+      "jsHeapUsedBytes": 37279412,
+      "domNodes": 2209,
+      "controllerConnected": true,
+      "revision": "1",
+      "graphNodes": 0,
+      "graphEdges": 0,
+      "edgeProcessCpuSeconds": 143.934918
+    },
+    {
+      "at": "2026-10-24T13:19:36.695Z",
+      "taskDuration": 0.318285,
+      "scriptDuration": 0.090446,
+      "jsHeapUsedBytes": 37518248,
+      "domNodes": 2209,
+      "controllerConnected": true,
+      "revision": "1",
+      "graphNodes": 0,
+      "graphEdges": 0,
+      "edgeProcessCpuSeconds": 131.47039800000002
+    },
+    {
+      "at": "2026-10-24T13:19:41.731Z",
+      "taskDuration": 0.393284,
+      "scriptDuration": 0.113538,
+      "jsHeapUsedBytes": 37438988,
+      "domNodes": 2209,
+      "controllerConnected": true,
+      "revision": "1",
+      "graphNodes": 0,
+      "graphEdges": 0,
+      "edgeProcessCpuSeconds": 135.423939
+    },
+    {
+      "at": "2026-10-24T13:19:46.769Z",
+      "taskDuration": 0.445271,
+      "scriptDuration": 0.1285,
+      "jsHeapUsedBytes": 37521172,
+      "domNodes": 2209,
+      "controllerConnected": true,
+      "revision": "1",
+      "graphNodes": 0,
+      "graphEdges": 0,
+      "edgeProcessCpuSeconds": 138.12277899999995
+    },
+    {
+      "at": "2026-10-24T13:19:52.127Z",
+      "taskDuration": 0.507644,
+      "scriptDuration": 0.145916,
+      "jsHeapUsedBytes": 37229736,
+      "domNodes": 2209,
+      "controllerConnected": true,
+      "revision": "1",
+      "graphNodes": 0,
+      "graphEdges": 0,
+      "edgeProcessCpuSeconds": 138.44555299999996
+    },
+    {
+      "at": "2026-10-24T13:19:57.159Z",
+      "taskDuration": 0.622044,
+      "scriptDuration": 0.178521,
+      "jsHeapUsedBytes": 37664008,
+      "domNodes": 2209,
+      "controllerConnected": true,
+      "revision": "1",
+      "graphNodes": 0,
+      "graphEdges": 0,
+      "edgeProcessCpuSeconds": 138.763833
+    },
+    {
+      "at": "2026-10-24T13:20:02.184Z",
+      "taskDuration": 0.679258,
+      "scriptDuration": 0.196241,
+      "jsHeapUsedBytes": 37714348,
+      "domNodes": 2209,
+      "controllerConnected": true,
+      "revision": "1",
+      "graphNodes": 0,
+      "graphEdges": 0,
+      "edgeProcessCpuSeconds": 139.04729500000002
+    },
+    {
+      "at": "2026-10-24T13:20:07.221Z",
+      "taskDuration": 0.732924,
+      "scriptDuration": 0.210754,
+      "jsHeapUsedBytes": 37795532,
+      "domNodes": 2209,
+      "controllerConnected": true,
+      "revision": "1",
+      "graphNodes": 0,
+      "graphEdges": 0,
+      "edgeProcessCpuSeconds": 139.01848999999999
+    }
+  ],
+  "consoleErrors": [],
+  "finishedAt": "2026-10-24T13:20:12.230Z"
+}
