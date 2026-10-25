@@ -64,7 +64,7 @@ export function snapshotFreshness(workflow, now = Date.now()) {
   if (active && !Number.isFinite(updated)) return { key: 'unknown', label: '状态更新时间未知，Agent 当前情况未知' };
   if (active && updated > now + 60_000) return { key: 'unknown', label: '状态时间与本机时钟不一致' };
   if (active && Number.isFinite(updated) && now - updated > 60_000) {
-    return { key: 'stale', label: '状态超过 60 秒未刷新，Agent 当前情况未知' };
+    return { key: 'stale', label: '运行状态超过 60 秒无新提交，Agent 当前情况未知' };
   }
   return { key: 'fresh', label: '快照与已知提交一致' };
 }
