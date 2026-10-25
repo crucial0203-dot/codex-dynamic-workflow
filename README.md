@@ -39,6 +39,17 @@ npm run test:controller
 npm run build
 ```
 
+To run the browser regression suite in the installed Microsoft Edge (no Chromium download required):
+
+```powershell
+npm ci
+npm run test:e2e
+```
+
+`test:e2e` builds the production renderer and runs four Playwright checks against a fresh, disposable local Controller per test. The suite does not dispatch Agents or use historical runs. HTML reports and failure traces/screenshots are written to `playwright-report/` and `test-results/`; temporary run data is removed after each test.
+
+See [the Edge E2E guide](docs/playwright-edge-e2e.md) for the verified cases and evidence locations.
+
 To stop only the Controller for a specific run, pass the run directory reported by the launcher:
 
 ```powershell
