@@ -239,6 +239,10 @@ def validate_plan(plan: dict[str, Any]) -> None:
         criterion_ids = [item.get("criterion_id") for item in criteria]
         if any(not isinstance(item, str) or not item for item in criterion_ids) or len(criterion_ids) != len(set(criterion_ids)):
             raise ValueError(f"criterion IDs must be unique within task {task['task_id']}")
+        for field in ("role", "stage", "detail"):
+            value = task.get(field)
+            if value is not None and (not isinstance(value, str) or len(value) > 2000):
+                raise ValueError(f"task {task['task_id']} {field} must be a string of at most 2000 characters")
         graph[task["task_id"]] = deps
     validate_graph(graph)
 
@@ -254,7 +258,8 @@ def initialize(plan_path: Path, state_path: Path, executor: str) -> dict[str, An
         deps = source.get("depends_on", [])
         tasks.append({
             "task_id": source["task_id"], "title": source.get("title", source["task_id"]),
-            "stage": source.get("stage", ""), "depends_on": deps,
+            "stage": source.get("stage") or "", "role": source.get("role") or "",
+            "detail": source.get("detail") or "", "depends_on": deps,
             "status": "就绪" if not deps else "等待依赖",
             "acceptance_criteria": source["acceptance_criteria"], "artifact_paths": [],
             "blocker_reason": None, "acceptance_result": None, "attempts": 0,
