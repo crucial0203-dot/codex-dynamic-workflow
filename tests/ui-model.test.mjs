@@ -189,3 +189,11 @@ test('a stale or future-dated active snapshot cannot be labeled fresh', () => {
   assert.equal(snapshotFreshness({ ...active, updated: '2026-10-24T23:59:59Z' }, now).key, 'fresh');
   assert.equal(snapshotFreshness({ ...active, freshness: 'snapshot_lagging', updated: '2026-10-24T23:59:59Z' }, now).key, 'unknown');
 });
+
+test('node inspector shows persisted plan role and description without inventing missing fields', async () => {
+  const source = await readFile(new URL('../apps/desktop/renderer/src/Workbench.jsx', import.meta.url), 'utf8');
+  assert.match(source, /data\.role \|\| '角色未记录'/);
+  assert.match(source, /task\.role \|\| '未记录'/);
+  assert.match(source, /task\.detail \|\| '计划未记录任务说明。'/);
+  assert.match(source, /task\.stage \|\| '未记录'/);
+});

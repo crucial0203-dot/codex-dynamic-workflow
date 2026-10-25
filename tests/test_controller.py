@@ -121,6 +121,30 @@ class ControllerTests(unittest.TestCase):
         self.controller.stop.set()
         self.temp.cleanup()
 
+    def test_plan_metadata_survives_snapshot_and_restart(self):
+        plan = json.loads(service.PLAN.read_text(encoding="utf-8"))
+        first = plan["tasks"][0]
+        first["role"] = "法条核验员"
+        first["stage"] = "现行法核验"
+        first["detail"] = "核验法律依据与生效日期"
+        plan_path = Path(self.temp.name) / "metadata-plan.json"
+        plan_path.write_text(json.dumps(plan, ensure_ascii=False), encoding="utf-8")
+        run_dir = Path(self.temp.name) / "metadata-run"
+        controller = service.Controller(run_dir, "test-token", plan_path=plan_path)
+        try:
+            node = next(n for n in controller.view()["nodes"] if n["id"] == first["task_id"])
+            self.assertEqual((node["role"], node["stage"], node["detail"]),
+                             ("法条核验员", "现行法核验", "核验法律依据与生效日期"))
+            resumed = service.Controller(run_dir, "test-token", plan_path=plan_path)
+            try:
+                node = next(n for n in resumed.view()["nodes"] if n["id"] == first["task_id"])
+                self.assertEqual(node["role"], "法条核验员")
+                self.assertEqual(node["detail"], "核验法律依据与生效日期")
+            finally:
+                resumed.stop.set()
+        finally:
+            controller.stop.set()
+
     def test_reconcile_unknown_accepts_verified_evidence_and_unlocks_join(self):
         self.controller.submit(command_for(self.controller.view(), task_id="inspect-ui"))
         self.controller.submit(command_for(self.controller.view(), task_id="inspect-controller"))
