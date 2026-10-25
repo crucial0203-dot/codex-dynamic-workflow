@@ -106,7 +106,8 @@ class Controller:
             "limits": helper.workflow_limits(state_or_plan.get("limits")),
             "tasks": sorted(({
                 "task_id": task["task_id"], "title": task.get("title", task["task_id"]),
-                "stage": task.get("stage", ""), "depends_on": task.get("depends_on", []),
+                "stage": task.get("stage", ""), "role": task.get("role") or "",
+                "detail": task.get("detail") or "", "depends_on": task.get("depends_on", []),
                 "acceptance_criteria": task["acceptance_criteria"],
             } for task in state_or_plan["tasks"]), key=lambda item: item["task_id"]),
         }
@@ -350,7 +351,7 @@ class Controller:
                     events_by_task[event["task_id"]].append(public)
             for task in state["tasks"]:
                 acceptance = task.get("acceptance_result")
-                nodes.append({"id": task["task_id"], "title": task["title"], "stage": task.get("stage") or None, "role": "角色未知（state 未记录）", "status": status_map.get(task["status"], "unknown"), "rawStatus": task["status"], "detail": task.get("blocker_reason"), "blockingReason": task.get("blocker_reason"), "input": None, "output": task.get("artifact_paths", []), "time": task.get("updated_at"), "icon": "◈", "agentId": task.get("agent_id"), "dispatchId": task.get("dispatch_id"), "attempts": task.get("attempts", 0), "dependsOn": task.get("depends_on", []), "acceptanceCriteria": task.get("acceptance_criteria", []), "events": events_by_task[task["task_id"]], "acceptance": acceptance, "acceptanceEvidence": acceptance.get("results", []) if isinstance(acceptance, dict) else None})
+                nodes.append({"id": task["task_id"], "title": task["title"], "stage": task.get("stage") or None, "role": task.get("role") or None, "status": status_map.get(task["status"], "unknown"), "rawStatus": task["status"], "detail": task.get("detail") or None, "blockingReason": task.get("blocker_reason"), "input": None, "output": task.get("artifact_paths", []), "time": task.get("updated_at"), "icon": "◈", "agentId": task.get("agent_id"), "dispatchId": task.get("dispatch_id"), "attempts": task.get("attempts", 0), "dependsOn": task.get("depends_on", []), "acceptanceCriteria": task.get("acceptance_criteria", []), "events": events_by_task[task["task_id"]], "acceptance": acceptance, "acceptanceEvidence": acceptance.get("results", []) if isinstance(acceptance, dict) else None})
             done = sum(t["status"] == "已完成" for t in state["tasks"])
             freshness = "confirmed_sync" if revision == self.authoritative_revision else "snapshot_lagging"
             return {"ok": True, "runId": state["run_id"], "title": state["objective"], "subtitle": "V5 隔离 run · Controller 提交快照", "summary": f"revision {revision} · {done}/{len(nodes)} nodes accepted", "mode": "隔离状态 · 真实提交", "updated": state.get("updated_at"), "revision": revision, "planVersion": state.get("plan_version", 1), "snapshotStatus": self.snapshot_status, "freshness": freshness, "source": "isolated", "nodes": nodes, "edges": [[t["task_id"], child["task_id"]] for child in state["tasks"] for t in state["tasks"] if t["task_id"] in child.get("depends_on", [])], "approval": self.plan_approval(), "checkpoint": state.get("checkpoint"), "events": public_events[-30:]}
