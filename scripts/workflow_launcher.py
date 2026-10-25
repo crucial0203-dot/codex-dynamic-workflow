@@ -38,7 +38,14 @@ def token_for(run_dir: Path) -> Path:
     return path
 
 
+def require_loopback_url(url: str) -> None:
+    parsed = urllib.parse.urlsplit(url)
+    if parsed.scheme != "http" or parsed.hostname != "127.0.0.1" or not parsed.port or parsed.username or parsed.password or parsed.path not in ("", "/") or parsed.query or parsed.fragment:
+        raise ValueError("Controller URL must be a plain 127.0.0.1 HTTP origin")
+
+
 def auth_request(url: str, token: str, route: str, body: dict | None = None, timeout: float = 2) -> dict:
+    require_loopback_url(url)
     data = None if body is None else json.dumps(body).encode("utf-8")
     request = urllib.request.Request(url.rstrip("/") + route, data=data, method="GET" if body is None else "POST", headers={
         "Authorization": f"Bearer {token}", "Content-Type": "application/json", "Origin": url.rstrip("/"),
@@ -126,21 +133,18 @@ def launch(args: argparse.Namespace) -> int:
     token = token_path.read_text(encoding="ascii").strip()
     record_path = run_dir / "controller-process.json"
     record = None
+    # Never reuse an old port unless the authenticated running controller
+    # proves the exact run, PID and mutex identity. Stale records use port 0.
     restart_port = 0
     if args.run_dir and record_path.is_file():
         try:
             old = json.loads(record_path.read_text(encoding="utf-8"))
             if old.get("run_id") == json.loads((run_dir / "state.json").read_text(encoding="utf-8"))["run_id"]:
+                require_loopback_url(old["url"])
                 health = auth_request(old["url"], token, "/health")
                 if health.get("run_id") == old["run_id"] and health.get("pid") == old["pid"] and health.get("mutex") == "owned":
                     record = old
-                else:
-                    restart_port = urllib.parse.urlparse(old["url"]).port or 0
-        except (OSError, ValueError, KeyError, urllib.error.URLError, TimeoutError):
-            try:
-                restart_port = urllib.parse.urlparse(old.get("url", "")).port or 0
-            except Exception:
-                restart_port = 0
+        except (OSError, ValueError, KeyError, TypeError, urllib.error.URLError, TimeoutError):
             record = None
     process = None
     if not record:
@@ -149,9 +153,11 @@ def launch(args: argparse.Namespace) -> int:
             raise FileNotFoundError("Plan file does not exist inside the V5 project.")
         stamp = datetime.now().strftime("%Y%m%d-%H%M%S-%f")
         stdout, stderr = run_dir / f"controller-{stamp}.stdout.log", run_dir / f"controller-{stamp}.stderr.log"
-        out_handle, err_handle = stdout.open("w", encoding="utf-8"), stderr.open("w", encoding="utf-8")
         command = [sys.executable, "-u", str(ROOT / "controller" / "service.py"), "--run-dir", str(run_dir), "--port", str(restart_port), "--serve-ui", "--token-file", str(token_path), "--plan", str(plan)]
-        process = subprocess.Popen(command, cwd=ROOT, stdin=subprocess.DEVNULL, stdout=out_handle, stderr=err_handle, creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
+        # The child inherits its own handles. Close the parent's handles even
+        # when Popen raises; Windows otherwise locks the temporary log files.
+        with stdout.open("w", encoding="utf-8") as out_handle, stderr.open("w", encoding="utf-8") as err_handle:
+            process = subprocess.Popen(command, cwd=ROOT, stdin=subprocess.DEVNULL, stdout=out_handle, stderr=err_handle, creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
         ready = read_ready(stdout, process)
         health = verify_health(ready["url"], token, ready["run_id"], ready["pid"], process)
         record = {"pid": ready["pid"], "run_id": ready["run_id"], "url": ready["url"], "mode": "edge-app", "controller_log": str(stdout), "token_file": str(token_path), "started_at": datetime.now(timezone.utc).isoformat()}

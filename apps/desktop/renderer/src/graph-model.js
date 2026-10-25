@@ -18,6 +18,42 @@ export function graphTopology(workflow, visibleNodes) {
   return { key, nodes, edges };
 }
 
+// Build a readable local subgraph around the selected node without changing
+// the authoritative workflow or the React Flow viewport state model.
+export function graphFocusNodes(workflow, visibleNodes, selectedId, mode = 'overview') {
+  if (mode === 'overview' || !selectedId) return visibleNodes;
+  const available = new Set(visibleNodes.map(node => node.id));
+  if (!available.has(selectedId)) return visibleNodes;
+  const parents = new Map([...available].map(id => [id, []]));
+  const children = new Map([...available].map(id => [id, []]));
+  for (const [source, target] of workflow.edges || []) {
+    if (!available.has(source) || !available.has(target)) continue;
+    children.get(source).push(target);
+    parents.get(target).push(source);
+  }
+
+  const walk = (adjacency, start) => {
+    const found = new Set([start]);
+    const queue = [start];
+    while (queue.length) {
+      for (const next of adjacency.get(queue.shift()) || []) {
+        if (found.has(next)) continue;
+        found.add(next);
+        queue.push(next);
+      }
+    }
+    return found;
+  };
+
+  let included;
+  if (mode === 'upstream') included = walk(parents, selectedId);
+  else if (mode === 'downstream') included = walk(children, selectedId);
+  else if (mode === 'focus') {
+    included = new Set([selectedId, ...(parents.get(selectedId) || []), ...(children.get(selectedId) || [])]);
+  } else return visibleNodes;
+  return visibleNodes.filter(node => included.has(node.id));
+}
+
 export function elkInput(topology) {
   return {
     id: 'workflow-root',

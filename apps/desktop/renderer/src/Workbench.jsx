@@ -4,7 +4,7 @@ import { Background, BackgroundVariant, Controls, Handle, MiniMap, Panel, Positi
 import '@xyflow/react/dist/style.css';
 import './v5.css';
 import { assertBoundRun, dependencyReadiness, filterNodes, localizedDateTime, localizedEventLabel, localizedSnapshotStatus, localizedSummary, snapshotFreshness, statusOf, summarizeNodes } from './status-model.js';
-import { graphTopology } from './graph-model.js';
+import { graphFocusNodes, graphTopology } from './graph-model.js';
 import { layoutGraph } from './layout-service.js';
 import { shouldFitInitialViewport } from './viewport-policy.js';
 import { ZCodeWorkflowTimeline } from './ZCodeWorkflowTimeline.jsx';
@@ -95,11 +95,27 @@ function NodeCard({ data, selected }) {
   </div>;
 }
 
+const workflowNodeTypes = { workflow: NodeCard };
+const graphProOptions = { hideAttribution: false };
+const graphFitOptions = { padding: 0.18, duration: 220 };
+
 function GraphCanvas({ workflow, visibleNodes, selectedId, onSelect, initialFitDone, onInitialFit }) {
   const [layout, setLayout] = useState(null);
   const [layoutError, setLayoutError] = useState('');
+  const [focusMode, setFocusMode] = useState('overview');
+  const fitScopeAfterLayout = useRef(false);
   const { fitView } = useReactFlow();
-  const topology = graphTopology(workflow, visibleNodes);
+  const graphNodes = useMemo(() => graphFocusNodes(workflow, visibleNodes, selectedId, focusMode), [workflow, visibleNodes, selectedId, focusMode]);
+  const topology = graphTopology(workflow, graphNodes);
+  const handleNodeClick = useCallback((_, node) => {
+    if (focusMode !== 'overview') fitScopeAfterLayout.current = true;
+    onSelect(node.id);
+  }, [focusMode, onSelect]);
+  const chooseFocus = useCallback(mode => {
+    fitScopeAfterLayout.current = mode !== focusMode;
+    setFocusMode(mode);
+    if (mode === focusMode) window.setTimeout(() => fitView({ padding: 0.16, duration: 220 }), 30);
+  }, [fitView, focusMode]);
 
   useEffect(() => {
     let alive = true;
@@ -109,16 +125,17 @@ function GraphCanvas({ workflow, visibleNodes, selectedId, onSelect, initialFitD
     layoutGraph(topology).then(result => {
       if (!alive) return;
       setLayout({ key: topology.key, children: result.children || [] });
-      if (shouldFitInitialViewport(initialFitDone)) {
+      if (shouldFitInitialViewport(initialFitDone) || fitScopeAfterLayout.current) {
         fitTimer = window.setTimeout(() => {
           if (!alive) return;
-          fitView({ padding: 0.18, duration: 180 });
-          onInitialFit();
-        }, 40);
+          fitView({ padding: focusMode === 'overview' ? 0.18 : 0.12, duration: 220 });
+          fitScopeAfterLayout.current = false;
+          if (!initialFitDone) onInitialFit();
+        }, 70);
       }
     }).catch(() => { if (alive) { setLayout(null); setLayoutError('自动布局失败；可切回时间线查看节点。'); } });
     return () => { alive = false; window.clearTimeout(fitTimer); };
-  }, [topology.key, fitView]);
+  }, [topology.key, fitView, focusMode, initialFitDone, onInitialFit]);
 
   const currentLayout = layout?.key === topology.key ? layout : null;
   const byId = new Map(workflow.nodes.map(node => [node.id, node]));
@@ -143,17 +160,28 @@ function GraphCanvas({ workflow, visibleNodes, selectedId, onSelect, initialFitD
   const selectedNode = selectedId ? byId.get(selectedId) : null;
   const selectedStatus = selectedNode ? statusOf(selectedNode) : null;
 
-  return <div className="graph-wrap">
-    {visibleNodes.length ? <ReactFlow nodes={nodes} edges={edges} nodeTypes={{ workflow: NodeCard }} onNodeClick={(_, node) => onSelect(node.id)}
-      nodesDraggable={false} nodesConnectable={false} elementsSelectable minZoom={0.18} maxZoom={1.45} proOptions={{ hideAttribution: false }}>
+  return <div className="graph-wrap" data-focus-mode={focusMode}>
+    {visibleNodes.length ? <ReactFlow nodes={nodes} edges={edges} nodeTypes={workflowNodeTypes} onNodeClick={handleNodeClick}
+      nodesDraggable={false} nodesConnectable={false} elementsSelectable minZoom={0.18} maxZoom={1.45} proOptions={graphProOptions}>
       <Background variant={BackgroundVariant.Dots} gap={24} size={1} color="var(--grid)"/>
-      <Controls position="bottom-left" showInteractive={false} fitViewOptions={{ padding: 0.18, duration: 220 }} aria-label="画布控制"/>
-      <MiniMap width={148} height={92} position="bottom-right" pannable zoomable nodeColor={minimapNodeColor} nodeStrokeColor="var(--line-strong)"
-        bgColor="var(--surface-2)" nodeBorderRadius={5} maskColor={minimapMask} maskStrokeColor="var(--line-strong)" ariaLabel="工作流缩略图"/>
+      <Controls position="bottom-left" showInteractive={false} fitViewOptions={graphFitOptions} aria-label="画布控制"/>
+      {focusMode === 'overview' && <MiniMap width={148} height={92} position="bottom-right" pannable zoomable nodeColor={minimapNodeColor} nodeStrokeColor="var(--line-strong)"
+        bgColor="var(--surface-2)" nodeBorderRadius={5} maskColor={minimapMask} maskStrokeColor="var(--line-strong)" ariaLabel="工作流缩略图"/>}
       <Panel position="top-left" className="graph-selection-panel" aria-live="polite">
         <span className="graph-selection-kicker">{selectedNode ? '当前节点' : '拓扑概览'}</span>
         <strong>{selectedNode?.title || `${visibleNodes.length} 个节点 · ${topology.edges.length} 条依赖`}</strong>
         {selectedStatus && <span className={`graph-selection-status tone-${selectedStatus.tone}`}>{selectedStatus.label}</span>}
+      </Panel>
+      <Panel position="top-right" className="graph-focus-controls" aria-label="DAG 视图范围">
+        <div className="graph-focus-caption"><strong>{({ overview: '全流程总览', focus: '节点邻域', upstream: '完整上游', downstream: '完整下游' })[focusMode]}</strong><span>{nodes.length} / {visibleNodes.length} 个可见节点</span></div>
+        <div className="graph-focus-actions">
+          <button type="button" aria-pressed={focusMode === 'overview'} onClick={() => chooseFocus('overview')}>返回总览</button>
+          {selectedId && <>
+            <button type="button" aria-pressed={focusMode === 'focus'} onClick={() => chooseFocus('focus')}>聚焦选中节点</button>
+            <button type="button" aria-pressed={focusMode === 'upstream'} onClick={() => chooseFocus('upstream')}>查看上游</button>
+            <button type="button" aria-pressed={focusMode === 'downstream'} onClick={() => chooseFocus('downstream')}>查看下游</button>
+          </>}
+        </div>
       </Panel>
     </ReactFlow> : <EmptyState title="没有符合筛选条件的节点" detail="更改状态筛选即可查看其他节点。"/>}
     {layoutError && <div className="graph-error" role="alert">{layoutError}</div>}

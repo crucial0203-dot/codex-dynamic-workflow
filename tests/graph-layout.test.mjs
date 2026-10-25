@@ -1,9 +1,22 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import ELK from 'elkjs/lib/elk.bundled.js';
-import { elkInput, graphTopology } from '../apps/desktop/renderer/src/graph-model.js';
+import { elkInput, graphFocusNodes, graphTopology } from '../apps/desktop/renderer/src/graph-model.js';
 
 const elk = new ELK();
+
+test('DAG focus scopes keep the selected node with the requested topology context', () => {
+  const workflow = {
+    runId: 'focus', planVersion: 1,
+    edges: [['start', 'left'], ['start', 'right'], ['left', 'merge'], ['right', 'merge'], ['merge', 'done'], ['unused', 'tail']]
+  };
+  const nodes = ['start', 'left', 'right', 'merge', 'done', 'unused', 'tail'].map(id => ({ id }));
+  assert.deepEqual(graphFocusNodes(workflow, nodes, 'merge', 'focus').map(node => node.id), ['left', 'right', 'merge', 'done']);
+  assert.deepEqual(graphFocusNodes(workflow, nodes, 'merge', 'upstream').map(node => node.id), ['start', 'left', 'right', 'merge']);
+  assert.deepEqual(graphFocusNodes(workflow, nodes, 'merge', 'downstream').map(node => node.id), ['merge', 'done']);
+  assert.equal(graphFocusNodes(workflow, nodes, 'merge', 'overview').length, nodes.length);
+  assert.equal(graphFocusNodes(workflow, nodes, 'missing', 'upstream').length, nodes.length);
+});
 
 const fixtures = {
   linear: { nodes: ['a', 'b', 'c'], edges: [['a', 'b'], ['b', 'c']] },

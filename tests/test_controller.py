@@ -1,6 +1,8 @@
 from __future__ import annotations
 
 import json
+import http.client
+from types import SimpleNamespace
 import os
 import subprocess
 import sys
@@ -11,7 +13,7 @@ import unittest
 import uuid
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
-from unittest.mock import patch
+from unittest.mock import Mock, patch
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "controller"))
@@ -32,6 +34,73 @@ def command_for(view, action="claim", task_id="inspect-ui", data=None, command_i
     }
 
 
+class HandlerAuthenticationTests(unittest.TestCase):
+    def setUp(self):
+        self.server = service.LocalServer(("127.0.0.1", 0), service.Handler)
+        self.port = self.server.server_address[1]
+        self.interaction = Mock(return_value={"status": "recorded_isolated_demo"})
+        self.server.controller = SimpleNamespace(
+            token="test-secret", run_id="test-run", authoritative_revision=1,
+            snapshot_status="published", view=Mock(return_value={"ok": True, "runId": "test-run"}),
+            interaction=self.interaction,
+        )
+        self.server.serve_ui = True
+        self.thread = threading.Thread(target=self.server.serve_forever, daemon=True)
+        self.thread.start()
+
+    def tearDown(self):
+        if self.thread.is_alive():
+            self.server.shutdown()
+        self.server.server_close()
+        self.thread.join(timeout=2)
+
+    def request(self, method, path, headers=None, body=None):
+        connection = http.client.HTTPConnection("127.0.0.1", self.port, timeout=3)
+        try:
+            connection.request(method, path, body=body, headers=headers or {})
+            response = connection.getresponse()
+            payload = response.read()
+            return response.status, payload
+        finally:
+            connection.close()
+
+    def test_http_get_requires_exact_cookie_or_bearer(self):
+        cookie_name = f"v5_session_{self.port}"
+        self.assertEqual(self.request("GET", "/view")[0], 401)
+        self.assertEqual(self.request("GET", "/view", {"Cookie": f"other_{cookie_name}=test-secret"})[0], 401)
+        self.assertEqual(self.request("GET", "/view", {"Cookie": f"{cookie_name}=test-secret-extra"})[0], 401)
+        self.assertEqual(self.request("GET", "/view", {"Cookie": f"{cookie_name}=é"})[0], 401)
+        self.assertEqual(self.request("GET", "/view", {"Cookie": f"{cookie_name}=wrong; other_{cookie_name}=test-secret"})[0], 401)
+        self.assertEqual(self.request("GET", "/view", {"Cookie": "v5_session=test-secret"})[0], 401)
+        self.assertEqual(self.request("GET", "/view", {"Cookie": f"v5_session_{self.port + 1}=test-secret"})[0], 401)
+        status, payload = self.request("GET", "/view", {"Cookie": f"theme=dark; {cookie_name}=test-secret; other=1"})
+        self.assertEqual(status, 200)
+        self.assertEqual(json.loads(payload)["runId"], "test-run")
+        status, payload = self.request("GET", "/health", {"Authorization": "Bearer test-secret"})
+        self.assertEqual(status, 200)
+        self.assertTrue(json.loads(payload)["ok"])
+        self.assertEqual(self.request("GET", "/health", {"Authorization": "Bearer test-secret-extra"})[0], 401)
+
+    def test_http_write_route_keeps_cookie_auth_and_origin_gate(self):
+        cookie_name = f"v5_session_{self.port}"
+        body = json.dumps({"request_id": "req-1", "kind": "plan", "outcome": "closed", "payload": {}})
+        headers = {"Cookie": f"{cookie_name}=test-secret", "Origin": f"http://127.0.0.1:{self.port}", "Content-Type": "application/json"}
+        status, _ = self.request("POST", "/interaction", headers, body)
+        self.assertEqual(status, 200)
+        self.interaction.assert_called_once()
+        bad_cookie_headers = {**headers, "Cookie": f"other_{cookie_name}=test-secret"}
+        self.assertEqual(self.request("POST", "/interaction", bad_cookie_headers, body)[0], 401)
+        bad_origin_headers = {**headers, "Origin": "http://127.0.0.1:1"}
+        self.assertEqual(self.request("POST", "/interaction", bad_origin_headers, body)[0], 403)
+        self.interaction.assert_called_once()
+
+    def test_bearer_auth_still_reaches_shutdown_route(self):
+        body = json.dumps({"run_id": "test-run", "pid": os.getpid()})
+        headers = {"Authorization": "Bearer test-secret", "Origin": f"http://127.0.0.1:{self.port}", "Content-Type": "application/json"}
+        status, payload = self.request("POST", "/shutdown", headers, body)
+        self.assertEqual(status, 202)
+        self.assertEqual(json.loads(payload)["status"], "shutdown_accepted")
+
 class ControllerTests(unittest.TestCase):
     def setUp(self):
         base = ROOT / "test-tmp"
@@ -51,6 +120,150 @@ class ControllerTests(unittest.TestCase):
     def tearDown(self):
         self.controller.stop.set()
         self.temp.cleanup()
+
+    def test_reconcile_unknown_accepts_verified_evidence_and_unlocks_join(self):
+        self.controller.submit(command_for(self.controller.view(), task_id="inspect-ui"))
+        self.controller.submit(command_for(self.controller.view(), task_id="inspect-controller"))
+        self.controller.submit(command_for(self.controller.view(), action="resume", task_id=None))
+        unknown = self.controller.view()
+        self.assertEqual(next(n for n in unknown["nodes"] if n["id"] == "inspect-ui")["status"], "unknown")
+
+        result = {"task_id": "inspect-ui", "results": [
+            {"criterion_id": "model-valid", "passed": True, "evidence": ["note:verified native Agent output"]}
+        ], "artifact_paths": []}
+        receipt = self.controller.submit(command_for(unknown, action="reconcile", task_id="inspect-ui",
+                                                     data={"result": result, "reason": "reviewed original Agent result"}))
+        self.assertEqual(receipt["status"], "已完成")
+        mid = self.controller.view()
+        self.assertEqual(next(n for n in mid["nodes"] if n["id"] == "inspect-ui")["status"], "completed")
+        self.assertEqual(next(n for n in mid["nodes"] if n["id"] == "integration-check")["status"], "waiting_dependencies")
+
+        second = {"task_id": "inspect-controller", "results": [
+            {"criterion_id": "controller-valid", "passed": True, "evidence": ["note:verified original Agent result"]}
+        ], "artifact_paths": []}
+        self.controller.submit(command_for(mid, action="reconcile", task_id="inspect-controller", data={"result": second}))
+        unlocked = self.controller.view()
+        self.assertEqual(next(n for n in unlocked["nodes"] if n["id"] == "integration-check")["status"], "ready")
+
+    def test_reconcile_rejects_conflicting_retry_and_unsafe_evidence(self):
+        self.controller.submit(command_for(self.controller.view()))
+        self.controller.submit(command_for(self.controller.view(), action="resume", task_id=None))
+        view = self.controller.view()
+        result = {"task_id": "inspect-ui", "results": [
+            {"criterion_id": "model-valid", "passed": True, "evidence": ["note:verified"]}
+        ], "artifact_paths": []}
+        with self.assertRaisesRegex(RuntimeError, "both verified result and retry_unstarted"):
+            self.controller.submit(command_for(view, action="reconcile",
+                                               data={"result": result, "retry_unstarted": True}))
+        later = self.controller.view()
+        unsafe = {**result, "artifact_paths": ["C:/Windows/win.ini"]}
+        with self.assertRaisesRegex(RuntimeError, "outside isolated run"):
+            self.controller.submit(command_for(later, action="reconcile", data={"result": unsafe}))
+
+    def test_precommit_failure_is_rejected_without_authoritative_change(self):
+        view = self.controller.view()
+        command = command_for(view)
+        before = service.helper.read_state(self.controller.state_path)
+        with patch.object(service.helper, "mutate", side_effect=OSError("injected before helper commit")):
+            with self.assertRaisesRegex(RuntimeError, "injected before helper commit"):
+                self.controller.submit(command)
+        after = service.helper.read_state(self.controller.state_path)
+        self.assertEqual(after["revision"], before["revision"])
+        self.assertEqual(after["execution_log"], before["execution_log"])
+        with self.controller._db() as db:
+            row = db.execute("SELECT status FROM commands WHERE command_id=?", (command["command_id"],)).fetchone()
+        self.assertEqual(row["status"], "rejected")
+        with self.assertRaisesRegex(RuntimeError, "injected before helper commit"):
+            self.controller.submit(command)
+
+    def test_postcommit_exception_returns_authoritative_receipt_and_same_process_replay(self):
+        view = self.controller.view()
+        command = command_for(view)
+        raised = False
+
+        def fail_once(point):
+            nonlocal raised
+            if point == "after_state_commit_before_sqlite_receipt" and not raised:
+                raised = True
+                raise OSError("injected after authoritative commit")
+
+        self.controller._fault_hook = fail_once
+        result = self.controller.submit(command)
+        self.controller._fault_hook = None
+        state = service.helper.read_state(self.controller.state_path)
+        self.assertEqual(result["revision"], view["revision"] + 1)
+        self.assertEqual(result, self.controller.submit(command))
+        self.assertEqual(state["revision"], result["revision"])
+        self.assertEqual(state["checkpoint"]["revision"], result["revision"])
+        self.assertEqual(sum(e.get("controller_command", {}).get("command_id") == command["command_id"] for e in state["execution_log"]), 1)
+        with self.controller._db() as db:
+            row = db.execute("SELECT status,result_json FROM commands WHERE command_id=?", (command["command_id"],)).fetchone()
+        self.assertEqual(row["status"], "committed")
+        self.assertEqual(json.loads(row["result_json"]), result)
+
+    def test_restart_repairs_legacy_rejected_receipt_after_authoritative_commit(self):
+        view = self.controller.view()
+        command = command_for(view)
+        body = service.canonical_json(command).decode("utf-8")
+        digest = __import__("hashlib").sha256(body.encode()).hexdigest()
+        with self.controller._db() as db:
+            db.execute("INSERT INTO commands(command_id,body_hash,body_json,status,expected_revision,received_at,updated_at) VALUES(?,?,?,?,?,?,?)", (command["command_id"], digest, body, "processing", view["revision"], service.utc_now(), service.utc_now()))
+
+        class SimulatedCrash(Exception):
+            pass
+
+        self.controller._fault_hook = lambda point: (_ for _ in ()).throw(SimulatedCrash(point)) if point == "after_state_commit_before_sqlite_receipt" else None
+        with self.assertRaises(SimulatedCrash):
+            self.controller._process(command)
+        with self.controller._db() as db:
+            db.execute("UPDATE commands SET status='rejected',result_json=? WHERE command_id=?", (json.dumps({"error": "legacy worker classification"}), command["command_id"]))
+
+        recovered = service.Controller(self.run_dir, "test-token")
+        try:
+            with recovered._db() as db:
+                row = db.execute("SELECT status,result_json FROM commands WHERE command_id=?", (command["command_id"],)).fetchone()
+            state = service.helper.read_state(recovered.state_path)
+            self.assertEqual(row["status"], "committed")
+            receipt = recovered._command_record(state, command["command_id"])["receipt"]
+            self.assertEqual(json.loads(row["result_json"]), receipt)
+            self.assertEqual(recovered.submit(command), receipt)
+            self.assertEqual(sum(e.get("controller_command", {}).get("command_id") == command["command_id"] for e in state["execution_log"]), 1)
+        finally:
+            recovered.stop.set()
+
+    def test_process_exit_after_state_commit_recovers_on_controller_restart(self):
+        view = self.controller.view()
+        command = command_for(view)
+        runner = (
+            "import json,os,sys; from pathlib import Path; "
+            "sys.path.insert(0,sys.argv[1]); import service; "
+            "controller=service.Controller(Path(sys.argv[2]),'test-token'); "
+            "controller._fault_hook=lambda point: os._exit(77) if point == 'after_state_commit_before_sqlite_receipt' else None; "
+            "controller.submit(json.loads(sys.argv[3])); os._exit(0)"
+        )
+        child = subprocess.run(
+            [sys.executable, "-c", runner, str(ROOT / "controller"), str(self.run_dir), json.dumps(command)],
+            cwd=ROOT, capture_output=True, text=True, timeout=20,
+        )
+        self.assertEqual(child.returncode, 77, msg=child.stderr)
+        state = service.helper.read_state(self.controller.state_path)
+        self.assertEqual(state["revision"], view["revision"] + 1)
+        self.assertEqual(state["checkpoint"]["revision"], state["revision"])
+        self.controller.stop.set()
+        self.controller.worker.join(timeout=2)
+
+        recovered = service.Controller(self.run_dir, "test-token")
+        try:
+            with recovered._db() as db:
+                row = db.execute("SELECT status,result_json FROM commands WHERE command_id=?", (command["command_id"],)).fetchone()
+            receipt = recovered._command_record(service.helper.read_state(recovered.state_path), command["command_id"])["receipt"]
+            self.assertEqual(row["status"], "committed")
+            self.assertEqual(json.loads(row["result_json"]), receipt)
+            self.assertEqual(recovered.submit(command), receipt)
+            state = service.helper.read_state(recovered.state_path)
+            self.assertEqual(sum(e.get("controller_command", {}).get("command_id") == command["command_id"] for e in state["execution_log"]), 1)
+        finally:
+            recovered.stop.set()
 
     def test_initial_view_is_real_state_snapshot_and_bound_run(self):
         view = self.controller.view()
