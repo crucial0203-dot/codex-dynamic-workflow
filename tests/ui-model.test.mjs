@@ -138,3 +138,54 @@ test('active stale snapshot is not described as live Agent execution', () => {
   assert.equal(snapshotFreshness({ freshness: 'confirmed_sync', updated: old, nodes: [{ rawStatus: '已完成' }] }).key, 'fresh');
   assert.equal(snapshotFreshness({ freshness: 'confirmed_sync', nodes: [{ rawStatus: '进行中' }] }).key, 'unknown');
 });
+
+test('light theme styles cover the document canvas and disconnected screen', async () => {
+  const css = await readFile(new URL('../apps/desktop/renderer/src/v5.css', import.meta.url), 'utf8');
+  assert.match(css, /html\[data-theme="light"\] body\{background:#f2f4f8\}/);
+  assert.match(css, /html\[data-theme="light"\]\{color-scheme:light;background:#f2f4f8\}/);
+  assert.match(css, /html\[data-theme="dark"\]\{color-scheme:dark;background:#10131a\}/);
+  assert.match(css, /\.connection-screen\[data-theme="light"\]\{color-scheme:light;/);
+  assert.doesNotMatch(css, /\}\\n\.app-shell\[data-theme="light"\]/);
+});
+
+test('Windows stop wrapper delegates to verified launcher without killing PIDs', async () => {
+  const source = await readFile(new URL('../Stop-Workflow.ps1', import.meta.url), 'utf8');
+  assert.match(source, /workflow_launcher\.py/);
+  assert.match(source, /stop --run-dir/);
+  const executableLines = source.split(/\r?\n/).filter(line => !/^\s*#/.test(line)).join('\n');
+  assert.doesNotMatch(executableLines, /\bStop-Process\b|\bGetRelativePath\s*\(/);
+});
+
+test('uncertain and failed prerequisites never unlock a dependency join', () => {
+  const join = { id: 'merge', dependsOn: ['a', 'b'] };
+  const workflow = { nodes: [
+    { id: 'a', rawStatus: '已完成' },
+    { id: 'b', rawStatus: 'unknown' },
+    join
+  ] };
+  for (const [rawStatus, state] of [
+    ['unknown', 'uncertain'],
+    ['reconciling', 'uncertain'],
+    ['failed', 'failed'],
+    ['blocked', 'failed'],
+    ['cancelled', 'failed'],
+    ['等待依赖', 'waiting']
+  ]) {
+    workflow.nodes[1].rawStatus = rawStatus;
+    const readiness = dependencyReadiness(workflow, join);
+    assert.equal(readiness.allSatisfied, false, rawStatus);
+    assert.equal(readiness.missing.length, 1, rawStatus);
+    assert.equal(readiness.missing[0].state, state, rawStatus);
+  }
+  workflow.nodes[1].rawStatus = '已完成';
+  assert.equal(dependencyReadiness(workflow, join).allSatisfied, true);
+});
+
+test('a stale or future-dated active snapshot cannot be labeled fresh', () => {
+  const now = Date.parse('2026-10-25T00:00:00Z');
+  const active = { freshness: 'confirmed_sync', nodes: [{ rawStatus: '进行中' }] };
+  assert.equal(snapshotFreshness({ ...active, updated: '2026-10-24T23:58:59Z' }, now).key, 'stale');
+  assert.equal(snapshotFreshness({ ...active, updated: '2026-10-25T00:01:01Z' }, now).key, 'unknown');
+  assert.equal(snapshotFreshness({ ...active, updated: '2026-10-24T23:59:59Z' }, now).key, 'fresh');
+  assert.equal(snapshotFreshness({ ...active, freshness: 'snapshot_lagging', updated: '2026-10-24T23:59:59Z' }, now).key, 'unknown');
+});

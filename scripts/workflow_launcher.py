@@ -153,9 +153,11 @@ def launch(args: argparse.Namespace) -> int:
             raise FileNotFoundError("Plan file does not exist inside the V5 project.")
         stamp = datetime.now().strftime("%Y%m%d-%H%M%S-%f")
         stdout, stderr = run_dir / f"controller-{stamp}.stdout.log", run_dir / f"controller-{stamp}.stderr.log"
-        out_handle, err_handle = stdout.open("w", encoding="utf-8"), stderr.open("w", encoding="utf-8")
         command = [sys.executable, "-u", str(ROOT / "controller" / "service.py"), "--run-dir", str(run_dir), "--port", str(restart_port), "--serve-ui", "--token-file", str(token_path), "--plan", str(plan)]
-        process = subprocess.Popen(command, cwd=ROOT, stdin=subprocess.DEVNULL, stdout=out_handle, stderr=err_handle, creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
+        # The child inherits its own handles. Close the parent's handles even
+        # when Popen raises; Windows otherwise locks the temporary log files.
+        with stdout.open("w", encoding="utf-8") as out_handle, stderr.open("w", encoding="utf-8") as err_handle:
+            process = subprocess.Popen(command, cwd=ROOT, stdin=subprocess.DEVNULL, stdout=out_handle, stderr=err_handle, creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
         ready = read_ready(stdout, process)
         health = verify_health(ready["url"], token, ready["run_id"], ready["pid"], process)
         record = {"pid": ready["pid"], "run_id": ready["run_id"], "url": ready["url"], "mode": "edge-app", "controller_log": str(stdout), "token_file": str(token_path), "started_at": datetime.now(timezone.utc).isoformat()}
