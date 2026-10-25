@@ -374,7 +374,7 @@ class Controller:
             datetime.fromisoformat(command["issued_at"].replace("Z", "+00:00"))
         except (ValueError, TypeError, AttributeError) as exc:
             raise ValueError("issued_at must be an ISO-8601 timestamp") from exc
-        allowed_data = {"start": set(), "claim": set(), "verify-deps": set(), "complete": {"result"}, "agent-link": {"agent_id"}, "block": {"reason"}, "fail": {"reason"}, "rework": {"reason"}, "retry": {"reason"}, "resume": set(), "reconcile": {"reason", "retry_unstarted"}, "cancel": {"reason"}, "set-checkpoint": {"summary"}, "patch-plan": {"plan"}}
+        allowed_data = {"start": set(), "claim": set(), "verify-deps": set(), "complete": {"result"}, "agent-link": {"agent_id"}, "block": {"reason"}, "fail": {"reason"}, "rework": {"reason"}, "retry": {"reason"}, "resume": set(), "reconcile": {"reason", "retry_unstarted", "result"}, "cancel": {"reason"}, "set-checkpoint": {"summary"}, "patch-plan": {"plan"}}
         if set(command["data"]) - allowed_data[command["action"]]:
             raise ValueError("command data contains unsupported fields")
         body = canonical_json(command)
@@ -460,7 +460,9 @@ class Controller:
             plan_file.parent.mkdir(parents=True, exist_ok=True)
             plan_file.write_bytes(canonical_json(plan))
             args.plan = plan_file
-        if action == "complete":
+        if action in {"complete", "reconcile"} and (action == "complete" or data.get("result") is not None):
+            if action == "reconcile" and data.get("retry_unstarted") is True:
+                raise ValueError("reconcile cannot accept both verified result and retry_unstarted")
             result = data.get("result")
             if not isinstance(result, dict):
                 raise ValueError("complete requires a result object")
@@ -494,7 +496,8 @@ class Controller:
             tmp.write_text(json.dumps(result, ensure_ascii=False, indent=2), encoding="utf-8")
             args.result_file = tmp
         if action == "reconcile":
-            args.result_file = None
+            # Keep the validated result_file above when verified evidence is supplied;
+            # the state helper alone decides whether an unknown task can complete.
             args.retry_unstarted = data.get("retry_unstarted") is True
         if action == "verify-deps":
             args.task_id = command.get("task_id")
