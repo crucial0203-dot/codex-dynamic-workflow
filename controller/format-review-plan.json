@@ -1,0 +1,39 @@
+{
+  "objective": "书稿格式复检。原稿只读，按实际物理页数逐页留证。由宿主调度初审和独立复检，主控核实证据后交付。",
+  "limits": {"max_parallel_tasks": 3, "max_attempts_per_task": 3},
+  "tasks": [
+    {
+      "task_id": "baseline", "title": "建立页码映射和分类格式基准", "role": "主控", "stage": "准备",
+      "depends_on": [],
+      "detail": "核对文件版本和页数，记录物理页码与印刷页码。按章节和文本类型区分格式惯例及例外。仅审查形式，原稿和中间数据均留在本地。",
+      "acceptance_criteria": [{"criterion_id": "baseline", "description": "提交全书页码映射、分类格式基准和例外清单。", "required": true}]
+    },
+    {
+      "task_id": "layout", "title": "逐页检查版式和图表", "stage": "并行初审", "role": "版式审查",
+      "depends_on": ["baseline"],
+      "detail": "检测字体、字号、缩进、间距、版心、分页、孤行、遮挡及图表。实际查看全部页面缩略图，高清复核疑点并保留定位截图。",
+      "acceptance_criteria": [{"criterion_id": "layout", "description": "每页单独记录自动检查、缩略图查看和高清复核情况，包含未发现异常的页面。", "required": true}]
+    },
+    {
+      "task_id": "structure", "title": "核对目录、层级、页眉和页码", "stage": "并行初审", "role": "结构审查",
+      "depends_on": ["baseline"],
+      "acceptance_criteria": [{"criterion_id": "structure", "description": "逐条双向核对目录与正文，附标题编号、页眉页脚及页码连续性记录。", "required": true}]
+    },
+    {
+      "task_id": "citations", "title": "核对脚注、引注、标点及数字", "stage": "并行初审", "role": "引注审查",
+      "depends_on": ["baseline"],
+      "acceptance_criteria": [{"criterion_id": "citations", "description": "核对注号对应、跨页续注、同类文献著录、成对符号、数字和空格，排除文本提取误差。", "required": true}]
+    },
+    {
+      "task_id": "review", "title": "独立复检并记录误报和漏检", "stage": "复检", "role": "独立复核人",
+      "depends_on": ["layout", "structure", "citations"],
+      "detail": "宿主指派未参加初审的复核人，登记身份。逐一核对明确错误和重要不一致，分章节高清抽检至少10%的初审正常页。发现系统性漏检时先用 fail 记录复检未通过，再对相应初审任务发起 rework，修正并重新验收后用 retry 重开复检。",
+      "acceptance_criteria": [{"criterion_id": "review", "description": "提交复核人、抽检页码、逐项判定、争议处理和返工后复核记录。未完成独立复检不得报通过。", "required": true}]
+    },
+    {
+      "task_id": "delivery", "title": "核对证据和交付文件", "role": "主控", "stage": "验收",
+      "depends_on": ["review"],
+      "acceptance_criteria": [{"criterion_id": "delivery", "description": "核对逐页记录无缺页或重复，核对问题编号、统计及截图，检查清单、报告、证据和可复用脚本均可打开，并披露未核实项。", "required": true}]
+    }
+  ]
+}
