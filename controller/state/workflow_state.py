@@ -595,13 +595,13 @@ def mutate(state_path: Path, args: argparse.Namespace) -> dict[str, Any]:
                 for descendant_id in sorted(descendants_of(state, task_id)):
                     dependent = tasks[descendant_id]
                     previous = dependent["status"]
-                    if previous in {"进行中", "返工中", "就绪"}:
-                        dependent["status"] = "阻塞"
-                        dependent["blocker_reason"] = f"依赖任务 {task_id} 正在返工"
-                    elif previous != "阻塞":
-                        dependent["status"] = "等待依赖"
-                        dependent["acceptance_result"] = None
-                        dependent["blocker_reason"] = None
+                    # Re-open only work invalidated by this dependency. Keep explicit
+                    # holds, failures, cancellations and pending user decisions intact.
+                    if previous not in {"已完成", "就绪", "返工中"}:
+                        continue
+                    dependent["status"] = "等待依赖"
+                    dependent["acceptance_result"] = None
+                    dependent["blocker_reason"] = None
                     add_event(state, executor=executor, action="dependency_invalidated", task_id=descendant_id,
                               result="accepted", reason=f"upstream task {task_id} entered rework",
                               from_status=previous, to_status=dependent["status"])
