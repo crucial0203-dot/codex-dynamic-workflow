@@ -3,7 +3,7 @@ import { createRoot } from 'react-dom/client';
 import { Background, BackgroundVariant, Controls, Handle, MiniMap, Panel, Position, ReactFlow, ReactFlowProvider, useReactFlow } from '@xyflow/react';
 import '@xyflow/react/dist/style.css';
 import './v5.css';
-import { assertBoundRun, dependencyReadiness, filterNodes, localizedDateTime, localizedEventLabel, localizedSnapshotStatus, localizedSummary, snapshotFreshness, statusOf, summarizeNodes } from './status-model.js';
+import { assertBoundRun, dependencyReadiness, filterNodes, localizedDateTime, localizedEventLabel, localizedSnapshotStatus, localizedSummary, projectGateStatus, snapshotFreshness, statusOf, summarizeNodes } from './status-model.js';
 import { graphFocusNodes, graphTopology } from './graph-model.js';
 import { layoutGraph } from './layout-service.js';
 import { shouldFitInitialViewport } from './viewport-policy.js';
@@ -60,7 +60,7 @@ function useWorkflow() {
       if (!Number.isInteger(payload.revision) || payload.revision < 0) throw new Error('Controller 返回的 revision 无效，已清除快照。');
       if (highestRevision.current !== null && payload.revision < highestRevision.current) throw new Error('快照 revision 倒退，已清除旧画面并停止信任本次响应。');
       highestRevision.current = payload.revision;
-      setView(payload);
+      setView(projectGateStatus(payload));
       setError('');
       setConnected(true);
       setLastReadAt(new Date());

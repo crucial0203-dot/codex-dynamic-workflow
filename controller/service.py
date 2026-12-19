@@ -3,6 +3,7 @@ from __future__ import annotations
 import argparse
 import contextlib
 import ctypes
+import errno
 import hashlib
 import importlib.util
 import json
@@ -26,9 +27,32 @@ from typing import Any
 ROOT = Path(__file__).resolve().parents[1]
 HELPER_PATH = ROOT / "controller" / "state" / "workflow_state.py"
 SNAPSHOT_PATH = ROOT / "controller" / "snapshots" / "snapshot_channel.py"
+V42_ADMISSION_PATH = ROOT / "controller" / "v42_admission.py"
+V42_PLAN_CHECKS_PATH = ROOT / "scripts" / "v42_plan_checks.py"
+V42_GATE_PATHS = {
+    "dispatch_gate": ROOT / "scripts" / "v42_dispatch_gate.py",
+    "source_evidence": ROOT / "scripts" / "v42_source_evidence.py",
+    "answer_evidence": ROOT / "scripts" / "v42_answer_evidence.py",
+    "version_binding": ROOT / "scripts" / "v42_version_binding.py",
+    "prebuild_assemble": ROOT / "scripts" / "v42_prebuild_assemble.py",
+    "argumentation_review": ROOT / "scripts" / "v42_argumentation_review.py",
+    "repair_handoff": ROOT / "scripts" / "v42_repair_handoff.py",
+}
 PLAN = ROOT / "controller" / "demo-plan.json"
-ALLOWED_ACTIONS = {"verify-deps", "start", "claim", "complete", "block", "fail", "rework", "retry", "agent-link", "resume", "reconcile", "cancel", "set-checkpoint", "patch-plan"}
+ALLOWED_ACTIONS = {"verify-deps", "start", "claim", "complete", "block", "fail", "rework", "retry", "agent-link", "review", "resume", "reconcile", "cancel", "set-checkpoint", "patch-plan", "grant-infra-recovery"}
 COMMAND_FIELDS = {"schema_version", "command_id", "run_id", "plan_version", "task_id", "action", "expected_revision", "issued_at", "data"}
+
+
+class PrecommitRevisionConflict(ValueError):
+    """The serialized worker rejected an obsolete revision before mutation."""
+
+
+def _is_precommit_revision_rejection(raw: str | None) -> bool:
+    try:
+        parsed = json.loads(raw) if raw else None
+    except (ValueError, TypeError):
+        return False
+    return isinstance(parsed, dict) and parsed.get("precommit_revision_conflict") is True
 
 
 def load_module(path: Path, name: str):
@@ -43,6 +67,33 @@ def load_module(path: Path, name: str):
 
 helper = load_module(HELPER_PATH, "v5_isolated_workflow_state")
 snapshot = load_module(SNAPSHOT_PATH, "v5_snapshot_channel")
+v42_admission = load_module(V42_ADMISSION_PATH, "v5_server_v42_admission")
+
+
+def _file_sha256(path: Path) -> str:
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+# Captured at process import so /view reports the code loaded by this process,
+# not merely the current files on disk after a later edit.
+RUNTIME_BUILD_FINGERPRINT = {
+    "service_sha256": _file_sha256(Path(__file__).resolve()),
+    "workflow_state_sha256": _file_sha256(HELPER_PATH.resolve()),
+    "v42_admission_sha256": _file_sha256(V42_ADMISSION_PATH.resolve()),
+    "v42_plan_checks_sha256": _file_sha256(V42_PLAN_CHECKS_PATH.resolve()),
+    "v42_gate_files_sha256": {key: _file_sha256(path.resolve()) for key, path in V42_GATE_PATHS.items()},
+}
+
+
+def current_source_fingerprint() -> dict[str, Any]:
+    """Hash the current files so the launcher can detect a stale loaded process."""
+    return {
+        "service_sha256": _file_sha256(Path(__file__).resolve()),
+        "workflow_state_sha256": _file_sha256(HELPER_PATH.resolve()),
+        "v42_admission_sha256": _file_sha256(V42_ADMISSION_PATH.resolve()),
+        "v42_plan_checks_sha256": _file_sha256(V42_PLAN_CHECKS_PATH.resolve()),
+        "v42_gate_files_sha256": {key: _file_sha256(path.resolve()) for key, path in V42_GATE_PATHS.items()},
+    }
 
 
 def utc_now() -> str:
@@ -140,6 +191,12 @@ class Controller:
         self.run_id = ""
         self.authoritative_revision = 0
         self._db_lock = threading.Lock()
+        # Preflight a new run before _init_db creates its directory and inbox.
+        # A malformed plan must not leave durable files that look like a run.
+        if not self.state_path.exists():
+            initial_plan = json.loads(self.plan_path.read_text(encoding="utf-8"))
+            helper.validate_plan(initial_plan)
+            v42_admission.validate_new_plan(initial_plan)
         self._init_db()
         self._initialize_or_validate_run()
         self.run_id = helper.read_state(self.state_path)["run_id"]
@@ -185,14 +242,142 @@ class Controller:
                 if meta.get("mode") == "isolated" and meta.get("run_id") == state.get("run_id"):
                     if not isinstance(meta.get("plan_sha256"), str):
                         raise RuntimeError("isolated run has no bound plan digest; refuse approval/dispatch")
-                    self.plan_sha256 = (self._state_plan_digest(state) if state.get("plan_version", 1) > 1
-                                        else meta["plan_sha256"])
+                    plan_version = state.get("plan_version", 1)
+                    if plan_version > 1:
+                        # The approved plan digest identifies the submitted plan
+                        # representation. State migration may preserve fields
+                        # omitted by a patch (for example task detail), so a
+                        # digest recomputed from the merged state is a different
+                        # object and can strand an otherwise valid run on restart.
+                        # Recover the exact digest from this run/version's durable
+                        # Controller approval record, after validating its summary
+                        # against the authoritative DAG identity.
+                        with self._db() as db:
+                            rows = db.execute(
+                                "SELECT plan_sha256, summary FROM plan_approvals WHERE run_id=? AND plan_version=?",
+                                (state["run_id"], plan_version),
+                            ).fetchall()
+                        if not rows:
+                            patched = any(
+                                event.get("action") == "patch_plan"
+                                and event.get("result") == "accepted"
+                                and (event.get("controller_command") or {}).get("receipt", {}).get("plan_version") == plan_version
+                                for event in state.get("execution_log", [])
+                            )
+                            if not patched:
+                                raise RuntimeError("current plan has no accepted patch receipt; refuse approval recovery")
+                            # A crash may occur after the DAG commit but before
+                            # the new approval row is inserted. Reconstruct only
+                            # a pending request from the committed DAG. Dispatch
+                            # remains blocked until a user approves and consumes it.
+                            self.plan_sha256 = self._state_plan_digest(state)
+                            return
+                        if len(rows) != 1:
+                            raise RuntimeError("current plan approval record is ambiguous; refuse recovery")
+                        row = rows[0]
+                        try:
+                            summary = json.loads(row["summary"])
+                        except (TypeError, json.JSONDecodeError) as exc:
+                            raise RuntimeError("current plan approval summary is invalid; refuse recovery") from exc
+                        task_ids = [task["task_id"] for task in state["tasks"]]
+                        if (summary.get("plan_version") != plan_version
+                                or summary.get("objective") != state.get("objective")
+                                or summary.get("nodes") != task_ids):
+                            raise RuntimeError("current plan approval summary does not match authoritative DAG; refuse recovery")
+                        digest = row["plan_sha256"]
+                        if (not isinstance(digest, str) or len(digest) != 64
+                                or any(char not in "0123456789abcdef" for char in digest)):
+                            raise RuntimeError("current plan approval digest is invalid; refuse recovery")
+                        self.plan_sha256 = digest
+                    else:
+                        self.plan_sha256 = meta["plan_sha256"]
                     return
+            if not self.meta_path.exists() and self._recover_pristine_unregistered_run(state):
+                return
             # Do not attach controller mode to any pre-existing V4.1 run.
             raise RuntimeError("run folder contains a state file not marked as a V5 isolated run")
         state = helper.initialize(self.plan_path, self.state_path, "v5-controller")
         self.plan_sha256 = hashlib.sha256(self.plan_path.read_bytes()).hexdigest()
         self.meta_path.write_text(json.dumps({"mode": "isolated", "run_id": state["run_id"], "plan_sha256": self.plan_sha256, "created_at": utc_now()}, indent=2), encoding="utf-8")
+
+    def _recover_pristine_unregistered_run(self, state: dict[str, Any]) -> bool:
+        """Finish registration only after a crash between initial state and run metadata.
+
+        This intentionally excludes any run with a command, approval, plan patch,
+        claimed attempt, non-initial task state, or a plan/state identity mismatch.
+        """
+        if (state.get("revision") != 1 or state.get("plan_version") != 1
+                or len(state.get("execution_log", [])) != 1
+                or self.meta_path.exists()
+                or (self.run_dir / "controller-process.json").exists()
+                or (self.run_dir / "controller-startup-status.json").exists()):
+            return False
+        try:
+            plan = json.loads(self.plan_path.read_text(encoding="utf-8-sig"))
+            helper.validate_plan(plan)
+            v42_admission.validate_new_plan(plan)
+            helper.validate_state(state)
+        except (OSError, ValueError, KeyError, TypeError):
+            return False
+        if canonical_json(self._canonical_plan(plan)) != canonical_json(self._canonical_plan(state)):
+            return False
+        event = state["execution_log"][0]
+        if (event.get("action") != "initialize" or event.get("result") != "accepted"
+                or event.get("reason") != str(self.plan_path)):
+            return False
+        for task in state["tasks"]:
+            expected_status = "就绪" if not task.get("depends_on") else "等待依赖"
+            if (task.get("status") != expected_status or task.get("attempts") != 0
+                    or task.get("agent_id") is not None or task.get("dispatch_id") is not None
+                    or task.get("attempt_id") is not None or task.get("lease_epoch") != 0
+                    or task.get("artifact_paths") or task.get("review_receipts")
+                    or task.get("infrastructure_recovery_credits")):
+                return False
+        with self._db() as db:
+            for table in ("commands", "interactions", "plan_approvals"):
+                if db.execute(f"SELECT 1 FROM {table} LIMIT 1").fetchone():
+                    return False
+        lock_path = self.state_path.with_name(self.state_path.name + ".lock")
+        if lock_path.exists():
+            try:
+                contents = lock_path.read_text(encoding="utf-8")
+                first = contents.splitlines()[0]
+                if not first.startswith("pid="):
+                    return False
+                owner_pid = int(first[4:].split()[0])
+            except (OSError, ValueError, IndexError):
+                return False
+            try:
+                os.kill(owner_pid, 0)
+            except OSError as exc:
+                dead = (isinstance(exc, ProcessLookupError) or exc.errno == errno.ESRCH
+                        or getattr(exc, "winerror", None) in {87, 1168})
+                if not dead:
+                    return False
+            else:
+                return False
+            # Remove only the exact stale bootstrap lock after proving its PID is gone.
+            try:
+                if lock_path.read_text(encoding="utf-8") != contents:
+                    return False
+                os.unlink(lock_path)
+            except OSError:
+                return False
+        self.plan_sha256 = hashlib.sha256(self.plan_path.read_bytes()).hexdigest()
+        metadata = {"mode": "isolated", "run_id": state["run_id"],
+                    "plan_sha256": self.plan_sha256, "created_at": utc_now(),
+                    "recovered_initialization": True}
+        temp_path = self.meta_path.with_suffix(".json.tmp")
+        try:
+            temp_path.write_text(json.dumps(metadata, indent=2), encoding="utf-8")
+            os.replace(temp_path, self.meta_path)
+        except OSError:
+            try:
+                temp_path.unlink(missing_ok=True)
+            except OSError:
+                pass
+            return False
+        return True
 
     def _ensure_plan_approval(self) -> None:
         state = helper.read_state(self.state_path)
@@ -209,6 +394,12 @@ class Controller:
             summary = json.dumps({"objective": state["objective"], "nodes": ids, "plan_version": state.get("plan_version", 1)}, ensure_ascii=False, sort_keys=True)
             db.execute("INSERT INTO plan_approvals(request_id,run_id,plan_version,plan_sha256,summary,status,created_at,expires_at,updated_at) VALUES(?,?,?,?,?,?,?,?,?)", (str(uuid.uuid4()), state["run_id"], state.get("plan_version", 1), self.plan_sha256, summary, "pending", created.isoformat(), expires.isoformat(), created.isoformat()))
 
+    @staticmethod
+    def _assert_source_build_current() -> None:
+        """Refuse lifecycle writes when this process has stale loaded code."""
+        if RUNTIME_BUILD_FINGERPRINT != current_source_fingerprint():
+            raise RuntimeError("Controller source build mismatch; lifecycle writes fail closed")
+
     def plan_approval(self) -> dict[str, Any]:
         with self._db() as db:
             row = db.execute("SELECT * FROM plan_approvals WHERE run_id=? ORDER BY plan_version DESC, created_at DESC LIMIT 1", (self.run_id,)).fetchone()
@@ -223,6 +414,7 @@ class Controller:
                 "expires_at": row["expires_at"], "comment": (decision or {}).get("comment", "")}
 
     def submit_plan_decision(self, body: dict[str, Any]) -> dict[str, Any]:
+        self._assert_source_build_current()
         required = {"request_id", "run_id", "plan_version", "plan_sha256", "outcome", "comment"}
         if set(body) != required or body["outcome"] not in {"approved", "rejected", "modified", "closed"} or not isinstance(body["comment"], str):
             raise ValueError("invalid plan decision schema")
@@ -251,6 +443,7 @@ class Controller:
             return receipt
 
     def consume_plan_approval(self, identity: dict[str, Any]) -> dict[str, Any]:
+        self._assert_source_build_current()
         required = {"request_id", "run_id", "plan_version", "plan_sha256"}
         if set(identity) != required:
             raise ValueError("invalid approval consumption identity")
@@ -309,6 +502,10 @@ class Controller:
                         db.execute("UPDATE commands SET status='committed', result_json=?, updated_at=? WHERE command_id=?", (json.dumps(receipt, ensure_ascii=False), utc_now(), row["command_id"]))
                     else:
                         db.execute("UPDATE commands SET status='unknown', updated_at=? WHERE command_id=?", (utc_now(), row["command_id"]))
+                elif row["status"] == "rejected" and _is_precommit_revision_rejection(row["result_json"]):
+                    # _process rejected before entering the state mutation; preserve
+                    # the durable rejection when no state receipt exists.
+                    continue
                 elif row["status"] == "processing" and state["revision"] == expected:
                     db.execute("UPDATE commands SET status='retryable', updated_at=? WHERE command_id=?", (utc_now(), row["command_id"]))
                 else:
@@ -339,7 +536,7 @@ class Controller:
             if state.get("revision") != revision:
                 raise ValueError("snapshot filename/revision mismatch")
             nodes = []
-            status_map = {"已完成": "completed", "进行中": "running", "返工中": "rework", "待执行": "pending", "等待依赖": "waiting_dependencies", "就绪": "ready", "失败": "failed", "阻塞": "blocked", "需用户输入": "needs_user_input", "unknown": "unknown", "reconciling": "reconciling", "cancelled": "cancelled"}
+            status_map = {"已完成": "completed", "进行中": "running", "cancel_requested": "cancel_requested", "返工中": "rework", "待执行": "pending", "等待依赖": "waiting_dependencies", "就绪": "ready", "失败": "failed", "阻塞": "blocked", "需用户输入": "needs_user_input", "unknown": "unknown", "reconciling": "reconciling", "cancelled": "cancelled"}
             events_by_task: dict[str, list[dict[str, Any]]] = {task["task_id"]: [] for task in state["tasks"]}
             public_events: list[dict[str, Any]] = []
             for event in state.get("execution_log", []):
@@ -351,14 +548,17 @@ class Controller:
                     events_by_task[event["task_id"]].append(public)
             for task in state["tasks"]:
                 acceptance = task.get("acceptance_result")
-                nodes.append({"id": task["task_id"], "title": task["title"], "stage": task.get("stage") or None, "role": task.get("role") or None, "status": status_map.get(task["status"], "unknown"), "rawStatus": task["status"], "detail": task.get("detail") or None, "blockingReason": task.get("blocker_reason"), "input": None, "output": task.get("artifact_paths", []), "time": task.get("updated_at"), "icon": "◈", "agentId": task.get("agent_id"), "dispatchId": task.get("dispatch_id"), "attempts": task.get("attempts", 0), "dependsOn": task.get("depends_on", []), "acceptanceCriteria": task.get("acceptance_criteria", []), "events": events_by_task[task["task_id"]], "acceptance": acceptance, "acceptanceEvidence": acceptance.get("results", []) if isinstance(acceptance, dict) else None})
+                nodes.append({"id": task["task_id"], "title": task["title"], "stage": task.get("stage") or None, "role": task.get("role") or None, "status": status_map.get(task["status"], "unknown"), "rawStatus": task["status"], "detail": task.get("detail") or None, "blockingReason": task.get("blocker_reason"), "input": None, "output": task.get("artifact_paths", []), "time": task.get("updated_at"), "icon": "◈", "agentId": task.get("agent_id"), "dispatchId": task.get("dispatch_id"), "attempts": task.get("attempts", 0), "attemptProtocolVersion": task.get("attempt_protocol_version"), "attemptId": task.get("attempt_id"), "leaseEpoch": task.get("lease_epoch"), "executionBackend": task.get("execution_backend"), "threadId": task.get("thread_id"), "turnId": task.get("turn_id"), "cancellationRequested": task.get("cancellation_requested", False), "cancellationEvidence": task.get("cancellation_evidence", []), "reviewReceipts": task.get("review_receipts", []), "infrastructureRecoveryCredits": task.get("infrastructure_recovery_credits", []), "dependsOn": task.get("depends_on", []), "acceptanceCriteria": task.get("acceptance_criteria", []), "events": events_by_task[task["task_id"]], "acceptance": acceptance, "acceptanceEvidence": acceptance.get("results", []) if isinstance(acceptance, dict) else None})
             done = sum(t["status"] == "已完成" for t in state["tasks"])
             freshness = "confirmed_sync" if revision == self.authoritative_revision else "snapshot_lagging"
-            return {"ok": True, "runId": state["run_id"], "title": state["objective"], "subtitle": "V5 隔离 run · Controller 提交快照", "summary": f"revision {revision} · {done}/{len(nodes)} nodes accepted", "mode": "隔离状态 · 真实提交", "updated": state.get("updated_at"), "revision": revision, "planVersion": state.get("plan_version", 1), "snapshotStatus": self.snapshot_status, "freshness": freshness, "source": "isolated", "nodes": nodes, "edges": [[t["task_id"], child["task_id"]] for child in state["tasks"] for t in state["tasks"] if t["task_id"] in child.get("depends_on", [])], "approval": self.plan_approval(), "checkpoint": state.get("checkpoint"), "events": public_events[-30:]}
+            source_build = current_source_fingerprint()
+            build_status = "confirmed_match" if RUNTIME_BUILD_FINGERPRINT == source_build else "mismatch"
+            return {"ok": True, "runId": state["run_id"], "title": state["objective"], "subtitle": "V5 隔离 run · Controller 提交快照", "summary": f"revision {revision} · {done}/{len(nodes)} nodes accepted", "mode": "隔离状态 · 真实提交", "updated": state.get("updated_at"), "revision": revision, "planVersion": state.get("plan_version", 1), "snapshotStatus": self.snapshot_status, "freshness": freshness, "buildStatus": build_status, "executionReady": freshness == "confirmed_sync" and build_status == "confirmed_match", "source": "isolated", "controllerBuild": dict(RUNTIME_BUILD_FINGERPRINT), "sourceBuild": source_build, "nodes": nodes, "edges": [[t["task_id"], child["task_id"]] for child in state["tasks"] for t in state["tasks"] if t["task_id"] in child.get("depends_on", [])], "approval": self.plan_approval(), "checkpoint": state.get("checkpoint"), "events": public_events[-30:]}
         except Exception as exc:
             return {"ok": False, "error": {"kind": "snapshot_invalid", "message": type(exc).__name__}, "runId": None}
 
     def submit(self, command: dict[str, Any]) -> dict[str, Any]:
+        self._assert_source_build_current()
         if set(command) - COMMAND_FIELDS or not COMMAND_FIELDS.issubset(command):
             raise ValueError("command fields do not match schema")
         if command["schema_version"] != 1 or command["action"] not in ALLOWED_ACTIONS:
@@ -375,9 +575,15 @@ class Controller:
             datetime.fromisoformat(command["issued_at"].replace("Z", "+00:00"))
         except (ValueError, TypeError, AttributeError) as exc:
             raise ValueError("issued_at must be an ISO-8601 timestamp") from exc
-        allowed_data = {"start": set(), "claim": set(), "verify-deps": set(), "complete": {"result"}, "agent-link": {"agent_id"}, "block": {"reason"}, "fail": {"reason"}, "rework": {"reason"}, "retry": {"reason"}, "resume": set(), "reconcile": {"reason", "retry_unstarted", "result"}, "cancel": {"reason"}, "set-checkpoint": {"summary"}, "patch-plan": {"plan"}}
+        allowed_data = {"start": {"v42_claim_evidence"}, "claim": {"v42_claim_evidence"}, "verify-deps": set(), "complete": {"result", "execution_identity"}, "agent-link": {"execution_identity"}, "review": {"execution_identity", "reviewer_id", "decision", "evidence"}, "block": {"reason"}, "fail": {"reason", "execution_identity"}, "rework": {"reason"}, "retry": {"reason"}, "resume": set(), "reconcile": {"reason", "retry_unstarted", "result", "execution_identity", "outcome", "termination_evidence", "failure_evidence"}, "cancel": {"reason", "execution_identity", "outcome", "termination_evidence"}, "set-checkpoint": {"summary"}, "patch-plan": {"plan"}, "grant-infra-recovery": {"execution_identity", "evidence_path", "evidence_sha256"}}
         if set(command["data"]) - allowed_data[command["action"]]:
             raise ValueError("command data contains unsupported fields")
+        if command["action"] in {"complete", "agent-link", "review"} and "execution_identity" not in command["data"]:
+            raise ValueError(f"{command['action']} requires execution_identity")
+        if command["action"] == "reconcile" and command["data"].get("outcome") == "FAILED" and "execution_identity" not in command["data"]:
+            raise ValueError("FAILED reconciliation requires execution_identity")
+        if command["action"] == "reconcile" and command["data"].get("result") is not None and "execution_identity" not in command["data"]:
+            raise ValueError("reconcile with a result requires execution_identity")
         body = canonical_json(command)
         digest = hashlib.sha256(body).hexdigest()
         owner = False
@@ -438,8 +644,12 @@ class Controller:
                         else:
                             # No proven receipt: retain unknown on an advanced
                             # revision; only definitively pre-commit failures reject.
-                            status = "rejected" if state["revision"] == command["expected_revision"] else "unknown"
-                            db.execute("UPDATE commands SET status=?,result_json=?,updated_at=? WHERE command_id=? AND status!='committed'", (status, json.dumps({"error": str(exc)}, ensure_ascii=False), utc_now(), command["command_id"]))
+                            precommit_conflict = isinstance(exc, PrecommitRevisionConflict)
+                            status = "rejected" if precommit_conflict or state["revision"] == command["expected_revision"] else "unknown"
+                            error_result = {"error": str(exc)}
+                            if precommit_conflict:
+                                error_result["precommit_revision_conflict"] = True
+                            db.execute("UPDATE commands SET status=?,result_json=?,updated_at=? WHERE command_id=? AND status!='committed'", (status, json.dumps(error_result, ensure_ascii=False), utc_now(), command["command_id"]))
                     if committed:
                         output["value"] = receipt
                     else:
@@ -450,22 +660,115 @@ class Controller:
                 done.set()
                 self.queue.task_done()
 
+    def _stored_claim_context(self, task_id: str, task: dict[str, Any]) -> dict[str, Any]:
+        """Read the exact committed claim and V4.2 proof ref from Controller SQLite."""
+        matches = []
+        with self._db() as db:
+            rows = db.execute("SELECT body_json,result_json,status FROM commands WHERE status='committed' ORDER BY received_at").fetchall()
+        for row in rows:
+            try:
+                command = json.loads(row["body_json"])
+                receipt = json.loads(row["result_json"])
+            except (TypeError, json.JSONDecodeError):
+                continue
+            if (command.get("action") not in {"claim", "start"} or command.get("task_id") != task_id
+                    or receipt.get("run_id") != self.run_id
+                    or receipt.get("task_id") != task_id
+                    or receipt.get("attempt_id") != task.get("attempt_id")
+                    or receipt.get("lease_epoch") != task.get("lease_epoch")
+                    or receipt.get("dispatch_id") != task.get("dispatch_id")):
+                continue
+            reference = (command.get("data") or {}).get("v42_claim_evidence")
+            if isinstance(reference, dict):
+                matches.append({"command": command, "receipt": receipt, "reference": reference})
+        if len(matches) != 1:
+            raise ValueError("current V4.2 attempt lacks one unambiguous durable Controller claim proof")
+        entry = matches[0]
+        view = self.view()
+        node = next((item for item in view.get("nodes", []) if item.get("id") == task_id), {})
+        if node.get("stage") == "v42_docx":
+            kind = "version_binding"
+        else:
+            kind = "dispatch_gate"
+        return {**entry, "kind": kind}
+
     def _process(self, command: dict[str, Any]) -> dict[str, Any]:
+        self._assert_source_build_current()
         state = self._state()
         if command["run_id"] != state["run_id"]:
             raise ValueError("run_id mismatch")
         if command["plan_version"] != state.get("plan_version", 1):
             raise ValueError("plan_version mismatch")
         if command["expected_revision"] != state["revision"]:
-            raise ValueError(f"revision conflict; current={state['revision']}")
+            raise PrecommitRevisionConflict(f"revision conflict; current={state['revision']}")
         action = command["action"]
-        if action in {"claim", "start", "patch-plan"}:
+        if action in {"claim", "start"}:
+            v42_admission.validate_dispatch_plan(v42_admission.plan_from_state(state))
+        if action in {"claim", "start", "patch-plan", "grant-infra-recovery"}:
             approval = self.plan_approval()
             if approval.get("status") != "consumed" or approval.get("plan_version") != state.get("plan_version", 1) or approval.get("plan_sha256") != self.plan_sha256:
                 raise ValueError("plan approval is not consumed for this run and plan version")
         data = command["data"]
         body_hash = hashlib.sha256(canonical_json(command)).hexdigest()
-        args = argparse.Namespace(command=action, state=self.state_path, executor="v5-controller", expected_revision=command["expected_revision"], task_id=command.get("task_id"), reason=data.get("reason", ""), agent_id=data.get("agent_id"), result_file=None, reconcile=False, summary=data.get("summary", ""), run_id=command["run_id"], retry_unstarted=False, command_id=command["command_id"], command_body_hash=body_hash)
+        args = argparse.Namespace(command=action, state=self.state_path, executor="v5-controller", expected_revision=command["expected_revision"], task_id=command.get("task_id"), reason=data.get("reason", ""), agent_id=data.get("agent_id"), execution_identity=data.get("execution_identity"), reviewer_id=data.get("reviewer_id"), decision=data.get("decision"), review_evidence=data.get("evidence"), result_file=None, reconcile=False, summary=data.get("summary", ""), cancel_outcome=data.get("outcome"), termination_evidence=data.get("termination_evidence"), failure_evidence=data.get("failure_evidence"), run_id=command["run_id"], retry_unstarted=False, command_id=command["command_id"], command_body_hash=body_hash, run_dir=self.run_dir, evidence_path=None, evidence_sha256=data.get("evidence_sha256", ""))
+        if action in {"claim", "start"}:
+            gate_view = self.view()
+            node = next((item for item in gate_view.get("nodes", []) if item.get("id") == command.get("task_id")), {})
+            if v42_admission.is_answer_task(node) or v42_admission.is_document_task(node):
+                v42_admission.validate_claim_evidence(
+                    self.run_dir, gate_view, command.get("task_id"), data.get("v42_claim_evidence"))
+        if action in {"complete", "reconcile"} and data.get("result") is not None:
+            node_state = next((item for item in state["tasks"] if item.get("task_id") == command.get("task_id")), {})
+            v42_marked = (node_state.get("stage") in v42_admission.V42_STAGES
+                          or v42_admission.is_answer_task(node_state))
+            if action == "reconcile" and v42_marked:
+                if node_state.get("stage") != "v42_source_lock":
+                    raise ValueError("V4.2 result reconciliation is limited to terminal source-lock attempts")
+                terminal_evidence = data.get("termination_evidence")
+                if (not isinstance(terminal_evidence, list) or not terminal_evidence
+                        or any(not isinstance(item, str) or not item.strip() for item in terminal_evidence)):
+                    raise ValueError("V4.2 source reconciliation requires native terminal evidence")
+                gate_view = self.view()
+                v42_admission.validate_completion_evidence(
+                    self.run_dir, gate_view, command.get("task_id"), data, None,
+                    allow_source_reconcile=True)
+            if v42_marked and action != "reconcile":
+                gate_view = self.view()
+                claim_context = None
+                if (v42_admission.is_answer_task(node_state)
+                        or v42_admission.is_document_task(node_state)):
+                    claim_context = self._stored_claim_context(command.get("task_id"), node_state)
+                v42_admission.validate_completion_evidence(
+                    self.run_dir, gate_view, command.get("task_id"), data, claim_context)
+        if action == "grant-infra-recovery":
+            if set(data) != {"execution_identity", "evidence_path", "evidence_sha256"}:
+                raise ValueError("grant-infra-recovery requires execution_identity, evidence_path and evidence_sha256 only")
+            candidate = Path(data["evidence_path"])
+            if not candidate.is_absolute():
+                candidate = self.run_dir / candidate
+            if candidate.is_symlink():
+                raise ValueError("infrastructure recovery evidence cannot be a symlink")
+            candidate = candidate.resolve()
+            try:
+                candidate.relative_to(self.run_dir.resolve())
+            except ValueError as exc:
+                raise ValueError("infrastructure recovery evidence must be inside this run") from exc
+            args.evidence_path = str(candidate)
+        if action == "reconcile" and data.get("outcome") == "FAILED":
+            failure_evidence = data.get("failure_evidence")
+            if not isinstance(failure_evidence, dict) or set(failure_evidence) != {"path", "sha256"}:
+                raise ValueError("FAILED reconciliation requires failure_evidence {path, sha256}")
+            candidate = Path(failure_evidence["path"])
+            if not candidate.is_absolute():
+                candidate = self.run_dir / candidate
+            if candidate.is_symlink():
+                raise ValueError("infrastructure recovery evidence cannot be a symlink")
+            candidate = candidate.resolve()
+            try:
+                candidate.relative_to(self.run_dir.resolve())
+            except ValueError as exc:
+                raise ValueError("infrastructure recovery evidence must be inside this run") from exc
+            args.failure_evidence = {"path": str(candidate), "sha256": failure_evidence["sha256"]}
         if action == "patch-plan":
             if command.get("task_id") is not None:
                 raise ValueError("patch-plan must not target an individual task")
@@ -473,6 +776,8 @@ class Controller:
             if not isinstance(plan, dict) or set(plan) != {"objective", "limits", "tasks"}:
                 raise ValueError("patch-plan requires objective, limits and tasks only")
             helper.validate_plan(plan)
+            current_view = self.view()
+            v42_admission.validate_plan_patch(plan, current_view, v42_admission.plan_from_state(state))
             if any(set(task) - {"task_id", "title", "stage", "depends_on", "acceptance_criteria"} for task in plan["tasks"]):
                 raise ValueError("patch-plan contains unsupported task fields")
             if self._canonical_plan(plan) == self._canonical_plan(state):
@@ -564,6 +869,7 @@ class Controller:
         return result
 
     def interaction(self, body: dict[str, Any]) -> dict[str, Any]:
+        self._assert_source_build_current()
         required = {"request_id", "kind", "outcome", "payload"}
         if set(body) != required or body["kind"] not in {"plan", "node_input"} or body["outcome"] not in {"approved", "rejected", "modified", "cancelled", "closed"}:
             raise ValueError("invalid isolated interaction")
@@ -632,7 +938,7 @@ class Handler(BaseHTTPRequestHandler):
             self._send(401, {"error": "unauthorized"}); return
         if path == "/health":
             controller = self.server.controller
-            self._send(200, {"ok": True, "run_id": controller.run_id, "revision": controller.authoritative_revision, "pid": os.getpid(), "mutex": "owned", "snapshot_status": controller.snapshot_status}); return
+            self._send(200, {"ok": True, "run_id": controller.run_id, "revision": controller.authoritative_revision, "pid": os.getpid(), "mutex": "owned", "snapshot_status": controller.snapshot_status, "controller_build": dict(RUNTIME_BUILD_FINGERPRINT), "source_build": current_source_fingerprint()}); return
         if path == "/view":
             view = self.server.controller.view()
             self._send(200 if view.get("ok") else 503, view); return

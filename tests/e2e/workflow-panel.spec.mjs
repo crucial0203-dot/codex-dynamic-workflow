@@ -34,6 +34,23 @@ test('normal connection shows the bound run, revision, role, stage and task deta
   await expect(connection.locator('.connection-list dd').nth(2)).toHaveText(String(initialView.revision));
 });
 
+test('a ready V4.2 DOCX node is displayed as blocked when its run-bound prebuild gate is blocked', async ({ page, controller }) => {
+  await page.route('**/view', async route => {
+    const response = await route.fetch();
+    const payload = await response.json();
+    payload.nodes[0].stage = 'v42_docx';
+    payload.nodes[0].status = 'ready';
+    payload.nodes[0].rawStatus = '就绪';
+    payload.checkpoint = { operator_summary: JSON.stringify({
+      schema: 'v42_gate_status.v1', run_id: controller.runId,
+      phase: 'prebuild', passed: false, gate_status: 'BLOCKED'
+    }) };
+    await route.fulfill({ response, json: payload });
+  });
+  await page.goto(`${controller.baseURL}/?run_id=${controller.runId}`);
+  await expect(page.locator('[data-node-id="browser-state"]')).toContainText('V4.2 门禁阻断');
+});
+
 test('automatically refreshes the visible revision after a Controller commit', async ({ page, controller }) => {
   const initialView = await controller.request('/view');
   await page.goto(`${controller.baseURL}/?run_id=${controller.runId}`);

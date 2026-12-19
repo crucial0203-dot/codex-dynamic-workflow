@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import argparse
+import importlib.util
 import json
 import os
 import secrets
@@ -54,6 +55,12 @@ def auth_request(url: str, token: str, route: str, body: dict | None = None, tim
         return json.loads(response.read().decode("utf-8"))
 
 
+def verify_loaded_build(payload: dict, loaded_key: str, source_key: str) -> None:
+    loaded, source = payload.get(loaded_key), payload.get(source_key)
+    if not isinstance(loaded, dict) or not isinstance(source, dict) or loaded != source:
+        raise RuntimeError("Controller loaded build does not match current source files; launch is NOT_VERIFIED")
+
+
 def edge_exe() -> str:
     found = shutil.which("msedge.exe")
     if found:
@@ -76,6 +83,22 @@ def inside_root(path: Path) -> Path:
     except ValueError as exc:
         raise ValueError("run/plan path must stay inside this isolated V5 project") from exc
     return path
+
+
+def validate_plan_file(path: Path) -> None:
+    """Use the Controller's validator before the launcher creates run files."""
+    if not path.is_file():
+        raise FileNotFoundError("Plan file does not exist inside the V5 project.")
+    spec = importlib.util.spec_from_file_location(
+        "v5_launcher_workflow_state", ROOT / "controller" / "state" / "workflow_state.py"
+    )
+    if spec is None or spec.loader is None:
+        raise RuntimeError("Controller plan validator is unavailable.")
+    module = importlib.util.module_from_spec(spec)
+    sys.modules[spec.name] = module
+    spec.loader.exec_module(module)
+    plan = json.loads(path.read_text(encoding="utf-8"))
+    module.validate_plan(plan)
 
 
 def read_ready(stdout: Path, process: subprocess.Popen, timeout: float = 15) -> dict:
@@ -111,6 +134,7 @@ def verify_health(url: str, token: str, run_id: str, pid: int, process: subproce
             health = auth_request(url, token, "/health", timeout=1)
             if health.get("run_id") != run_id or health.get("pid") != pid or health.get("mutex") != "owned":
                 raise RuntimeError("Controller health identity did not match the READY event")
+            verify_loaded_build(health, "controller_build", "source_build")
             return health
         except (OSError, urllib.error.URLError, TimeoutError) as exc:
             last_error = exc
@@ -118,13 +142,49 @@ def verify_health(url: str, token: str, run_id: str, pid: int, process: subproce
     raise RuntimeError(f"Controller health check failed after READY: {type(last_error).__name__}: {last_error}")
 
 
+def verify_view(url: str, token: str, run_id: str, process: subprocess.Popen | None = None) -> dict:
+    """Require a real authenticated Controller snapshot before reporting service_ready."""
+    if process is not None and process.poll() is not None:
+        raise RuntimeError(f"Controller exited with code {process.returncode} before view verification")
+    view = auth_request(url, token, "/view", timeout=2)
+    if view.get("ok") is not True or view.get("runId") != run_id or type(view.get("revision")) is not int:
+        raise RuntimeError("Controller /view did not confirm the READY run identity and revision")
+    verify_loaded_build(view, "controllerBuild", "sourceBuild")
+    return view
+
+
+def write_startup_status(run_dir: Path, status: str, *, run_id: str, pid: int | None = None,
+                         revision: int | None = None, error: str | None = None) -> None:
+    atomic_json(run_dir / "controller-startup-status.json", {
+        "status": status,
+        "run_id": run_id,
+        "controller_pid": pid,
+        "revision": revision,
+        "checked_at": datetime.now(timezone.utc).isoformat(),
+        "error": error,
+    })
+
+
 def launch(args: argparse.Namespace) -> int:
     if os.name != "nt":
         raise RuntimeError("The V5 desktop launcher is supported on Windows only.")
+    plan = inside_root(Path(args.plan or (ROOT / "controller" / "demo-plan.json")))
+    validate_plan_file(plan)
+    if not args.run_dir:
+        # New V4.2 plans must expose the early review check. Never apply this
+        # added client-side rule to resuming an already approved historical run.
+        from v42_plan_checks import validate_new_document_plan, validate_new_source_plan
+        new_plan = json.loads(plan.read_text(encoding="utf-8-sig"))
+        validate_new_document_plan(new_plan)
+        validate_new_source_plan(new_plan)
     if args.run_dir:
         run_dir = inside_root(Path(args.run_dir))
-        if not (run_dir / "state.json").is_file() or not (run_dir / "v5-run.json").is_file():
-            raise FileNotFoundError("Selected folder is not a registered isolated V5 run.")
+        if not (run_dir / "state.json").is_file():
+            raise FileNotFoundError("Selected folder has no Controller state to resume.")
+        # A state file can be durably written just before a host shim blocks
+        # StateLock cleanup and prevents v5-run.json from being written. The
+        # Controller performs strict pristine-run identity checks before it
+        # can register or expose any approval. Other unregistered folders fail closed.
     else:
         stamp = datetime.now().strftime("%Y%m%d-%H%M%S-%f")
         run_dir = inside_root(ROOT / "runs" / f"daily-{stamp}")
@@ -148,22 +208,28 @@ def launch(args: argparse.Namespace) -> int:
             record = None
     process = None
     if not record:
-        plan = inside_root(Path(args.plan or (ROOT / "controller" / "demo-plan.json")))
-        if not plan.is_file():
-            raise FileNotFoundError("Plan file does not exist inside the V5 project.")
         stamp = datetime.now().strftime("%Y%m%d-%H%M%S-%f")
         stdout, stderr = run_dir / f"controller-{stamp}.stdout.log", run_dir / f"controller-{stamp}.stderr.log"
-        command = [sys.executable, "-u", str(ROOT / "controller" / "service.py"), "--run-dir", str(run_dir), "--port", str(restart_port), "--serve-ui", "--token-file", str(token_path), "--plan", str(plan)]
+        command = [sys.executable, "-E", "-u", str(ROOT / "controller" / "service.py"), "--run-dir", str(run_dir), "--port", str(restart_port), "--serve-ui", "--token-file", str(token_path), "--plan", str(plan)]
         # The child inherits its own handles. Close the parent's handles even
         # when Popen raises; Windows otherwise locks the temporary log files.
         with stdout.open("w", encoding="utf-8") as out_handle, stderr.open("w", encoding="utf-8") as err_handle:
             process = subprocess.Popen(command, cwd=ROOT, stdin=subprocess.DEVNULL, stdout=out_handle, stderr=err_handle, creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
         ready = read_ready(stdout, process)
-        health = verify_health(ready["url"], token, ready["run_id"], ready["pid"], process)
+        try:
+            health = verify_health(ready["url"], token, ready["run_id"], ready["pid"], process)
+            view = verify_view(ready["url"], token, ready["run_id"], process)
+        except Exception as exc:
+            write_startup_status(run_dir, "NOT_VERIFIED", run_id=ready["run_id"], pid=ready["pid"], error=f"{type(exc).__name__}: {exc}")
+            raise
         record = {"pid": ready["pid"], "run_id": ready["run_id"], "url": ready["url"], "mode": "edge-app", "controller_log": str(stdout), "token_file": str(token_path), "started_at": datetime.now(timezone.utc).isoformat()}
-        atomic_json(record_path, record)
     else:
-        health = verify_health(record["url"], token, record["run_id"], record["pid"])
+        try:
+            health = verify_health(record["url"], token, record["run_id"], record["pid"])
+            view = verify_view(record["url"], token, record["run_id"])
+        except Exception as exc:
+            write_startup_status(run_dir, "NOT_VERIFIED", run_id=record["run_id"], pid=record["pid"], error=f"{type(exc).__name__}: {exc}")
+            raise
     ui_url = record["url"].rstrip("/") + "/?" + urllib.parse.urlencode({"run_id": record["run_id"]})
     if args.browser:
         browser_process = subprocess.Popen([edge_exe(), ui_url], close_fds=True)
@@ -171,7 +237,17 @@ def launch(args: argparse.Namespace) -> int:
     else:
         browser_process = subprocess.Popen([edge_exe(), f"--app={ui_url}"], close_fds=True)
         mode = "edge-app-window"
-    print(json.dumps({"status": "service_ready", "browser_launch": "requested", "mode": mode, "run_id": record["run_id"], "url": ui_url, "controller_pid": record["pid"], "browser_launcher_pid": browser_process.pid, "health_check": health, "run_dir": str(run_dir)}, ensure_ascii=False, indent=2))
+    try:
+        # The browser launch is asynchronous; re-read the authoritative view
+        # immediately before returning service_ready so dispatch cannot proceed
+        # on READY or /health alone.
+        view = verify_view(record["url"], token, record["run_id"], process)
+    except Exception as exc:
+        write_startup_status(run_dir, "NOT_VERIFIED", run_id=record["run_id"], pid=record["pid"], error=f"{type(exc).__name__}: {exc}")
+        raise RuntimeError(f"Controller became unavailable after service_ready; dispatch blocked: {type(exc).__name__}: {exc}") from exc
+    write_startup_status(run_dir, "VERIFIED", run_id=record["run_id"], pid=record["pid"], revision=view["revision"])
+    atomic_json(record_path, record)
+    print(json.dumps({"status": "service_ready", "browser_launch": "requested", "mode": mode, "run_id": record["run_id"], "url": ui_url, "controller_pid": record["pid"], "browser_launcher_pid": browser_process.pid, "health_check": health, "view_check": {"run_id": view["runId"], "revision": view["revision"], "ok": view["ok"]}, "run_dir": str(run_dir)}, ensure_ascii=False, indent=2))
     return 0
 
 

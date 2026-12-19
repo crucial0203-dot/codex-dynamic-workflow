@@ -1,0 +1,3 @@
+# Python dependency used by V5.4 plan/schema validation and controller tests.
+# Install into an isolated environment: python -m pip install -r requirements-test.txt
+jsonschema==4.26.0

@@ -74,7 +74,7 @@ ipcMain.handle('workflow:get-snapshot', async () => {
   catch (error) { lastView = null; return { ok: false, error: { kind: 'disconnected', message: error.message }, runId: null }; }
 });
 ipcMain.handle('workflow:command', async (_event, command) => {
-  const allowed = new Set(['verify-deps', 'start', 'claim', 'complete', 'block', 'fail', 'rework', 'retry', 'agent-link', 'resume', 'reconcile', 'cancel', 'set-checkpoint']);
+  const allowed = new Set(['verify-deps', 'start', 'claim', 'complete', 'block', 'fail', 'rework', 'retry', 'agent-link', 'review', 'resume', 'reconcile', 'cancel', 'set-checkpoint']);
   if (!command || !allowed.has(command.action) || typeof command.command_id !== 'string' || typeof command.run_id !== 'string') throw new Error('Rejected IPC command schema');
   return request('/command', 'POST', command);
 });

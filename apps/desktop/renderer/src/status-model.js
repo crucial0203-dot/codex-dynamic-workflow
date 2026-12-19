@@ -34,9 +34,34 @@ export const statusDefinitions = {
 };
 
 export function statusOf(node) {
+  if (node?.uiStatus && typeof node.uiStatus === 'object' && node.uiStatus.category) return node.uiStatus;
   const raw = node?.rawStatus;
   const key = raw && statusDefinitions[raw] ? raw : node?.status;
   return statusDefinitions[key] || { label: '未知状态', category: 'unknown', tone: 'muted', raw: raw || node?.status || 'unknown' };
+}
+
+export function projectGateStatus(workflow) {
+  if (!workflow || !Array.isArray(workflow.nodes)) return workflow;
+  const checkpoint = workflow.checkpoint;
+  let gate = checkpoint?.operator_summary;
+  if (typeof gate === 'string') {
+    try { gate = JSON.parse(gate); } catch { gate = null; }
+  }
+  const validPassingGate = gate?.schema === 'v42_gate_status.v1'
+    && gate?.run_id === workflow.runId
+    && gate?.phase === 'prebuild'
+    && gate?.passed === true
+    && ['PASSED', 'PASSED_WITH_EXCEPTION'].includes(gate?.gate_status);
+  const blocked = gate?.schema === 'v42_gate_status.v1'
+    && gate?.run_id === workflow.runId
+    && gate?.phase === 'prebuild'
+    && (gate?.passed !== true || !['PASSED', 'PASSED_WITH_EXCEPTION'].includes(gate?.gate_status));
+  return {
+    ...workflow,
+    nodes: workflow.nodes.map(node => node.stage === 'v42_docx' && !validPassingGate
+      ? { ...node, uiStatus: { label: blocked ? 'V4.2 门禁阻断' : '等待 V4.2 生成前门禁', category: 'blocked', tone: 'danger' } }
+      : node)
+  };
 }
 
 export function dependencyReadiness(workflow, task) {
@@ -58,6 +83,9 @@ export function dependencyReadiness(workflow, task) {
 
 export function snapshotFreshness(workflow, now = Date.now()) {
   if (!workflow) return { key: 'unavailable', label: '没有可信状态快照' };
+  if (workflow.buildStatus === 'mismatch' || workflow.executionReady === false) {
+    return { key: 'unknown', label: 'Controller 代码版本不匹配，工作流执行未验证' };
+  }
   if (workflow.freshness !== 'confirmed_sync') return { key: 'unknown', label: '快照新鲜度未知' };
   const active = (workflow.nodes || []).some(node => ['running', 'claimed', 'reconciling', 'unknown'].includes(statusOf(node).category));
   const updated = Date.parse(workflow.updated || '');
@@ -109,7 +137,8 @@ export function localizedEventLabel(event) {
   const translations = {
     claim: '认领', accepted: '通过', rejected: '未通过', complete: '提交结果', start: '开始',
     'agent-link': '关联 Agent', agent_link: '关联 Agent', fail: '失败', retry: '重试',
-    'verify-deps': '依赖校验', dependency_unlocked: '依赖已解锁'
+    'verify-deps': '依赖校验', dependency_unlocked: '依赖已解锁', review: '复核', rework: '返工',
+    'patch-plan': '调整计划', cancel: '取消', resume: '恢复', reconcile: '对账', 'set-checkpoint': '保存检查点'
   };
   return event.split(' · ').map(part => translations[part] || part).join(' · ');
 }

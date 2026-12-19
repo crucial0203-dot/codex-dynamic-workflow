@@ -170,7 +170,7 @@ __pycache__/
 # Playwright browser regression artifacts and disposable test runs
 test-results/
 playwright-report/
-test-tmp/playwright-e2e/
+test-tmp/
 
 # Local E2E evidence may contain ephemeral run identifiers, PIDs, and auth traces
 evidence/playwright-e2e/

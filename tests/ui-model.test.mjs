@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
-import { assertBoundRun, dependencyReadiness, filterNodes, localizedDateTime, localizedEventLabel, localizedSnapshotStatus, localizedSummary, snapshotFreshness, statusOf, summarizeNodes } from '../apps/desktop/renderer/src/status-model.js';
+import { assertBoundRun, dependencyReadiness, filterNodes, localizedDateTime, localizedEventLabel, localizedSnapshotStatus, localizedSummary, projectGateStatus, snapshotFreshness, statusOf, summarizeNodes } from '../apps/desktop/renderer/src/status-model.js';
 import { elkInput, graphTopology } from '../apps/desktop/renderer/src/graph-model.js';
 import { clearLayoutCacheForTest, layoutGraph } from '../apps/desktop/renderer/src/layout-service.js';
 import { shouldFitInitialViewport } from '../apps/desktop/renderer/src/viewport-policy.js';
@@ -37,6 +37,23 @@ test('the view contract requires an exact run binding and rejects mismatches', (
   assert.equal(assertBoundRun({ run_id: 'run-7' }, 'run-7'), true);
   assert.throws(() => assertBoundRun({ runId: 'run-8' }, 'run-7'), /run_id/);
   assert.throws(() => assertBoundRun({ runId: 'run-7' }, ''), /缺少 run_id/);
+});
+
+test('a V4.2 DOCX node is not displayed as ready without a passing run-bound prebuild gate', () => {
+  const base = { runId: 'run-1', nodes: [{ id: 'DOCX', stage: 'v42_docx', rawStatus: '就绪' }] };
+  assert.equal(statusOf(projectGateStatus(base).nodes[0]).category, 'blocked');
+  const blocked = projectGateStatus({ ...base, checkpoint: { operator_summary: JSON.stringify({
+    schema: 'v42_gate_status.v1', run_id: 'run-1', phase: 'prebuild', passed: false, gate_status: 'BLOCKED'
+  }) } });
+  assert.equal(statusOf(blocked.nodes[0]).label, 'V4.2 门禁阻断');
+  const passed = projectGateStatus({ ...base, checkpoint: { operator_summary: JSON.stringify({
+    schema: 'v42_gate_status.v1', run_id: 'run-1', phase: 'prebuild', passed: true, gate_status: 'PASSED'
+  }) } });
+  assert.equal(statusOf(passed.nodes[0]).label, '就绪');
+  const wrongRun = projectGateStatus({ ...base, checkpoint: { operator_summary: JSON.stringify({
+    schema: 'v42_gate_status.v1', run_id: 'other-run', phase: 'prebuild', passed: true, gate_status: 'PASSED'
+  }) } });
+  assert.equal(statusOf(wrongRun.nodes[0]).category, 'blocked');
 });
 
 test('summaries and Controller event labels are localized without inventing status', () => {
@@ -137,6 +154,14 @@ test('active stale snapshot is not described as live Agent execution', () => {
   assert.equal(snapshotFreshness({ freshness: 'snapshot_lagging', updated: old, nodes: [{ rawStatus: '进行中' }] }).key, 'unknown');
   assert.equal(snapshotFreshness({ freshness: 'confirmed_sync', updated: old, nodes: [{ rawStatus: '已完成' }] }).key, 'fresh');
   assert.equal(snapshotFreshness({ freshness: 'confirmed_sync', nodes: [{ rawStatus: '进行中' }] }).key, 'unknown');
+});
+
+test('source build drift is not displayed as an executable workflow', () => {
+  const view = { freshness: 'confirmed_sync', buildStatus: 'mismatch', executionReady: false,
+    nodes: [{ rawStatus: '就绪' }] };
+  assert.deepEqual(snapshotFreshness(view), {
+    key: 'unknown', label: 'Controller 代码版本不匹配，工作流执行未验证'
+  });
 });
 
 test('light theme styles cover the document canvas and disconnected screen', async () => {
