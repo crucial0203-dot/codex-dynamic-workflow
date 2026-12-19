@@ -162,13 +162,41 @@ def validate_graph(graph: dict[str, list[str]]) -> None:
         visit(node)
 
 
+def dispatch_view(state: dict[str, Any]) -> dict[str, Any]:
+    """Compute the advisory queue in plan order, indexing dependencies once."""
+    tasks = state["tasks"]
+    limits = workflow_limits(state.get("limits"))
+    statuses = {task["task_id"]: task["status"] for task in tasks}
+    uncertain = [key for key, status in statuses.items() if status in {"unknown", "reconciling"}]
+    running = sum(status == "进行中" for status in statuses.values())
+    slots = 0 if uncertain else max(0, limits["max_parallel_tasks"] - running)
+    candidates, exhausted = [], []
+    for task in tasks:
+        if task["status"] not in {"就绪", "返工中"}:
+            continue
+        if not all(statuses[dep] == "已完成" for dep in task["depends_on"]):
+            continue
+        if task["attempts"] >= limits["max_attempts_per_task"]:
+            exhausted.append(task["task_id"])
+        else:
+            candidates.append(task["task_id"])
+    ready = candidates[:slots]
+    action = "reconcile" if uncertain else ("dispatch" if ready else
+             ("wait_for_agents" if running else "await_or_finish"))
+    return {
+        "limits": limits, "available_parallel_slots": slots, "action": action,
+        "ready_tasks": ready, "queued_tasks": candidates[slots:],
+        "exhausted_tasks": exhausted, "uncertain_tasks": uncertain,
+        "active_tasks": [{"task_id": task["task_id"], "status": task["status"],
+                          "agent_id": task.get("agent_id")} for task in tasks
+                         if task["status"] in {"进行中", "unknown", "reconciling"}],
+    }
+
+
 def update_checkpoint(state: dict[str, Any]) -> None:
     """Keep a compact recovery summary beside the append-only event history."""
-    tasks = state.get("tasks", [])
-    states = {task.get("task_id"): task.get("status") for task in tasks}
-    ready = [task["task_id"] for task in tasks if task.get("status") in {"就绪", "返工中"}
-             and all(states.get(dep) == "已完成" for dep in task.get("depends_on", []))]
-    uncertain = [task["task_id"] for task in tasks if task.get("status") in {"unknown", "reconciling"}]
+    tasks = state["tasks"]
+    view = dispatch_view(state)
     prior_summary = state.get("checkpoint", {}).get("operator_summary") if isinstance(state.get("checkpoint"), dict) else None
     state["checkpoint"] = {
         "at": state.get("updated_at", now()), "run_id": state.get("run_id"),
@@ -177,12 +205,12 @@ def update_checkpoint(state: dict[str, Any]) -> None:
         "plan_version": state.get("plan_version", 1),
         "completed": [task["task_id"] for task in tasks if task.get("status") == "已完成"],
         "pending": [task["task_id"] for task in tasks if task.get("status") not in {"已完成", "cancelled"}],
-        "uncertain": uncertain, "ready": ready,
+        "uncertain": view["uncertain_tasks"], "ready": view["ready_tasks"] + view["queued_tasks"],
+        "exhausted": view["exhausted_tasks"],
         "failures": {task["task_id"]: {"status": task.get("status"), "reason": task.get("blocker_reason")}
                      for task in tasks if task.get("status") in {"失败", "阻塞", "需用户输入", "unknown", "reconciling"}},
         "artifacts": {task["task_id"]: task.get("artifact_paths", []) for task in tasks if task.get("artifact_paths")},
-        "next_action": "reconcile" if uncertain else ("dispatch" if ready else
-                       ("wait_for_agents" if any(task.get("status") == "进行中" for task in tasks) else "await_user_or_finish")),
+        "next_action": "await_user_or_finish" if view["action"] == "await_or_finish" else view["action"],
     }
     if prior_summary:
         state["checkpoint"]["operator_summary"] = prior_summary
@@ -475,15 +503,14 @@ def mutate(state_path: Path, args: argparse.Namespace) -> dict[str, Any]:
             if args.command == "resume":
                 if args.run_id and state["run_id"] != args.run_id:
                     raise ValueError(f"run_id mismatch: requested {args.run_id}, found {state['run_id']}")
-                uncertain = []
                 for node in state["tasks"]:
                     if node["status"] == "进行中":
                         old = node["status"]
                         node["status"] = "unknown"
                         node["blocker_reason"] = "会话恢复时需核对子 Agent 与产物；禁止盲目重派"
-                        uncertain.append(node["task_id"])
                         add_event(state, executor=executor, action="resume_uncertain", task_id=node["task_id"],
                                   result="reconciling_required", reason=node["blocker_reason"], from_status=old, to_status="unknown")
+                uncertain = dispatch_view(state)["uncertain_tasks"]
                 add_event(state, executor=executor, action="resume", task_id=None, result="accepted",
                           reason=f"uncertain={uncertain}")
                 record_controller_receipt(state, args, executor, task_id)
@@ -504,8 +531,10 @@ def mutate(state_path: Path, args: argparse.Namespace) -> dict[str, Any]:
                 limits = workflow_limits(state.get("limits"))
                 if task["attempts"] >= limits["max_attempts_per_task"]:
                     raise ValueError(f"attempt limit reached for {task_id}: {limits['max_attempts_per_task']}")
-                active = sum(node["status"] == "进行中" for node in state["tasks"])
-                if active >= limits["max_parallel_tasks"]:
+                view = dispatch_view(state)
+                if view["uncertain_tasks"]:
+                    raise ValueError(f"reconcile unresolved tasks before dispatch: {view['uncertain_tasks']}")
+                if not view["available_parallel_slots"]:
                     raise ValueError(f"parallel task limit reached: {limits['max_parallel_tasks']}")
                 task["status"] = "进行中"
                 task["attempts"] += 1
@@ -704,22 +733,9 @@ def main(argv: list[str] | None = None) -> int:
             if args.command == "status":
                 emit(state)
             else:
-                limits = workflow_limits(state.get("limits"))
-                candidates = [task["task_id"] for task in state["tasks"]
-                              if task["status"] in {"就绪", "返工中"} and dependency_report(state, task)["passed"]]
-                active = sum(task["status"] == "进行中" for task in state["tasks"])
-                slots = max(0, limits["max_parallel_tasks"] - active)
-                uncertain = any(task["status"] in {"unknown", "reconciling"} for task in state["tasks"])
-                has_active = any(task["status"] == "进行中" for task in state["tasks"])
                 result = {"run_id": state["run_id"], "revision": state["revision"],
-                      "plan_version": state.get("plan_version", 1), "limits": limits,
-                      "ready_tasks": [] if uncertain else candidates[:slots], "queued_tasks": candidates if uncertain else candidates[slots:],
-                      "active_tasks": [{"task_id": task["task_id"], "status": task["status"], "agent_id": task.get("agent_id")}
-                                       for task in state["tasks"] if task["status"] in {"进行中", "unknown", "reconciling"}],
-                      "available_parallel_slots": slots,
-                      "action": "reconcile" if uncertain else ("dispatch" if candidates[:slots]
-                                else ("wait_for_agents" if has_active else "await_or_finish")),
-                      "checkpoint": state.get("checkpoint")}
+                          "plan_version": state.get("plan_version", 1), **dispatch_view(state),
+                          "checkpoint": state.get("checkpoint")}
                 emit(result)
         else:
             if args.command == "resume" and args.run_id:
