@@ -20,7 +20,7 @@ import urllib.parse
 import uuid
 from datetime import datetime, timezone
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
-from pathlib import Path
+from pathlib import Path, PureWindowsPath
 from typing import Any
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -29,6 +29,23 @@ SNAPSHOT_PATH = ROOT / "controller" / "snapshots" / "snapshot_channel.py"
 PLAN = ROOT / "controller" / "demo-plan.json"
 ALLOWED_ACTIONS = {"verify-deps", "start", "claim", "complete", "block", "fail", "rework", "retry", "agent-link", "resume", "reconcile", "cancel", "set-checkpoint", "patch-plan"}
 COMMAND_FIELDS = {"schema_version", "command_id", "run_id", "plan_version", "task_id", "action", "expected_revision", "issued_at", "data"}
+
+
+def resolve_run_path(run_dir: Path, value: str, label: str) -> Path:
+    """Use the same run-relative base for validation and evidence consumption."""
+    candidate = Path(value)
+    error = f"{label} path outside isolated run is not accepted"
+    if not value.strip():
+        raise ValueError(f"{label} path must not be empty")
+    if not candidate.is_absolute():
+        # Never interpret a foreign drive or rooted Windows path as a local name.
+        if PureWindowsPath(value).anchor:
+            raise ValueError(error)
+        candidate = run_dir / candidate
+    resolved = candidate.resolve()
+    if not resolved.is_relative_to(run_dir):
+        raise ValueError(error)
+    return resolved
 
 
 def load_module(path: Path, name: str):
@@ -492,26 +509,18 @@ class Controller:
             for artifact in result.get("artifact_paths", []):
                 if not isinstance(artifact, str):
                     raise ValueError("artifact paths must be strings")
-                candidate = Path(artifact)
-                if not candidate.is_absolute():
-                    candidate = self.run_dir / candidate
-                try:
-                    candidate.resolve().relative_to(self.run_dir)
-                except ValueError as exc:
-                    raise ValueError("artifact path outside isolated run is not accepted") from exc
-            for row in result.get("results", []):
-                for locator in row.get("evidence", []):
+                resolve_run_path(self.run_dir, artifact, "artifact")
+            result = {**result, "results": [dict(row) for row in result.get("results", [])]}
+            for row in result["results"]:
+                evidence = list(row.get("evidence", []))
+                row["evidence"] = evidence
+                for index, locator in enumerate(evidence):
                     kind, sep, value = locator.partition(":")
                     if not sep or kind not in {"path", "url", "note"}:
                         raise ValueError("unsupported acceptance evidence locator")
                     if kind == "path":
-                        candidate = Path(value)
-                        if not candidate.is_absolute():
-                            candidate = self.run_dir / candidate
-                        try:
-                            candidate.resolve().relative_to(self.run_dir)
-                        except ValueError as exc:
-                            raise ValueError("acceptance evidence path outside isolated run is not accepted") from exc
+                        resolved = resolve_run_path(self.run_dir, value, "acceptance evidence")
+                        evidence[index] = f"path:{resolved}"
             tmp = self.run_dir / "results" / f"{command['command_id']}.json"
             tmp.parent.mkdir(parents=True, exist_ok=True)
             tmp.write_text(json.dumps(result, ensure_ascii=False, indent=2), encoding="utf-8")
